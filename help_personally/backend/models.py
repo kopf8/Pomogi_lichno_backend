@@ -4,10 +4,11 @@ from django.db import models  # type:ignore
 from django.contrib.auth.models import AbstractUser  # type:ignore
 from django.core.validators import (MaxLengthValidator,  # type:ignore
                                     RegexValidator)
+from django.conf import settings
 
 from .validators import (validate_username, validate_email,
                          MaxLengthPasswordValidator)
-from .constants import NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, PASSWORD_MAX_LENGTH
+from .constants import NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, PASSWORD_MAX_LENGTH, TEXT_MAX_LENGTH
 
 
 class Role(models.TextChoices):
@@ -65,6 +66,7 @@ class CustomUser(AbstractUser):
         max_length=NAME_MAX_LENGTH,
         validators=(MaxLengthValidator,
                     validate_username),
+        blank=True,
     )
     role = models.CharField(
         verbose_name='Роль',
@@ -72,17 +74,6 @@ class CustomUser(AbstractUser):
         max_length=get_role_max_length(),
         validators=(MaxLengthValidator,),
         default=Role.USER,
-    )
-    # валидатор номера телефона: от 9 до 15 цифр, с опциональным + в начале
-    phone_regex = RegexValidator(
-        regex=r'^\+?\d{9,15}$',
-        message="Номер должен быть в формате: '+999999999'. До 15 цифр."
-    )
-    phone = models.CharField(
-        'Телефон',
-        validators=(phone_regex,),
-        max_length=16,   # + и до 15 цифр
-        unique=True,
     )
 
     class Meta:
@@ -101,3 +92,61 @@ class CustomUser(AbstractUser):
         """Является ли пользователь суперпользователем или администратором."""
         self.refresh_from_db()
         return self.is_superuser or self.role == Role.ADMIN
+
+
+class Volunteer(CustomUser):
+    """Модель волонтёра."""
+
+    # валидатор номера телефона: от 9 до 15 цифр, с опциональным + в начале
+    phone_regex = RegexValidator(
+        regex=r'^\+?\d{9,15}$',
+        message="Номер должен быть в формате: '+999999999'. До 15 цифр."
+    )
+    phone = models.CharField(
+        'Телефон',
+        validators=(phone_regex,),
+        max_length=16,   # + и до 15 цифр
+        unique=True,
+    )
+
+    city = models.CharField(
+        verbose_name='Город',
+        max_length=NAME_MAX_LENGTH,
+        validators=(MaxLengthValidator,
+                    validate_username),
+    )
+    birth_date = models.DateField(
+        "Дата рождения",
+        null=True,
+        blank=True)
+    avatar = models.ImageField(
+        verbose_name='Аватар',
+        upload_to='users/',
+        default=settings.DEFAULT_AVATAR,
+        blank=True,
+    )
+    work = models.CharField(
+        verbose_name='Род занятий',
+        max_length=NAME_MAX_LENGTH,
+        validators=(MaxLengthValidator,
+                    validate_username),
+        blank=True,
+    )
+    previous_org = models.CharField(
+        verbose_name='Предыдущая организация',
+        max_length=NAME_MAX_LENGTH,
+        validators=(MaxLengthValidator,
+                    validate_username),
+        blank=True,
+    )
+    experience = models.CharField(
+        verbose_name='Предыдущий опыт',
+        max_length=TEXT_MAX_LENGTH,
+        validators=(MaxLengthValidator,
+                    validate_username),
+    )
+    is_active = models.BooleanField(
+        "Активен?", 
+        default=True,        
+        help_text="Отмечайте, если пользователь активен"
+    )
