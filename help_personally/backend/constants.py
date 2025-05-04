@@ -1,0 +1,5 @@
+"""Константы."""
+
+NAME_MAX_LENGTH: int = 200
+EMAIL_MAX_LENGTH: int = 300
+PASSWORD_MAX_LENGTH: int = 128
