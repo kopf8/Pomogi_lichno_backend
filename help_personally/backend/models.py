@@ -111,6 +111,16 @@ class CustomUser(AbstractUser):
         unique=True,
         blank=True,
     )
+    city = models.CharField(
+        verbose_name='Город',
+        max_length=NAME_MAX_LENGTH,
+        validators=(MaxLengthValidator(
+            NAME_MAX_LENGTH,
+            f'Длина названия города не может быть больше {NAME_MAX_LENGTH}.'
+        ),
+                    validate_username),
+        blank=True,
+    )
 
     class Meta:
         """Настройки."""
@@ -133,15 +143,6 @@ class CustomUser(AbstractUser):
 class Volunteer(CustomUser):
     """Модель волонтёра."""
 
-    city = models.CharField(
-        verbose_name='Город',
-        max_length=NAME_MAX_LENGTH,
-        validators=(MaxLengthValidator(
-            NAME_MAX_LENGTH,
-            f'Длина названия города не может быть больше {NAME_MAX_LENGTH}.'
-        ),
-                    validate_username),
-    )
     birth_date = models.DateField(
         'Дата рождения',
         null=True,
@@ -211,3 +212,118 @@ class Volunteer(CustomUser):
                     validate_username),
         blank=True,
     )
+
+
+class Family(models.Model):
+    """Модель семьи."""
+
+    family_name = models.CharField(
+        verbose_name='Фамилия семьи',
+        max_length=NAME_MAX_LENGTH,
+        validators=(MaxLengthValidator(
+            NAME_MAX_LENGTH,
+            f'Длина фамилии семьи не может быть больше {NAME_MAX_LENGTH}.'
+        ),
+                    validate_username),
+        blank=True,
+    )
+    district = models.CharField(
+        verbose_name='Район',
+        max_length=NAME_MAX_LENGTH,
+        validators=(MaxLengthValidator(
+            NAME_MAX_LENGTH,
+            f'Длина названия района не может быть больше {NAME_MAX_LENGTH}.'
+        ),
+                    validate_username),
+        blank=True,
+    )
+    address = models.CharField(
+        verbose_name='Адрес',
+        max_length=TEXT_MAX_LENGTH,
+        validators=(MaxLengthValidator(
+            TEXT_MAX_LENGTH,
+            f'Длина адреса не может быть больше {TEXT_MAX_LENGTH}.'
+        ),
+                    validate_username),
+        blank=True,
+    )
+    situation = models.CharField(
+        verbose_name='Ситуация',
+        max_length=TEXT_MAX_LENGTH,
+        validators=(MaxLengthValidator(
+            TEXT_MAX_LENGTH,
+            f'Длина описания ситуации не может быть больше {TEXT_MAX_LENGTH}.'
+        ),
+                    validate_username),
+        blank=True,
+    )
+    children_count = models.SmallIntegerField(
+        verbose_name='Число детей',
+    )
+    contact_persons = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        blank=True,
+        related_name='families',
+        verbose_name='Контактные лица',
+    )
+    needs = models.CharField(
+        verbose_name='Нужды',
+        max_length=TEXT_MAX_LENGTH,
+        validators=(MaxLengthValidator(
+            TEXT_MAX_LENGTH,
+            f'Длина описания нужд не может быть больше {TEXT_MAX_LENGTH}.'
+        ),
+                    validate_username),
+        blank=True,
+    )
+    class Status(models.TextChoices):
+        # В status указывается вручную максимальная длина статуса
+        NEW_IN = 'new', _('Новая заявка')
+        IN_PROGRESS = 'in_work', _('В работе')
+        HELP_COMPLETED = 'done', _('Выполнено')
+        REJECTED = 'rejected', _('Отказано')
+    status = models.CharField(
+        max_length=14,
+        choices=Status.choices,
+        default=Status.NEW,
+    )
+    registration_date = models.DateTimeField(
+        verbose_name='Дата подачи заявки',
+        auto_now_add=True,
+        db_index=True)
+    helped_by = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        blank=True,
+        related_name='families',
+        verbose_name='Помогающие лица',
+    )
+    description = models.TextField(
+        verbose_name='Описание (Markdown)',
+        blank=True,
+    )
+
+
+class FamilyImage(models.Model):
+    """Изображения семьи."""
+
+    family = models.ForeignKey(
+        Family, 
+        related_name='images',
+        on_delete=models.CASCADE,
+    )
+    image = models.ImageField(
+        upload_to='family/',
+        caption=models.CharField(
+            max_length=SHORT_TEXT_MAX_LENGTH,
+            blank=True,
+            help_text='Краткая подпись к изображению',
+        )
+    )
+    order = models.PositiveBigIntegerField(
+        default=0,
+        help_text='Позиция изображения в списке',
+    )
+
+    class Meta:
+        ordering = ('order',)
+        unique_together = ('family', 'image')
