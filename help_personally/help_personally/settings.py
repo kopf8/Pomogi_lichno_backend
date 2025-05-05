@@ -11,6 +11,26 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+       # Ваши поля
+       secret_key: SecretStr
+       db_host: str
+       db_user: str
+       db_pass: SecretStr
+       debug: str
+       allowed_hosts: str
+
+       model_config = SettingsConfigDict(
+           env_file = ".env",            # файл с переменными окружения
+           env_file_encoding = "utf-8",  
+       )
+
+
+settings = Settings()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,12 +40,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-qdec!a_u**@0h*59#a7!h++@dmu@(wy3s-m^+46laoy8%e-079'
+# from django.core.management.utils import get_random_secret_key
+# print(get_random_secret_key())
+SECRET_KEY = settings.secret_key.get_secret_value()
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = settings.debug.get_secret_value()
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = settings.allowed_hosts.get_secret_value()
 
 
 # Application definition
