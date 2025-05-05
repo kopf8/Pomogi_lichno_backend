@@ -8,7 +8,11 @@ from django.conf import settings
 
 from .validators import (validate_username, validate_email,
                          MaxLengthPasswordValidator)
-from .constants import NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, PASSWORD_MAX_LENGTH, TEXT_MAX_LENGTH, SHORT_TEXT_MAX_LENGTH
+from .constants import (NAME_MAX_LENGTH,
+                        EMAIL_MAX_LENGTH,
+                        PASSWORD_MAX_LENGTH,
+                        TEXT_MAX_LENGTH,
+                        SHORT_TEXT_MAX_LENGTH)
 
 
 class Role(models.TextChoices):
@@ -168,7 +172,7 @@ class Volunteer(CustomUser):
         max_length=NAME_MAX_LENGTH,
         validators=(MaxLengthValidator(
             NAME_MAX_LENGTH,
-            f'Длина названия организации не может быть больше {NAME_MAX_LENGTH}.'
+            f'Длина названия не может быть больше {NAME_MAX_LENGTH}.'
         ),
                     validate_username),
         blank=True,
@@ -178,14 +182,14 @@ class Volunteer(CustomUser):
         max_length=TEXT_MAX_LENGTH,
         validators=(MaxLengthValidator(
             TEXT_MAX_LENGTH,
-            f'Длина описания предыдущего опыта не может быть больше {TEXT_MAX_LENGTH}.'
+            f'Длина описания не может быть больше {TEXT_MAX_LENGTH}.'
         ),
                     validate_username),
     )
     is_working = models.BooleanField(
-        'Активен? - pending/null, True, False', 
+        'Активен? - pending/null, True, False',
         default=True,
-        null=True,        
+        null=True,
         help_text='Отмечайте, если пользователь активен'
     )
     application_date = models.DateTimeField(
@@ -197,7 +201,7 @@ class Volunteer(CustomUser):
         max_length=TEXT_MAX_LENGTH,
         validators=(MaxLengthValidator(
             TEXT_MAX_LENGTH,
-            f'Длина описания навыков не может быть больше {TEXT_MAX_LENGTH}.'
+            f'Длина описания не может быть больше {TEXT_MAX_LENGTH}.'
         ),
                     validate_username),
         blank=True,
@@ -207,7 +211,7 @@ class Volunteer(CustomUser):
         max_length=SHORT_TEXT_MAX_LENGTH,
         validators=(MaxLengthValidator(
             SHORT_TEXT_MAX_LENGTH,
-            f'Длина времени доступности не может быть больше {SHORT_TEXT_MAX_LENGTH}.'
+            f'Длина времени не может быть больше {SHORT_TEXT_MAX_LENGTH}.'
         ),
                     validate_username),
         blank=True,
@@ -307,7 +311,7 @@ class FamilyImage(models.Model):
     """Изображения семьи."""
 
     family = models.ForeignKey(
-        Family, 
+        Family,
         related_name='images',
         on_delete=models.CASCADE,
     )

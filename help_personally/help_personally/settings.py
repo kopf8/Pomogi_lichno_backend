@@ -16,17 +16,15 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-       # Ваши поля
-       secret_key: SecretStr
-       db_host: SecretStr
-       db_user: SecretStr
-       db_pass: SecretStr
-       debug: SecretStr
-       allowed_hosts: SecretStr
-
-       model_config = SettingsConfigDict(
-           env_file = ".env",            # файл с переменными окружения
-           env_file_encoding = "utf-8",  
+    secret_key: SecretStr
+    db_host: SecretStr
+    db_user: SecretStr
+    db_pass: SecretStr
+    debug: SecretStr
+    allowed_hosts: SecretStr
+    model_config = SettingsConfigDict(
+           env_file='.env',            # файл с переменными окружения
+           env_file_encoding='utf-8',
        )
 
 
