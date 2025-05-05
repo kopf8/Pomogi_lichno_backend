@@ -11,3 +11,4 @@ sqlparse==0.5.3
 typing-inspection==0.4.0
 typing_extensions==4.13.2
 tzdata==2025.2
+pre-commit==4.2.0
