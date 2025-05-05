@@ -18,11 +18,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
        # Ваши поля
        secret_key: SecretStr
-       db_host: str
-       db_user: str
+       db_host: SecretStr
+       db_user: SecretStr
        db_pass: SecretStr
-       debug: str
-       allowed_hosts: str
+       debug: SecretStr
+       allowed_hosts: SecretStr
 
        model_config = SettingsConfigDict(
            env_file = ".env",            # файл с переменными окружения
@@ -47,7 +47,8 @@ SECRET_KEY = settings.secret_key.get_secret_value()
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = settings.debug.get_secret_value()
 
-ALLOWED_HOSTS = settings.allowed_hosts.get_secret_value()
+allowed_hosts = settings.allowed_hosts.get_secret_value()
+ALLOWED_HOSTS = allowed_hosts.strip('[]').split(', ')
 
 
 # Application definition
@@ -146,3 +147,4 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 DEFAULT_AVATAR = 'default.jpg'
+AUTH_USER_MODEL = 'backend.CustomUser'

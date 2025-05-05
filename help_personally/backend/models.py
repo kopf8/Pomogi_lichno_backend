@@ -102,7 +102,7 @@ class CustomUser(AbstractUser):
     # валидатор номера телефона: от 9 до 15 цифр, с опциональным + в начале
     phone_regex = RegexValidator(
         regex=r'^\+?\d{9,15}$',
-        message='Номер должен быть в формате: '+999999999'. До 15 цифр.'
+        message='Номер должен быть в формате: "+999999999". До 15 цифр.'
     )
     phone = models.CharField(
         'Телефон',
@@ -182,7 +182,7 @@ class Volunteer(CustomUser):
         ),
                     validate_username),
     )
-    is_active = models.BooleanField(
+    is_working = models.BooleanField(
         'Активен? - pending/null, True, False', 
         default=True,
         null=True,        
@@ -217,6 +217,12 @@ class Volunteer(CustomUser):
 class Family(models.Model):
     """Модель семьи."""
 
+    class Status(models.TextChoices):
+        # В status указывается вручную максимальная длина статуса
+        NEW_IN = 'new', 'Новая заявка'
+        IN_PROGRESS = 'in_work', 'В работе'
+        HELP_COMPLETED = 'done', 'Выполнено'
+        REJECTED = 'rejected', 'Отказано'
     family_name = models.CharField(
         verbose_name='Фамилия семьи',
         max_length=NAME_MAX_LENGTH,
@@ -263,7 +269,7 @@ class Family(models.Model):
     contact_persons = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
         blank=True,
-        related_name='families',
+        related_name='families_contacts',
         verbose_name='Контактные лица',
     )
     needs = models.CharField(
@@ -276,16 +282,10 @@ class Family(models.Model):
                     validate_username),
         blank=True,
     )
-    class Status(models.TextChoices):
-        # В status указывается вручную максимальная длина статуса
-        NEW_IN = 'new', _('Новая заявка')
-        IN_PROGRESS = 'in_work', _('В работе')
-        HELP_COMPLETED = 'done', _('Выполнено')
-        REJECTED = 'rejected', _('Отказано')
     status = models.CharField(
         max_length=14,
         choices=Status.choices,
-        default=Status.NEW,
+        default=Status.NEW_IN,
     )
     registration_date = models.DateTimeField(
         verbose_name='Дата подачи заявки',
@@ -313,11 +313,6 @@ class FamilyImage(models.Model):
     )
     image = models.ImageField(
         upload_to='family/',
-        caption=models.CharField(
-            max_length=SHORT_TEXT_MAX_LENGTH,
-            blank=True,
-            help_text='Краткая подпись к изображению',
-        )
     )
     order = models.PositiveBigIntegerField(
         default=0,
