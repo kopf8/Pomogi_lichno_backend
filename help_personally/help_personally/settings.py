@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "information.apps.InformationConfig",
     "api.apps.ApiConfig",
     "backend.apps.BackendConfig",
 ]
