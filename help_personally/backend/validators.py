@@ -11,13 +11,10 @@ def validate_username(username):
     """Проверка имени."""
     if len(username) > NAME_MAX_LENGTH:
         raise ValidationError(
-            f"Длина имени не должна превышать "
-            f"{NAME_MAX_LENGTH} символов."
+            f'Длина имени не должна превышать {NAME_MAX_LENGTH} символов.'
         )
-    if not re.fullmatch(r"^[\w.-]+$", username):
-        raise ValidationError(
-            "Имя содержит недопустимые символы."
-        )
+    if not re.fullmatch(r'^[\w.-]+$', username):
+        raise ValidationError('Имя содержит недопустимые символы.')
     return username
 
 
@@ -25,8 +22,7 @@ def validate_email(email):
     """Проверка email."""
     if len(email) > EMAIL_MAX_LENGTH:
         raise ValidationError(
-            f"Длина емайла не должна превышать "
-            f"{EMAIL_MAX_LENGTH} символов."
+            f'Длина емайла не должна превышать {EMAIL_MAX_LENGTH} символов.'
         )
     return email
 

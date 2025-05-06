@@ -25,8 +25,8 @@ class EnvSettings(BaseSettings):
     debug: str | None = ""
     allowed_hosts: list[str] = ["127.0.0.1", "localhost"]
     model_config = SettingsConfigDict(
-        env_file=".env",  # файл с переменными окружения
-        env_file_encoding="utf-8",
+        env_file='.env',  # файл с переменными окружения
+        env_file_encoding='utf-8',
     )
 
 

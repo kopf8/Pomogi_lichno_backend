@@ -13,161 +13,161 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ("auth", "0012_alter_user_first_name_max_length"),
+        ('auth', '0012_alter_user_first_name_max_length'),
     ]
 
     operations = [
         migrations.CreateModel(
-            name="CustomUser",
+            name='CustomUser',
             fields=[
                 (
-                    "id",
+                    'id',
                     models.BigAutoField(
                         auto_created=True,
                         primary_key=True,
                         serialize=False,
-                        verbose_name="ID",
+                        verbose_name='ID',
                     ),
                 ),
                 (
-                    "last_login",
+                    'last_login',
                     models.DateTimeField(
-                        blank=True, null=True, verbose_name="last login"
+                        blank=True, null=True, verbose_name='last login'
                     ),
                 ),
                 (
-                    "is_superuser",
+                    'is_superuser',
                     models.BooleanField(
                         default=False,
-                        help_text="Designates that this user has all permissions without explicitly assigning them.",
-                        verbose_name="superuser status",
+                        help_text='Designates that this user has all permissions without explicitly assigning them.',
+                        verbose_name='superuser status',
                     ),
                 ),
                 (
-                    "is_staff",
+                    'is_staff',
                     models.BooleanField(
                         default=False,
-                        help_text="Designates whether the user can log into this admin site.",
-                        verbose_name="staff status",
+                        help_text='Designates whether the user can log into this admin site.',
+                        verbose_name='staff status',
                     ),
                 ),
                 (
-                    "is_active",
+                    'is_active',
                     models.BooleanField(
                         default=True,
-                        help_text="Designates whether this user should be treated as active. Unselect this instead of deleting accounts.",
-                        verbose_name="active",
+                        help_text='Designates whether this user should be treated as active. Unselect this instead of deleting accounts.',
+                        verbose_name='active',
                     ),
                 ),
                 (
-                    "date_joined",
+                    'date_joined',
                     models.DateTimeField(
-                        default=django.utils.timezone.now, verbose_name="date joined"
+                        default=django.utils.timezone.now, verbose_name='date joined'
                     ),
                 ),
                 (
-                    "username",
+                    'username',
                     models.CharField(
                         blank=True,
                         max_length=200,
                         unique=True,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                200, "Длина логина не может быть больше 200."
+                                200, 'Длина логина не может быть больше 200.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Логин",
+                        verbose_name='Логин',
                     ),
                 ),
                 (
-                    "password",
+                    'password',
                     models.CharField(
                         blank=True,
                         max_length=128,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                128, "Длина пароля не может быть больше 128."
+                                128, 'Длина пароля не может быть больше 128.'
                             ),
                             backend.validators.MaxLengthPasswordValidator,
                         ],
-                        verbose_name="Пароль",
+                        verbose_name='Пароль',
                     ),
                 ),
                 (
-                    "email",
+                    'email',
                     models.EmailField(
                         max_length=300,
                         unique=True,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                300, "Длина емайла не может быть больше 300."
+                                300, 'Длина емайла не может быть больше 300.'
                             ),
                             backend.validators.validate_email,
                         ],
-                        verbose_name="Емайл",
+                        verbose_name='Емайл',
                     ),
                 ),
                 (
-                    "first_name",
+                    'first_name',
                     models.CharField(
                         max_length=200,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                200, "Длина имени не может быть больше 200."
+                                200, 'Длина имени не может быть больше 200.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Имя пользователя",
+                        verbose_name='Имя пользователя',
                     ),
                 ),
                 (
-                    "last_name",
+                    'last_name',
                     models.CharField(
                         max_length=200,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                200, "Длина фамилии не может быть больше 200."
+                                200, 'Длина фамилии не может быть больше 200.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Фамилия",
+                        verbose_name='Фамилия',
                     ),
                 ),
                 (
-                    "middle_name",
+                    'middle_name',
                     models.CharField(
                         blank=True,
                         max_length=200,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                200, "Длина отчества не может быть больше 200."
+                                200, 'Длина отчества не может быть больше 200.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Отчество",
+                        verbose_name='Отчество',
                     ),
                 ),
                 (
-                    "role",
+                    'role',
                     models.CharField(
                         choices=[
-                            ("user", "Пользователь"),
-                            ("admin", "Администратор"),
-                            ("moderator", "Модератор"),
+                            ('user', 'Пользователь'),
+                            ('admin', 'Администратор'),
+                            ('moderator', 'Модератор'),
                         ],
-                        default="user",
+                        default='user',
                         max_length=9,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                9, "Длина роли не может быть больше 9."
+                                9, 'Длина роли не может быть больше 9.'
                             )
                         ],
-                        verbose_name="Роль",
+                        verbose_name='Роль',
                     ),
                 ),
                 (
-                    "phone",
+                    'phone',
                     models.CharField(
                         blank=True,
                         max_length=16,
@@ -175,63 +175,63 @@ class Migration(migrations.Migration):
                         validators=[
                             django.core.validators.RegexValidator(
                                 message='Номер должен быть в формате: "+999999999". До 15 цифр.',
-                                regex="^\\+?\\d{9,15}$",
+                                regex='^\\+?\\d{9,15}$',
                             )
                         ],
-                        verbose_name="Телефон",
+                        verbose_name='Телефон',
                     ),
                 ),
                 (
-                    "city",
+                    'city',
                     models.CharField(
                         blank=True,
                         max_length=200,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                200, "Длина названия города не может быть больше 200."
+                                200, 'Длина названия города не может быть больше 200.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Город",
+                        verbose_name='Город',
                     ),
                 ),
                 (
-                    "groups",
+                    'groups',
                     models.ManyToManyField(
                         blank=True,
-                        help_text="The groups this user belongs to. A user will get all permissions granted to each of their groups.",
-                        related_name="user_set",
-                        related_query_name="user",
-                        to="auth.group",
-                        verbose_name="groups",
+                        help_text='The groups this user belongs to. A user will get all permissions granted to each of their groups.',
+                        related_name='user_set',
+                        related_query_name='user',
+                        to='auth.group',
+                        verbose_name='groups',
                     ),
                 ),
                 (
-                    "user_permissions",
+                    'user_permissions',
                     models.ManyToManyField(
                         blank=True,
-                        help_text="Specific permissions for this user.",
-                        related_name="user_set",
-                        related_query_name="user",
-                        to="auth.permission",
-                        verbose_name="user permissions",
+                        help_text='Specific permissions for this user.',
+                        related_name='user_set',
+                        related_query_name='user',
+                        to='auth.permission',
+                        verbose_name='user permissions',
                     ),
                 ),
             ],
             options={
-                "verbose_name": "Пользователь",
-                "verbose_name_plural": "Пользователи",
-                "ordering": ("username",),
+                'verbose_name': 'Пользователь',
+                'verbose_name_plural': 'Пользователи',
+                'ordering': ('username',),
             },
             managers=[
-                ("objects", django.contrib.auth.models.UserManager()),
+                ('objects', django.contrib.auth.models.UserManager()),
             ],
         ),
         migrations.CreateModel(
-            name="Volunteer",
+            name='Volunteer',
             fields=[
                 (
-                    "customuser_ptr",
+                    'customuser_ptr',
                     models.OneToOneField(
                         auto_created=True,
                         on_delete=django.db.models.deletion.CASCADE,
@@ -242,281 +242,281 @@ class Migration(migrations.Migration):
                     ),
                 ),
                 (
-                    "birth_date",
+                    'birth_date',
                     models.DateField(
-                        blank=True, null=True, verbose_name="Дата рождения"
+                        blank=True, null=True, verbose_name='Дата рождения'
                     ),
                 ),
                 (
-                    "avatar",
+                    'avatar',
                     models.ImageField(
                         blank=True,
-                        default="default.jpg",
-                        upload_to="users/",
-                        verbose_name="Аватар",
+                        default='default.jpg',
+                        upload_to='users/',
+                        verbose_name='Аватар',
                     ),
                 ),
                 (
-                    "work",
+                    'work',
                     models.CharField(
                         blank=True,
                         max_length=200,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                200, "Длина рода занятий не может быть больше 200."
+                                200, 'Длина рода занятий не может быть больше 200.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Род занятий",
+                        verbose_name='Род занятий',
                     ),
                 ),
                 (
-                    "previous_org",
+                    'previous_org',
                     models.CharField(
                         blank=True,
                         max_length=200,
                         validators=[
                             django.core.validators.MaxLengthValidator(
                                 200,
-                                "Длина названия организации не может быть больше 200.",
+                                'Длина названия организации не может быть больше 200.',
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Предыдущая организация",
+                        verbose_name='Предыдущая организация',
                     ),
                 ),
                 (
-                    "experience",
+                    'experience',
                     models.CharField(
                         max_length=500,
                         validators=[
                             django.core.validators.MaxLengthValidator(
                                 500,
-                                "Длина описания предыдущего опыта не может быть больше 500.",
+                                'Длина описания предыдущего опыта не может быть больше 500.',
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Предыдущий опыт",
+                        verbose_name='Предыдущий опыт',
                     ),
                 ),
                 (
-                    "is_working",
+                    'is_working',
                     models.BooleanField(
                         default=True,
-                        help_text="Отмечайте, если пользователь активен",
+                        help_text='Отмечайте, если пользователь активен',
                         null=True,
-                        verbose_name="Активен? - pending/null, True, False",
+                        verbose_name='Активен? - pending/null, True, False',
                     ),
                 ),
                 (
-                    "application_date",
+                    'application_date',
                     models.DateTimeField(
                         auto_now_add=True,
                         db_index=True,
-                        verbose_name="Дата подачи заявки",
+                        verbose_name='Дата подачи заявки',
                     ),
                 ),
                 (
-                    "skills",
+                    'skills',
                     models.CharField(
                         blank=True,
                         max_length=500,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                500, "Длина описания навыков не может быть больше 500."
+                                500, 'Длина описания навыков не может быть больше 500.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Навыки",
+                        verbose_name='Навыки',
                     ),
                 ),
                 (
-                    "availability",
+                    'availability',
                     models.CharField(
                         blank=True,
                         max_length=50,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                50, "Длина времени доступности не может быть больше 50."
+                                50, 'Длина времени доступности не может быть больше 50.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Время доступности",
+                        verbose_name='Время доступности',
                     ),
                 ),
             ],
             options={
-                "verbose_name": "user",
-                "verbose_name_plural": "users",
-                "abstract": False,
+                'verbose_name': 'user',
+                'verbose_name_plural': 'users',
+                'abstract': False,
             },
-            bases=("backend.customuser",),
+            bases=('backend.customuser',),
             managers=[
-                ("objects", django.contrib.auth.models.UserManager()),
+                ('objects', django.contrib.auth.models.UserManager()),
             ],
         ),
         migrations.CreateModel(
-            name="Family",
+            name='Family',
             fields=[
                 (
-                    "id",
+                    'id',
                     models.BigAutoField(
                         auto_created=True,
                         primary_key=True,
                         serialize=False,
-                        verbose_name="ID",
+                        verbose_name='ID',
                     ),
                 ),
                 (
-                    "family_name",
+                    'family_name',
                     models.CharField(
                         blank=True,
                         max_length=200,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                200, "Длина фамилии семьи не может быть больше 200."
+                                200, 'Длина фамилии семьи не может быть больше 200.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Фамилия семьи",
+                        verbose_name='Фамилия семьи',
                     ),
                 ),
                 (
-                    "district",
+                    'district',
                     models.CharField(
                         blank=True,
                         max_length=200,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                200, "Длина названия района не может быть больше 200."
+                                200, 'Длина названия района не может быть больше 200.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Район",
+                        verbose_name='Район',
                     ),
                 ),
                 (
-                    "address",
+                    'address',
                     models.CharField(
                         blank=True,
                         max_length=500,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                500, "Длина адреса не может быть больше 500."
+                                500, 'Длина адреса не может быть больше 500.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Адрес",
+                        verbose_name='Адрес',
                     ),
                 ),
                 (
-                    "situation",
+                    'situation',
                     models.CharField(
                         blank=True,
                         max_length=500,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                500, "Длина описания ситуации не может быть больше 500."
+                                500, 'Длина описания ситуации не может быть больше 500.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Ситуация",
+                        verbose_name='Ситуация',
                     ),
                 ),
                 (
-                    "children_count",
-                    models.SmallIntegerField(verbose_name="Число детей"),
+                    'children_count',
+                    models.SmallIntegerField(verbose_name='Число детей'),
                 ),
                 (
-                    "needs",
+                    'needs',
                     models.CharField(
                         blank=True,
                         max_length=500,
                         validators=[
                             django.core.validators.MaxLengthValidator(
-                                500, "Длина описания нужд не может быть больше 500."
+                                500, 'Длина описания нужд не может быть больше 500.'
                             ),
                             backend.validators.validate_username,
                         ],
-                        verbose_name="Нужды",
+                        verbose_name='Нужды',
                     ),
                 ),
                 (
-                    "status",
+                    'status',
                     models.CharField(
                         choices=[
-                            ("new", "Новая заявка"),
-                            ("in_work", "В работе"),
-                            ("done", "Выполнено"),
-                            ("rejected", "Отказано"),
+                            ('new', 'Новая заявка'),
+                            ('in_work', 'В работе'),
+                            ('done', 'Выполнено'),
+                            ('rejected', 'Отказано'),
                         ],
-                        default="new",
+                        default='new',
                         max_length=14,
                     ),
                 ),
                 (
-                    "registration_date",
+                    'registration_date',
                     models.DateTimeField(
                         auto_now_add=True,
                         db_index=True,
-                        verbose_name="Дата подачи заявки",
+                        verbose_name='Дата подачи заявки',
                     ),
                 ),
                 (
-                    "description",
-                    models.TextField(blank=True, verbose_name="Описание (Markdown)"),
+                    'description',
+                    models.TextField(blank=True, verbose_name='Описание (Markdown)'),
                 ),
                 (
-                    "contact_persons",
+                    'contact_persons',
                     models.ManyToManyField(
                         blank=True,
-                        related_name="families_contacts",
+                        related_name='families_contacts',
                         to=settings.AUTH_USER_MODEL,
-                        verbose_name="Контактные лица",
+                        verbose_name='Контактные лица',
                     ),
                 ),
                 (
-                    "helped_by",
+                    'helped_by',
                     models.ManyToManyField(
                         blank=True,
-                        related_name="families",
+                        related_name='families',
                         to=settings.AUTH_USER_MODEL,
-                        verbose_name="Помогающие лица",
+                        verbose_name='Помогающие лица',
                     ),
                 ),
             ],
         ),
         migrations.CreateModel(
-            name="FamilyImage",
+            name='FamilyImage',
             fields=[
                 (
-                    "id",
+                    'id',
                     models.BigAutoField(
                         auto_created=True,
                         primary_key=True,
                         serialize=False,
-                        verbose_name="ID",
+                        verbose_name='ID',
                     ),
                 ),
-                ("image", models.ImageField(upload_to="family/")),
+                ('image', models.ImageField(upload_to='family/')),
                 (
-                    "order",
+                    'order',
                     models.PositiveBigIntegerField(
-                        default=0, help_text="Позиция изображения в списке"
+                        default=0, help_text='Позиция изображения в списке'
                     ),
                 ),
                 (
-                    "family",
+                    'family',
                     models.ForeignKey(
                         on_delete=django.db.models.deletion.CASCADE,
-                        related_name="images",
-                        to="backend.family",
+                        related_name='images',
+                        to='backend.family',
                     ),
                 ),
             ],
             options={
-                "ordering": ("order",),
-                "unique_together": {("family", "image")},
+                'ordering': ('order',),
+                'unique_together': {('family', 'image')},
             },
         ),
     ]
