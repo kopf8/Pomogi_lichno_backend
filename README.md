@@ -17,7 +17,7 @@
  pre-commit install
  cd help_personally
  cp .env.example .env
- python manage.py makemigrations
+ python manage.py migrate
  python manage.py runserver
 ```
 * Если при коммите линтер Ruff выдал ошибки, то вероятнее всего он их исправит(в `.pre-commit-config.yaml` добавлен аргумент --fix).
