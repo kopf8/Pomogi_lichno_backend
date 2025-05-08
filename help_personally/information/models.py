@@ -1,13 +1,13 @@
 from django.db import models
 
-from help_personally.backend.constants import (
+from backend.constants import (
     KPP_BIK_MAX_LENGTH,
     MAX_LENGTH,
     ACCOUNT_MAX_LENGTH,
     INN_MAX_LENGTH,
     OGRN_MAX_LENGTH,
-    YEARS_MAX_LENGTH
-)
+    YEARS_MAX_LENGTH)
+
 
 class Reports(models.Model):
     """Модель отчётов."""

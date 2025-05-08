@@ -6,7 +6,6 @@ PASSWORD_MAX_LENGTH: int = 128
 TEXT_MAX_LENGTH: int = 500
 SHORT_TEXT_MAX_LENGTH: int = 50
 
-# help_personally.information.models
 KPP_BIK_MAX_LENGTH: int = 9
 MAX_LENGTH: int = 100
 ACCOUNT_MAX_LENGTH: int = 20

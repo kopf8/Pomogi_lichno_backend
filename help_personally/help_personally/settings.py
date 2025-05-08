@@ -61,8 +61,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'api.apps.ApiConfig',
-    'backend.apps.BackendConfig',
     'information.apps.InformationConfig',
+    'backend.apps.BackendConfig',
 ]
 
 MIDDLEWARE = [
