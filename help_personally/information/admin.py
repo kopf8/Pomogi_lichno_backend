@@ -2,11 +2,10 @@ from django.contrib import admin
 
 from .models import Requisites, Reports
 
+
 @admin.register(Reports)
 class ReportsAdmin(admin.ModelAdmin):
     list_display = ('year', 'pdf_file')
-
-
 
 
 @admin.register(Requisites)
