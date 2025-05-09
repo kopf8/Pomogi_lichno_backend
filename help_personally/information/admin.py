@@ -5,7 +5,8 @@ from .models import Requisites, Reports
 @admin.register(Reports)
 class ReportsAdmin(admin.ModelAdmin):
     list_display = ('year', 'pdf_file')
-    list_editable = ('year',)
+
+
 
 
 @admin.register(Requisites)
