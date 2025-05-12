@@ -10,9 +10,12 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from . mdeditor_conf import MDEDITOR_SETTINGS
 
 
 class EnvSettings(BaseSettings):
@@ -61,8 +64,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'api.apps.ApiConfig',
-    'information.apps.InformationConfig',
+    'information.apps.InformationConfig',  
     'backend.apps.BackendConfig',
+    'mdeditor',
 ]
 
 MIDDLEWARE = [
@@ -145,6 +149,13 @@ STATIC_URL = 'static/'
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-DEFAULT_AVATAR = 'default.jpg'
-AUTH_USER_MODEL = 'backend.CustomUser'
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+DEFAULT_AVATAR = "default.jpg"
+AUTH_USER_MODEL = "backend.CustomUser"
+
+# mdeditor settings
+X_FRAME_OPTIONS = 'SAMEORIGIN'
+MDEDITOR_CONFIGS = MDEDITOR_SETTINGS
+# enabling media uploads for mdeditor
+MEDIA_ROOT = os.path.join(BASE_DIR, 'uploads')
+MEDIA_URL = '/media/'
