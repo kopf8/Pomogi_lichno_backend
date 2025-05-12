@@ -15,7 +15,7 @@ from pathlib import Path
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from . mdeditor_conf import MDEDITOR_SETTINGS
+from .mdeditor_conf import MDEDITOR_SETTINGS
 
 
 class EnvSettings(BaseSettings):
@@ -27,6 +27,7 @@ class EnvSettings(BaseSettings):
     db_pass: SecretStr = 'super_secret_password'
     debug: str | None = ''
     allowed_hosts: list[str] = ['127.0.0.1', 'localhost']
+    admin_email: str | None = 'admin@somewhere.org'
     model_config = SettingsConfigDict(
         env_file='.env',  # файл с переменными окружения
         env_file_encoding='utf-8',
@@ -64,7 +65,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'api.apps.ApiConfig',
-    'information.apps.InformationConfig',  
+    'drf_yasg',
+    'information.apps.InformationConfig',
     'backend.apps.BackendConfig',
     'mdeditor',
 ]
@@ -149,9 +151,17 @@ STATIC_URL = 'static/'
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
-DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-DEFAULT_AVATAR = "default.jpg"
-AUTH_USER_MODEL = "backend.CustomUser"
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+DEFAULT_AVATAR = 'default.jpg'
+AUTH_USER_MODEL = 'backend.CustomUser'
+
+# swagger settings
+
+SWAGGER_SETTINGS = {
+    'SECURITY_DEFINITIONS': {
+        'Bearer': {'type': 'apiKey', 'name': 'Authorization', 'in': 'header'}
+    }
+}
 
 # mdeditor settings
 X_FRAME_OPTIONS = 'SAMEORIGIN'
