@@ -54,8 +54,6 @@ DEBUG = bool(env_settings.debug)
 ALLOWED_HOSTS = env_settings.allowed_hosts
 
 
-
-
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -68,6 +66,7 @@ INSTALLED_APPS = [
     'drf_yasg',
     'backend.apps.BackendConfig',
     'mdeditor',
+    'versatileimagefield',
 ]
 
 MIDDLEWARE = [
@@ -170,3 +169,4 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'uploads')
 MEDIA_URL = '/media/'
 
 FAMILY_IMAGES_FOLDER = 'family/'
+DOCUMENT_IMAGES_FOLDER = 'document_images/'

@@ -1,4 +1,5 @@
 from .custom_user import CustomUser
+from .document import Document
 from .volunteer_application import VolunteerApplication
 from .family_application import FamilyApplication
 from .family_card import FamilyCard
@@ -14,6 +15,6 @@ __all__ = (
     'FamilyCard',
     'FamilyImage',
     'Requisites',
-    'Reports'
+    'Reports',
+    'Document',
 )
-
