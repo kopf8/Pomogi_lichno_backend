@@ -50,7 +50,7 @@ DEBUG = bool(env_settings.debug)
 ALLOWED_HOSTS = env_settings.allowed_hosts
 
 
-# Application definition
+
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -61,7 +61,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'api.apps.ApiConfig',
-    'information.apps.InformationConfig',
     'backend.apps.BackendConfig',
 ]
 
