@@ -168,3 +168,5 @@ MDEDITOR_CONFIGS = MDEDITOR_SETTINGS
 # enabling media uploads for mdeditor
 MEDIA_ROOT = os.path.join(BASE_DIR, 'uploads')
 MEDIA_URL = '/media/'
+
+FAMILY_IMAGES_FOLDER = 'family/'

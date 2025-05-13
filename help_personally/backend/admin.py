@@ -3,8 +3,8 @@ from django.contrib.auth import get_user_model
 
 from models.reports import Reports
 from models.requisites import Requisites
+from .models import FamilyCard
 
-from .models import Family
 
 @admin.register(Reports)
 class ReportsAdmin(admin.ModelAdmin):
@@ -30,6 +30,6 @@ class RequisitesAdmin(admin.ModelAdmin):
     
 User = get_user_model()
 
-admin.site.register(Family)
+admin.site.register(FamilyCard)
 
 admin.site.empty_value_display = 'Не задано'
