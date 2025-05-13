@@ -1,27 +1,11 @@
 from django.db import models
 
-from backend.constants import (
+from ..constants import (
     KPP_BIK_MAX_LENGTH,
     MAX_LENGTH,
     ACCOUNT_MAX_LENGTH,
     INN_MAX_LENGTH,
-    OGRN_MAX_LENGTH,
-    YEARS_MAX_LENGTH)
-
-
-class Reports(models.Model):
-    """Модель отчётов."""
-
-    year = models.CharField('Год', max_length=YEARS_MAX_LENGTH)
-    pdf_file = models.FileField('PDF', upload_to='reports/')
-
-    class Meta:
-        ordering = ('-year',)
-        verbose_name = 'Отчет'
-        verbose_name_plural = 'Отчеты'
-
-    def __str__(self):
-        return f'Отчёты за {self.year} год'
+    OGRN_MAX_LENGTH)
 
 
 class Requisites(models.Model):
