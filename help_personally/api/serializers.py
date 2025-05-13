@@ -1,10 +1,9 @@
 from rest_framework import serializers
 
-from ..backend.models.requisites import Requisites
+from backend.models import Requisites
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Requisites
         fields = (
@@ -18,6 +17,5 @@ class RequisitesSerializer(serializers.ModelSerializer):
             'executive_director',
             'email',
             'correspondent_account',
-            'address'
+            'address',
         )
-

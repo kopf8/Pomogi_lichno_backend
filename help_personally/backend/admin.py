@@ -1,9 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 
-from models.reports import Reports
-from models.requisites import Requisites
-from .models import FamilyCard
+from .models import FamilyCard, Reports, Requisites
 
 
 @admin.register(Reports)
@@ -23,11 +21,11 @@ class RequisitesAdmin(admin.ModelAdmin):
         'executive_director',
         'email',
         'correspondent_account',
-        'address'
+        'address',
     )
     list_editable = ('current_account', 'bik', 'correspondent_account', 'address')
 
-    
+
 User = get_user_model()
 
 admin.site.register(FamilyCard)
