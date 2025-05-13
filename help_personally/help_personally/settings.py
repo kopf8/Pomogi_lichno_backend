@@ -10,9 +10,12 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from .mdeditor_conf import MDEDITOR_SETTINGS
 
 
 class EnvSettings(BaseSettings):
@@ -24,6 +27,7 @@ class EnvSettings(BaseSettings):
     db_pass: SecretStr = 'super_secret_password'
     debug: str | None = ''
     allowed_hosts: list[str] = ['127.0.0.1', 'localhost']
+    admin_email: str | None = 'admin@somewhere.org'
     model_config = SettingsConfigDict(
         env_file='.env',  # файл с переменными окружения
         env_file_encoding='utf-8',
@@ -61,7 +65,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'api.apps.ApiConfig',
+    'drf_yasg',
     'backend.apps.BackendConfig',
+    'mdeditor',
 ]
 
 MIDDLEWARE = [
@@ -147,3 +153,18 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 DEFAULT_AVATAR = 'default.jpg'
 AUTH_USER_MODEL = 'backend.CustomUser'
+
+# swagger settings
+
+SWAGGER_SETTINGS = {
+    'SECURITY_DEFINITIONS': {
+        'Bearer': {'type': 'apiKey', 'name': 'Authorization', 'in': 'header'}
+    }
+}
+
+# mdeditor settings
+X_FRAME_OPTIONS = 'SAMEORIGIN'
+MDEDITOR_CONFIGS = MDEDITOR_SETTINGS
+# enabling media uploads for mdeditor
+MEDIA_ROOT = os.path.join(BASE_DIR, 'uploads')
+MEDIA_URL = '/media/'

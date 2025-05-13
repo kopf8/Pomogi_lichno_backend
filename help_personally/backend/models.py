@@ -7,6 +7,7 @@ from django.core.validators import (
     RegexValidator,
 )
 from django.conf import settings
+from mdeditor.fields import MDTextField
 
 from .validators import validate_username, validate_email, MaxLengthPasswordValidator
 from .constants import (
@@ -332,7 +333,7 @@ class Family(models.Model):
         related_name='families',
         verbose_name='Помогающие лица',
     )
-    description = models.TextField(
+    description = MDTextField(
         verbose_name='Описание (Markdown)',
         blank=True,
     )

@@ -1,8 +1,10 @@
 from django.contrib import admin
+from django.contrib.auth import get_user_model
 
 from models.reports import Reports
 from models.requisites import Requisites
 
+from .models import Family
 
 @admin.register(Reports)
 class ReportsAdmin(admin.ModelAdmin):
@@ -25,3 +27,9 @@ class RequisitesAdmin(admin.ModelAdmin):
     )
     list_editable = ('current_account', 'bik', 'correspondent_account', 'address')
 
+    
+User = get_user_model()
+
+admin.site.register(Family)
+
+admin.site.empty_value_display = 'Не задано'
