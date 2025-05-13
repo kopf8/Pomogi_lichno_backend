@@ -1,8 +1,9 @@
 from django.db import models
+from phonenumber_field.modelfields import PhoneNumberField
 
 
 class Contacts(models.Model):
-    phone = models.CharField('Телефон', max_length=20, blank=True)
+    phone = PhoneNumberField('Телефон', region='RU', blank=True)
     email = models.EmailField('Почта', blank=True)
     telegram = models.URLField('Telegram', max_length=255, blank=True)
     youtube = models.URLField('YouTube', max_length=255, blank=True)
