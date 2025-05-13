@@ -1,6 +1,6 @@
 from rest_framework import viewsets
 
-from information.models import Requisites
+from ..backend.models.requisites import Requisites
 from .serializers import RequisitesSerializer
 
 
