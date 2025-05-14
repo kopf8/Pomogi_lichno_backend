@@ -1,5 +1,6 @@
 from django.db import migrations
 
+
 def create_requisites_data(apps, schema_editor):
     Requisites = apps.get_model('backend', 'Requisites')
     Requisites.objects.get_or_create(
