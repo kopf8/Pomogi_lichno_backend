@@ -1,10 +1,11 @@
 from django.db import models
 from phonenumber_field.modelfields import PhoneNumberField
+from django.core.validators import EmailValidator
 
 
 class Contacts(models.Model):
     phone = PhoneNumberField('Телефон', region='RU', blank=True)
-    email = models.EmailField('Почта', blank=True)
+    email = models.EmailField('Почта', blank=True, validators=[EmailValidator()])
     telegram = models.URLField('Telegram', max_length=255, blank=True)
     youtube = models.URLField('YouTube', max_length=255, blank=True)
     vk = models.URLField('ВКонтакте', max_length=255, blank=True)
