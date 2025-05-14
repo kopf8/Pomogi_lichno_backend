@@ -28,7 +28,7 @@ class RequisitesAdmin(admin.ModelAdmin):
 
 @admin.register(Contacts)
 class ContactsAdmin(admin.ModelAdmin):
-    list_display = ('phone', 'email', 'telegram', 'youtube', 'vk', 'ok')
+    list_display = ('contact_type', 'label', 'details',)
 
 
 User = get_user_model()

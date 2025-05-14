@@ -1,19 +1,61 @@
 from django.db import models
-from phonenumber_field.modelfields import PhoneNumberField
-from django.core.validators import EmailValidator
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from phonenumber_field.validators import validate_international_phonenumber
 
 
 class Contacts(models.Model):
-    phone = PhoneNumberField('Телефон', region='RU', blank=True)
-    email = models.EmailField('Почта', blank=True, validators=[EmailValidator()])
-    telegram = models.URLField('Telegram', max_length=255, blank=True)
-    youtube = models.URLField('YouTube', max_length=255, blank=True)
-    vk = models.URLField('ВКонтакте', max_length=255, blank=True)
-    ok = models.URLField('Одноклассники', max_length=255, blank=True)
+    CONTACT_TYPE_CHOICES = [
+        ('phone', 'Телефон'),
+        ('email', 'Электронная почта'),
+        ('address', 'Адрес'),
+    ]
+
+    contact_type = models.CharField(
+        'Тип контакта', choices=CONTACT_TYPE_CHOICES, max_length=20
+    )
+    label = models.CharField('Подпись', max_length=100)
+    details = models.JSONField('Детали', default=list, blank=True)
+
+    latitude = models.DecimalField(
+        'Широта', max_digits=9, decimal_places=6,
+        null=True, blank=True
+    )
+    longitude = models.DecimalField(
+        'Долгота', max_digits=9, decimal_places=6,
+        null=True, blank=True
+    )
 
     class Meta:
         verbose_name = 'Контакт'
         verbose_name_plural = 'Контакты'
 
     def __str__(self):
-        return f'Контакт: {self.email or self.phone or "Без данных"}'
+        return f"{self.get_contact_type_display()}: {self.label}"
+
+    def clean(self):
+        """Валидация содержимого details в зависимости от типа"""
+        if not isinstance(self.details, list):
+            raise ValidationError({'details': 'Поле должно быть списком строк.'})
+
+        errors = []
+
+        for item in self.details:
+            if not isinstance(item, str):
+                errors.append(f'Недопустимый тип элемента: {item} (ожидается строка)')
+                continue
+
+            if self.contact_type == 'phone':
+                try:
+                    validate_international_phonenumber(item)
+                except ValidationError:
+                    errors.append(f'Невалидный номер телефона: {item}')
+
+            elif self.contact_type == 'email':
+                try:
+                    validate_email(item)
+                except ValidationError:
+                    errors.append(f'Невалидный email: {item}')
+
+        if errors:
+            raise ValidationError({'details': errors})
