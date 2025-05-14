@@ -6,6 +6,7 @@ from .family_card import FamilyCard
 from .family_image import FamilyImage
 from .requisites import Requisites
 from .reports import Reports
+from .frequent_question import FrequentQuestion
 
 
 __all__ = (
@@ -17,4 +18,5 @@ __all__ = (
     'Requisites',
     'Reports',
     'Document',
+    'FrequentQuestion',
 )

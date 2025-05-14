@@ -6,7 +6,7 @@ from backend.constants import (
     DOCUMENT_PREVIEW_IMAGE_MAX_HEIGHT,
     DOCUMENT_PREVIEW_IMAGE_MAX_WIDTH,
 )
-from .models import Document, FamilyCard, Reports, Requisites
+from .models import Document, FamilyCard, Reports, Requisites, FrequentQuestion
 
 
 @admin.register(Reports)
@@ -50,3 +50,8 @@ class DocumentAdmin(admin.ModelAdmin):
             ].url
             return format_html('<img src="{}"/>', image)
         return 'No image'
+
+
+@admin.register(FrequentQuestion)
+class FrequentQuestionAdmin(admin.ModelAdmin):
+    list_display = ('question', 'answer')
