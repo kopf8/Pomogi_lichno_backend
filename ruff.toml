@@ -1,3 +1,17 @@
+# Assume Python 3.12
+target-version = "py312"
+
 [format]
 quote-style = "single"
 
+[lint]
+select = ["E", "F", "UP", "B", "SIM", "Q"]
+ignore = []
+
+# Allow fix for all enabled rules (when `--fix`) is provided.
+fixable = ["ALL"]
+unfixable = []
+
+
+[lint.flake8-quotes]
+inline-quotes = "single"
