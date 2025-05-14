@@ -5,6 +5,7 @@ from .family_card import FamilyCard
 from .family_image import FamilyImage
 from .requisites import Requisites
 from .reports import Reports
+from .contacts import Contacts
 
 
 __all__ = (
@@ -14,6 +15,6 @@ __all__ = (
     'FamilyCard',
     'FamilyImage',
     'Requisites',
-    'Reports'
+    'Reports',
+    'Contacts',
 )
-
