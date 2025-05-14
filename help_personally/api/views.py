@@ -4,6 +4,6 @@ from backend.models import Requisites
 from .serializers import RequisitesSerializer
 
 
-class RequisitesViewSet(viewsets.ModelViewSet):
+class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Requisites.objects.all()
     serializer_class = RequisitesSerializer
