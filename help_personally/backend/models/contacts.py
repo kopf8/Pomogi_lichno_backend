@@ -1,6 +1,6 @@
 from django.db import models
 from django.core.exceptions import ValidationError
-from django.core.validators import validate_email
+from django.core.validators import validate_email, MinValueValidator, MaxValueValidator
 from phonenumber_field.validators import validate_international_phonenumber
 
 from backend.validators import validate_telegram_url
@@ -22,11 +22,13 @@ class Contacts(models.Model):
 
     latitude = models.DecimalField(
         'Широта', max_digits=9, decimal_places=6,
-        null=True, blank=True
+        null=True, blank=True,
+        validators=[MinValueValidator(-90), MaxValueValidator(90)],
     )
     longitude = models.DecimalField(
         'Долгота', max_digits=9, decimal_places=6,
-        null=True, blank=True
+        null=True, blank=True,
+        validators=[MinValueValidator(-180), MaxValueValidator(180)],
     )
 
     class Meta:
