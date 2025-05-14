@@ -1,8 +1,10 @@
 """Валидаторы."""
 
 import re  # type:ignore
+from urllib.parse import urlparse
 
 from django.core.exceptions import ValidationError  # type:ignore
+from django.core.validators import URLValidator
 
 from .constants import NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, PASSWORD_MAX_LENGTH
 
@@ -44,3 +46,10 @@ class MaxLengthPasswordValidator:
     def get_help_text(self):
         """Справка."""
         return f'Длина пароля не должна превышать {self.max_length} символов.'
+
+
+def validate_telegram_url(value):
+    URLValidator()(value)
+    parsed = urlparse(value)
+    if parsed.netloc != 't.me':
+        raise ValidationError('Ссылка должна вести на "t.me"')

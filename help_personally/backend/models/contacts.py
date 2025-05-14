@@ -3,12 +3,15 @@ from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from phonenumber_field.validators import validate_international_phonenumber
 
+from backend.validators import validate_telegram_url
+
 
 class Contacts(models.Model):
     CONTACT_TYPE_CHOICES = [
         ('phone', 'Телефон'),
         ('email', 'Электронная почта'),
         ('address', 'Адрес'),
+        ('telegram', 'Телеграм')
     ]
 
     contact_type = models.CharField(
@@ -61,6 +64,8 @@ class Contacts(models.Model):
                     validate_email(item)
                 except ValidationError:
                     errors.append(f'Невалидный email: {item}')
+            elif self.contact_type == 'telegram':
+                validate_telegram_url(item)
 
         if errors:
             raise ValidationError({'details': errors})
