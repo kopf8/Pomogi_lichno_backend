@@ -24,4 +24,13 @@ class RequisitesSerializer(serializers.ModelSerializer):
 class ContactsSerializer(serializers.ModelSerializer):
     class Meta:
         model = Contacts
-        fields = '__all__'
+        fields = ('contact_type', 'label', 'details',)
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+
+        if instance.contact_type == 'address':
+            data['latitude'] = instance.latitude
+            data['longitude'] = instance.longitude
+
+        return data

@@ -38,6 +38,11 @@ class Contacts(models.Model):
         if not isinstance(self.details, list):
             raise ValidationError({'details': 'Поле должно быть списком строк.'})
 
+        if self.contact_type != 'address' and (self.latitude or self.longitude):
+            raise ValidationError(
+                'Координаты (широта и долгота) можно указывать только для типа "Адрес".'
+            )
+
         errors = []
 
         for item in self.details:
