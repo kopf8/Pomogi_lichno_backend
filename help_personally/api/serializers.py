@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from backend.models import Requisites
+from backend.models import Requisites, Contacts
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
@@ -19,3 +19,9 @@ class RequisitesSerializer(serializers.ModelSerializer):
             'correspondent_account',
             'address',
         )
+
+
+class ContactsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Contacts
+        fields = '__all__'
