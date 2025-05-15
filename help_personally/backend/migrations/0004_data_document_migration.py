@@ -3,6 +3,7 @@ import os
 from django.db import migrations
 from django.conf import settings
 
+
 def create_documents_data(apps, schema_editor):
     Document = apps.get_model('backend', 'Document')
     folder = settings.DOCUMENT_IMAGES_FOLDER
@@ -14,14 +15,9 @@ def create_documents_data(apps, schema_editor):
             Document.objects.get_or_create(name=name, image=path)
 
 
-
-
 class Migration(migrations.Migration):
-
     dependencies = [
         ('backend', '0003_document'),
     ]
 
-    operations = [
-        migrations.RunPython(create_documents_data)
-    ]
+    operations = [migrations.RunPython(create_documents_data)]

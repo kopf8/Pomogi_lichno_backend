@@ -15,12 +15,11 @@ def create_requisites_data(apps, schema_editor):
             'email': 'pomogi28@gmail.com',
             'correspondent_account': '30101810400000000225',
             'address': '143591, Московская область, с Рождествено, Сиреневый б-р, д. 4, помещ. 28',
-        }
+        },
     )
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('backend', '0001_initial'),
     ]
