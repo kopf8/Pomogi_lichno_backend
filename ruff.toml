@@ -1,5 +1,6 @@
 # Assume Python 3.12
 target-version = "py312"
+extend-exclude = ["migrations"]
 
 [format]
 quote-style = "single"
