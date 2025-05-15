@@ -59,7 +59,7 @@ class Contacts(models.Model):
         verbose_name_plural = 'Контакты'
 
     def __str__(self):
-        return f"{self.get_contact_type_display()}: {self.label}"
+        return f'{self.get_contact_type_display()}: {self.label}'
 
     def clean(self):
         """Валидация содержимого details в зависимости от типа"""
