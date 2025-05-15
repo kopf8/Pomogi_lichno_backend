@@ -3,7 +3,8 @@ from django.core.exceptions import ValidationError
 from django.core.validators import validate_email, MinValueValidator, MaxValueValidator
 from phonenumber_field.validators import validate_international_phonenumber
 
-from backend.validators import validate_telegram_url, validate_vk_url, validate_youtube_url
+from backend.validators import (validate_telegram_url, validate_vk_url,
+                                validate_youtube_url, validate_ok_url)
 
 
 class Contacts(models.Model):
@@ -14,7 +15,17 @@ class Contacts(models.Model):
         ('telegram', 'Телеграм'),
         ('vk', 'ВКонтакте'),
         ('youtube', 'YouTube'),
+        ('ok', 'Одноклассники'),
     ]
+
+    CONTACT_VALIDATORS = {
+        'phone': validate_international_phonenumber,
+        'email': validate_email,
+        'telegram': validate_telegram_url,
+        'vk': validate_vk_url,
+        'youtube': validate_youtube_url,
+        'ok': validate_ok_url,
+    }
 
     contact_type = models.CharField(
         'Тип контакта', choices=CONTACT_TYPE_CHOICES, max_length=20
@@ -44,38 +55,23 @@ class Contacts(models.Model):
         """Валидация содержимого details в зависимости от типа"""
         if not isinstance(self.details, list):
             raise ValidationError({'details': 'Поле должно быть списком строк.'})
-
         if not self.details:
             raise ValidationError({'details': 'Поле не должно быть пустым.'})
-
         if self.contact_type != 'address' and (self.latitude or self.longitude):
             raise ValidationError(
-                'Координаты (широта и долгота) можно указывать только для типа "Адрес".'
+                'Координаты (широта и долгота) можно указывать только для типа '
+                '"Адрес".'
             )
-
         errors = []
-
+        validator = self.CONTACT_VALIDATORS.get(self.contact_type)
         for item in self.details:
             if not isinstance(item, str):
                 errors.append(f'Недопустимый тип элемента: {item} (ожидается строка)')
                 continue
-
-            if self.contact_type == 'phone':
+            if validator:
                 try:
-                    validate_international_phonenumber(item)
-                except ValidationError:
-                    errors.append(f'Невалидный номер телефона: {item}')
-            elif self.contact_type == 'email':
-                try:
-                    validate_email(item)
-                except ValidationError:
-                    errors.append(f'Невалидный email: {item}')
-            elif self.contact_type == 'telegram':
-                validate_telegram_url(item)
-            elif self.contact_type == 'vk':
-                validate_vk_url(item)
-            elif self.contact_type == 'youtube':
-                validate_youtube_url(item)
-
+                    validator(item)
+                except ValidationError as error:
+                    errors.append(str(error))
         if errors:
             raise ValidationError({'details': errors})

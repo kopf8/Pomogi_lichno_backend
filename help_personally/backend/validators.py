@@ -48,22 +48,27 @@ class MaxLengthPasswordValidator:
         return f'Длина пароля не должна превышать {self.max_length} символов.'
 
 
-def validate_telegram_url(value):
+def validate_social_url(value, expected_domain, service_name):
+    if not value or not value.strip():
+        raise ValidationError(f'Ссылка на {service_name} не может быть пустой.')
+
     URLValidator()(value)
     parsed = urlparse(value)
-    if parsed.netloc != 't.me':
-        raise ValidationError('Ссылка должна вести на "t.me"')
+    if parsed.netloc.lower() != expected_domain.lower():
+        raise ValidationError(f'Ссылка должна вести на "{expected_domain}".')
+
+
+def validate_telegram_url(value):
+    validate_social_url(value, 't.me', 'Telegram')
 
 
 def validate_vk_url(value):
-    URLValidator()(value)
-    parsed = urlparse(value)
-    if parsed.netloc != 'vk.com':
-        raise ValidationError('Ссылка должна вести на vk.com')
+    validate_social_url(value, 'vk.com', 'VK')
 
 
 def validate_youtube_url(value):
-    URLValidator()(value)
-    parsed = urlparse(value)
-    if parsed.netloc != 'youtube.com':
-        raise ValidationError('Ссылка должна вести на youtube.com')
+    validate_social_url(value, 'youtube.com', 'YouTube')
+
+
+def validate_ok_url(value):
+    validate_social_url(value, 'ok.ru', 'Одноклассники')
