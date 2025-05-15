@@ -53,3 +53,10 @@ def validate_telegram_url(value):
     parsed = urlparse(value)
     if parsed.netloc != 't.me':
         raise ValidationError('Ссылка должна вести на "t.me"')
+
+
+def validate_vk_url(value):
+    URLValidator()(value)
+    parsed = urlparse(value)
+    if parsed.netloc != 'vk.com':
+        raise ValidationError('Ссылка должна вести на vk.com')
