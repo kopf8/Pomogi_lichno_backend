@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from backend.models import Requisites, Contacts
+from backend.models import Requisites, Contacts, QuestionBlock
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
@@ -34,3 +34,9 @@ class ContactsSerializer(serializers.ModelSerializer):
             data['longitude'] = instance.longitude
 
         return data
+
+
+class QuestionBlockSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = QuestionBlock
+        fields = ('label', 'content',)

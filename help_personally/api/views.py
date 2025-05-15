@@ -1,7 +1,8 @@
 from rest_framework import viewsets
 
-from backend.models import Requisites, Contacts
-from .serializers import RequisitesSerializer, ContactsSerializer
+from backend.models import Requisites, Contacts, QuestionBlock
+from .serializers import (RequisitesSerializer, ContactsSerializer,
+                          QuestionBlockSerializer)
 
 
 class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
@@ -12,3 +13,8 @@ class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
 class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Contacts.objects.all()
     serializer_class = ContactsSerializer
+
+
+class QuestionBlockViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = QuestionBlock.objects.all()
+    serializer_class = QuestionBlockSerializer
