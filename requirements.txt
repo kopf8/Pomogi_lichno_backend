@@ -31,5 +31,4 @@ typing_extensions==4.13.2
 tzdata==2025.2
 uritemplate==4.1.1
 virtualenv==20.31.0
-phonenumbers==9.0.5
-django-phonenumber-field==8.1.0
+django-phonenumber-field[phonenumbers]==8.1.0
