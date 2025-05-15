@@ -25,3 +25,13 @@ class DomainNames:
     VK: tuple[str] = ('vk.com', 'ВКонтакте')
     YOUTUBE: tuple[str] = ('youtube.com', 'YouTube')
     OK: tuple[str] = ('ok.ru', 'Одноклассники')
+
+
+@dataclass(frozen=True)
+class CoordinateRange:
+    """Диапазон координат."""
+
+    LATITUDE_MIN: int = -90
+    LATITUDE_MAX: int = 90
+    LONGITUDE_MIN: int = -180
+    LONGITUDE_MAX: int = 180

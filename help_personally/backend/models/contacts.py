@@ -6,6 +6,7 @@ from mdeditor.fields import MDTextField
 
 from backend.validators import (validate_telegram_url, validate_vk_url,
                                 validate_youtube_url, validate_ok_url)
+from backend.constants import CoordinateRange
 
 
 class Contacts(models.Model):
@@ -37,12 +38,18 @@ class Contacts(models.Model):
     latitude = models.DecimalField(
         'Широта', max_digits=9, decimal_places=6,
         null=True, blank=True,
-        validators=[MinValueValidator(-90), MaxValueValidator(90)],
+        validators=[
+            MinValueValidator(CoordinateRange.LATITUDE_MIN),
+            MaxValueValidator(CoordinateRange.LATITUDE_MAX),
+        ],
     )
     longitude = models.DecimalField(
         'Долгота', max_digits=9, decimal_places=6,
         null=True, blank=True,
-        validators=[MinValueValidator(-180), MaxValueValidator(180)],
+        validators=[
+            MinValueValidator(CoordinateRange.LONGITUDE_MIN),
+            MaxValueValidator(CoordinateRange.LONGITUDE_MAX),
+        ],
     )
 
     class Meta:
