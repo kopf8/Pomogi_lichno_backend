@@ -6,7 +6,8 @@ from mdeditor.fields import MDTextField
 
 from backend.validators import (validate_telegram_url, validate_vk_url,
                                 validate_youtube_url, validate_ok_url)
-from backend.constants import CoordinateConstants
+from backend.constants import (CoordinateConstants, ContactsConstants,
+                               QuestionBlockConstants)
 
 
 class Contacts(models.Model):
@@ -30,9 +31,10 @@ class Contacts(models.Model):
     }
 
     contact_type = models.CharField(
-        'Тип контакта', choices=CONTACT_TYPE_CHOICES, max_length=20
+        'Тип контакта', choices=CONTACT_TYPE_CHOICES,
+        max_length=ContactsConstants.MAX_LENGTH_LABEL_CONTACT_TYPE,
     )
-    label = models.CharField('Подпись', max_length=100)
+    label = models.CharField('Подпись', max_length=ContactsConstants.MAX_LENGTH_LABEL)
     details = models.JSONField('Детали', default=list, blank=True)
 
     latitude = models.DecimalField(
@@ -86,7 +88,9 @@ class Contacts(models.Model):
 
 
 class QuestionBlock(models.Model):
-    label = models.CharField('Заголовок', max_length=200)
+    label = models.CharField(
+        'Заголовок', max_length=QuestionBlockConstants.MAX_LENGTH_LABEL
+    )
     content = MDTextField('Контент (markdown)')
 
     class Meta:

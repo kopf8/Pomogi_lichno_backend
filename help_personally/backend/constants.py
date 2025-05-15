@@ -45,3 +45,25 @@ class CoordinateConstants:
     LONGITUDE_MAX: int = 180
     MAX_DIGITS: int = 9
     DECIMAL_PLACES: int = 6
+
+
+@dataclass(frozen=True)
+class ContactsConstants:
+    """Константы для модели Contacts.
+
+    MAX_LENGTH_LABEL: int - Максимальная длина значений поля label.
+    MAX_LENGTH_LABEL_CONTACT_TYPE: int - Максимальная длина значений поля contact_type.
+    """
+
+    MAX_LENGTH_LABEL: int = 100
+    MAX_LENGTH_LABEL_CONTACT_TYPE: int = 20
+
+
+@dataclass(frozen=True)
+class QuestionBlockConstants:
+    """Константы для модели QuestionBlock.
+
+    MAX_LENGTH_LABEL: int - Максимальная длина значений поля label.
+    """
+
+    MAX_LENGTH_LABEL: int = 200
