@@ -3,7 +3,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import validate_email, MinValueValidator, MaxValueValidator
 from phonenumber_field.validators import validate_international_phonenumber
 
-from backend.validators import validate_telegram_url, validate_vk_url
+from backend.validators import validate_telegram_url, validate_vk_url, validate_youtube_url
 
 
 class Contacts(models.Model):
@@ -13,6 +13,7 @@ class Contacts(models.Model):
         ('address', 'Адрес'),
         ('telegram', 'Телеграм'),
         ('vk', 'ВКонтакте'),
+        ('youtube', 'YouTube'),
     ]
 
     contact_type = models.CharField(
@@ -73,6 +74,8 @@ class Contacts(models.Model):
                 validate_telegram_url(item)
             elif self.contact_type == 'vk':
                 validate_vk_url(item)
+            elif self.contact_type == 'youtube':
+                validate_youtube_url(item)
 
         if errors:
             raise ValidationError({'details': errors})

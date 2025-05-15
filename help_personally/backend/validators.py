@@ -60,3 +60,10 @@ def validate_vk_url(value):
     parsed = urlparse(value)
     if parsed.netloc != 'vk.com':
         raise ValidationError('Ссылка должна вести на vk.com')
+
+
+def validate_youtube_url(value):
+    URLValidator()(value)
+    parsed = urlparse(value)
+    if parsed.netloc != 'youtube.com':
+        raise ValidationError('Ссылка должна вести на youtube.com')
