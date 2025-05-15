@@ -2,6 +2,7 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email, MinValueValidator, MaxValueValidator
 from phonenumber_field.validators import validate_international_phonenumber
+from mdeditor.fields import MDTextField
 
 from backend.validators import (validate_telegram_url, validate_vk_url,
                                 validate_youtube_url, validate_ok_url)
@@ -75,3 +76,15 @@ class Contacts(models.Model):
                     errors.append(str(error))
         if errors:
             raise ValidationError({'details': errors})
+
+
+class QuestionBlock(models.Model):
+    label = models.CharField('Заголовок', max_length=200)
+    content = MDTextField('Контент (markdown)')
+
+    class Meta:
+        verbose_name = 'Блок вопросов'
+        verbose_name_plural = 'Блоки вопросов'
+
+    def __str__(self):
+        return self.label

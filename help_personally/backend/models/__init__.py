@@ -5,7 +5,7 @@ from .family_card import FamilyCard
 from .family_image import FamilyImage
 from .requisites import Requisites
 from .reports import Reports
-from .contacts import Contacts
+from .contacts import Contacts, QuestionBlock
 
 
 __all__ = (
@@ -17,4 +17,5 @@ __all__ = (
     'Requisites',
     'Reports',
     'Contacts',
+    'QuestionBlock',
 )
