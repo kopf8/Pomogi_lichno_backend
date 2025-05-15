@@ -28,10 +28,20 @@ class DomainNames:
 
 
 @dataclass(frozen=True)
-class CoordinateRange:
-    """Диапазон координат."""
+class CoordinateConstants:
+    """Константы для координат.
+
+    LATITUDE_MIN: int - Минимальное значение широты.
+    LATITUDE_MAX: int - Максимальное значение широты.
+    LONGITUDE_MIN: int - Минимальное значение долготы.
+    LONGITUDE_MAX: int - Максимальное значение долготы.
+    MAX_DIGITS: int - Количество знаков.
+    DECIMAL_PLACES: int - Количество знаков после запятой.
+    """
 
     LATITUDE_MIN: int = -90
     LATITUDE_MAX: int = 90
     LONGITUDE_MIN: int = -180
     LONGITUDE_MAX: int = 180
+    MAX_DIGITS: int = 9
+    DECIMAL_PLACES: int = 6
