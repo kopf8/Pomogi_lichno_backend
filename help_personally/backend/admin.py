@@ -1,7 +1,8 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
+from django.utils.html import format_html
 
-from .models import FamilyCard, Reports, Requisites
+from .models import Document, FamilyCard, Reports, Requisites
 
 
 @admin.register(Reports)
@@ -31,3 +32,15 @@ User = get_user_model()
 admin.site.register(FamilyCard)
 
 admin.site.empty_value_display = 'Не задано'
+
+
+@admin.register(Document)
+class DocumentAdmin(admin.ModelAdmin):
+    list_display = ('name', 'thumbnail_preview')
+    fields = ('name', 'original_image', 'thumbnail_preview')
+    readonly_fields = ('thumbnail_preview',)
+
+    def thumbnail_preview(self, obj):
+        if obj.thumbnail:
+            return format_html('<img src="{}"/>', obj.thumbnail.url)
+        return 'No image'

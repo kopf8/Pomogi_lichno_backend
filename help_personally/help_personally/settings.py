@@ -170,3 +170,5 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'uploads')
 MEDIA_URL = '/media/'
 
 FAMILY_IMAGES_FOLDER = 'family/'
+DOCUMENT_IMAGES_FOLDER = 'document_images/'
+DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
