@@ -1,4 +1,5 @@
 """Константы."""
+from dataclasses import dataclass
 
 NAME_MAX_LENGTH: int = 200
 EMAIL_MAX_LENGTH: int = 300
@@ -14,3 +15,13 @@ ACCOUNT_MAX_LENGTH: int = 20
 INN_MAX_LENGTH: int = 12
 OGRN_MAX_LENGTH: int = 15
 YEARS_MAX_LENGTH: int = 4
+
+
+@dataclass(frozen=True)
+class DomainNames:
+    """Доменные имена."""
+
+    TELEGRAM: tuple[str] = ('t.me', 'telegram')
+    VK: tuple[str] = ('vk.com', 'ВКонтакте')
+    YOUTUBE: tuple[str] = ('youtube.com', 'YouTube')
+    OK: tuple[str] = ('ok.ru', 'Одноклассники')
