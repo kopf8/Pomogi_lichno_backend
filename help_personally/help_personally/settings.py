@@ -68,6 +68,7 @@ INSTALLED_APPS = [
     'drf_yasg',
     'backend.apps.BackendConfig',
     'mdeditor',
+    'phonenumber_field',
 ]
 
 MIDDLEWARE = [
