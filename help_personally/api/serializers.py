@@ -7,7 +7,6 @@ class RequisitesSerializer(serializers.ModelSerializer):
     class Meta:
         model = Requisites
         fields = (
-            'id',
             'name',
             'inn',
             'kpp',
@@ -40,3 +39,12 @@ class QuestionBlockSerializer(serializers.ModelSerializer):
     class Meta:
         model = QuestionBlock
         fields = ('label', 'content',)
+
+
+# class DocumentSerializer(serializers.ModelSerializer):
+#     class Meta:
+#         model = Document
+#         fields = (
+#             'name',
+#             'image',
+#         )

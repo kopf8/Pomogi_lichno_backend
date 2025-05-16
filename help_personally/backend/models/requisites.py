@@ -5,7 +5,8 @@ from ..constants import (
     MAX_LENGTH,
     ACCOUNT_MAX_LENGTH,
     INN_MAX_LENGTH,
-    OGRN_MAX_LENGTH)
+    OGRN_MAX_LENGTH,
+)
 
 
 class Requisites(models.Model):
@@ -17,11 +18,15 @@ class Requisites(models.Model):
     ogrn = models.CharField('ОГРН/ОГРНИП', max_length=OGRN_MAX_LENGTH)
     current_account = models.CharField('Расчётный счёт', max_length=ACCOUNT_MAX_LENGTH)
     bik = models.CharField('БИК', max_length=KPP_BIK_MAX_LENGTH)
-    executive_director = models.CharField('Исполнительный директор', max_length=MAX_LENGTH)
+    executive_director = models.CharField(
+        'Исполнительный директор', max_length=MAX_LENGTH
+    )
     email = models.EmailField(
         'Почта',
     )
-    correspondent_account = models.CharField('Корреспондентский счёт', max_length=ACCOUNT_MAX_LENGTH)
+    correspondent_account = models.CharField(
+        'Корреспондентский счёт', max_length=ACCOUNT_MAX_LENGTH
+    )
     address = models.TextField(
         'Юридический адрес',
     )

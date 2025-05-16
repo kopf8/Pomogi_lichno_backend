@@ -18,3 +18,8 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
 class QuestionBlockViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = QuestionBlock.objects.all()
     serializer_class = QuestionBlockSerializer
+
+
+# class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
+#     queryset = Document.objects.all()
+#     serializer_class = DocumentSerializer
