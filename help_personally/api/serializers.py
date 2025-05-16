@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from backend.models import Requisites, Document
+from backend.models import Requisites
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
@@ -20,10 +20,10 @@ class RequisitesSerializer(serializers.ModelSerializer):
         )
 
 
-class DocumentSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Document
-        fields = (
-            'name',
-            'image',
-        )
+# class DocumentSerializer(serializers.ModelSerializer):
+#     class Meta:
+#         model = Document
+#         fields = (
+#             'name',
+#             'image',
+#         )
