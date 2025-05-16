@@ -6,18 +6,14 @@ from django.db import migrations
 def add_initial_question_blocks(apps, schema_editor):
     QuestionBlock = apps.get_model('backend', 'QuestionBlock')
 
-    blocks_to_create = [
-        QuestionBlock(
-            label='У ВАС ЕСТЬ ВОПРОСЫ?',
-            content=(
-                '**Мы будем рады оперативно на них ответить или '
-                'просто пообщаться с Вами.**\n Пожалуйста, пишите и не стесняйтесь!\n\n'
-                'Часы работы: **10:00 — 18:00**'
-            ),
+    QuestionBlock.objects.create(
+        label='У ВАС ЕСТЬ ВОПРОСЫ?',
+        content=(
+            '**Мы будем рады оперативно на них ответить или '
+            'просто пообщаться с Вами.**\n Пожалуйста, пишите и не стесняйтесь!\n\n'
+            'Часы работы: **10:00 — 18:00**'
         ),
-    ]
-
-    QuestionBlock.objects.bulk_create(blocks_to_create)
+    )
 
 
 class Migration(migrations.Migration):
