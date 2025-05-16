@@ -41,8 +41,8 @@ def add_initial_contacts(apps, schema_editor):
             contact_type='address',
             label='наш адрес',
             details=['143591, Московская область, с. Рождествено, Сиреневый б-р, д. 4, помещ. 28'],
-            latitude=55.7558,
-            longitude=37.6173,
+            latitude=55.863803,
+            longitude=37.044259,
         ),
     ]
 
