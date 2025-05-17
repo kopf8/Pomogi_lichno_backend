@@ -5,8 +5,8 @@ from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.utils import timezone
 
-from ..constants import YEARS_MAX_LENGTH
-from ..validators import validate_pdf_size
+from backend.constants import YEARS_MAX_LENGTH
+from backend.validators import validate_pdf_size
 
 
 class Reports(models.Model):
