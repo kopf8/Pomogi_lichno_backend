@@ -63,6 +63,12 @@ class ContactsConstants:
 
     MAX_LENGTH_LABEL: int = 100
     MAX_LENGTH_LABEL_CONTACT_TYPE: int = 20
+    HELP_TEXT_DETAILS: str = (
+        'Список значений в формате JSON. '
+        'Необходимо указывать в квадратных скобках и перечислять значения '
+        'через запятую, например: ["value1", "value2"]. '
+        'Значения должны быть в двойных кавычках.'
+    )
 
 
 @dataclass(frozen=True)

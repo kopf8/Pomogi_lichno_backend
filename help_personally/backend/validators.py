@@ -6,8 +6,12 @@ from urllib.parse import urlparse
 from django.core.exceptions import ValidationError  # type:ignore
 from django.core.validators import URLValidator
 
-from .constants import (NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, PASSWORD_MAX_LENGTH,
-                        DomainNames)
+from .constants import (
+    NAME_MAX_LENGTH,
+    EMAIL_MAX_LENGTH,
+    PASSWORD_MAX_LENGTH,
+    DomainNames,
+)
 
 
 def validate_username(username):
@@ -50,6 +54,18 @@ class MaxLengthPasswordValidator:
 
 
 def validate_social_url(value, expected_domain, service_name):
+    """Универсальный валидатор URL для социальных сетей.
+
+    Проверяет:
+    - что значение не пустое и не состоит только из пробелов;
+    - что значение является корректным URL;
+    - что домен URL соответствует ожидаемому домену.
+
+    Аргументы:
+        value: str - Введённый URL.
+        expected_domain: str - Ожидаемый домен (например, 't.me').
+        service_name: str - Название сервиса для пользовательского сообщения об ошибке.
+    """
     if not value or not value.strip():
         raise ValidationError(f'Ссылка на {service_name} не может быть пустой.')
 
@@ -60,16 +76,40 @@ def validate_social_url(value, expected_domain, service_name):
 
 
 def validate_telegram_url(value):
+    """Валидатор для Telegram-ссылок.
+
+    Проверяет, что URL указывает на допустимый домен t.me.
+    Аргументы:
+        value: str - Введённый URL.
+    """
     validate_social_url(value, *DomainNames.TELEGRAM)
 
 
 def validate_vk_url(value):
+    """Валидатор для ссылок на ВКонтакте.
+
+    Проверяет, что URL указывает на допустимый домен vk.com.
+    Аргументы:
+        value: str - Введённый URL.
+    """
     validate_social_url(value, *DomainNames.VK)
 
 
 def validate_youtube_url(value):
+    """Валидатор для ссылок на YouTube.
+
+    Проверяет, что URL указывает на допустимый домен youtube.com.
+    Аргументы:
+        value: str - Введённый URL.
+    """
     validate_social_url(value, *DomainNames.YOUTUBE)
 
 
 def validate_ok_url(value):
+    """Валидатор для ссылок на Одноклассники.
+
+    Проверяет, что URL указывает на допустимый домен ok.ru.
+    Аргументы:
+        value: str - Введённый URL.
+    """
     validate_social_url(value, *DomainNames.OK)
