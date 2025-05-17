@@ -2,7 +2,12 @@ from django.http import FileResponse
 from rest_framework import viewsets
 from rest_framework.decorators import action
 
-from backend.models import Requisites, Contacts, QuestionBlock, Reports
+from backend.models import (
+    Requisites,
+    Contacts,
+    QuestionBlock,
+    Reports
+)
 from .serializers import (
     RequisitesSerializer,
     ContactsSerializer,
