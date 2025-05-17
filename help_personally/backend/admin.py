@@ -2,13 +2,7 @@ from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.utils.html import format_html
 
-from .models import (
-    FamilyCard,
-    Reports,
-    Requisites,
-    Contacts,
-    QuestionBlock
-)
+from .models import FamilyCard, Reports, Requisites, Contacts, QuestionBlock
 
 
 @admin.register(Reports)

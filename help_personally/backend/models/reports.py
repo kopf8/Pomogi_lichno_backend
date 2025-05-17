@@ -3,6 +3,7 @@ from django.db import models
 from django.utils import timezone
 
 from ..constants import YEARS_MAX_LENGTH
+from ..validators import validate_pdf_size
 
 
 class Reports(models.Model):
@@ -12,7 +13,7 @@ class Reports(models.Model):
     pdf_file = models.FileField(
         'PDF файл',
         upload_to='reports/',
-        validators=[FileExtensionValidator(['pdf'])],
+        validators=[FileExtensionValidator(['pdf']), validate_pdf_size],
         help_text='Загрузите PDF файл с годовым отчётом',
     )
     uploaded_at = models.DateTimeField('Дата загрузки', default=timezone.now)
