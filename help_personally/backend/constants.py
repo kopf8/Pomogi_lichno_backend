@@ -17,6 +17,11 @@ INN_MAX_LENGTH: int = 12
 OGRN_MAX_LENGTH: int = 15
 YEARS_MAX_LENGTH: int = 4
 
+DOCUMENT_THUMBNAIL_MAX_WIDTH = 420
+DOCUMENT_THUMBNAIL_MAX_HEIGHT = 592
+DOCUMENT_NAME_MAX_LENGTH = 40
+DOCUMENT_THUMBNAIL_DEFAULT_EXTENSION = 'JPEG'
+
 MAX_FILE_SIZE: int = 50 * 1024 * 1024  # 50MB for PDF reports
 
 
@@ -60,6 +65,12 @@ class ContactsConstants:
 
     MAX_LENGTH_LABEL: int = 100
     MAX_LENGTH_LABEL_CONTACT_TYPE: int = 20
+    HELP_TEXT_DETAILS: str = (
+        'Список значений в формате JSON. '
+        'Необходимо указывать в квадратных скобках и перечислять значения '
+        'через запятую, например: ["value1", "value2"]. '
+        'Значения должны быть в двойных кавычках.'
+    )
 
 
 @dataclass(frozen=True)

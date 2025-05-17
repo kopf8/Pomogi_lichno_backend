@@ -54,6 +54,7 @@ DEBUG = bool(env_settings.debug)
 
 ALLOWED_HOSTS = env_settings.allowed_hosts
 
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -115,7 +116,8 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+        'NAME': 'django.contrib.auth.password_validation.'
+        'UserAttributeSimilarityValidator',
     },
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
@@ -169,3 +171,5 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'uploads')
 MEDIA_URL = '/media/'
 
 FAMILY_IMAGES_FOLDER = 'family/'
+DOCUMENT_IMAGES_FOLDER = 'document_images/'
+DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
