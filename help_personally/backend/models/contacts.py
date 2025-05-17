@@ -1,16 +1,41 @@
 from django.db import models
 from django.core.exceptions import ValidationError
-from django.core.validators import validate_email, MinValueValidator, MaxValueValidator
+from django.core.validators import (
+    validate_email,
+    MinValueValidator,
+    MaxValueValidator,
+)
 from phonenumber_field.validators import validate_international_phonenumber
 from mdeditor.fields import MDTextField
 
-from backend.validators import (validate_telegram_url, validate_vk_url,
-                                validate_youtube_url, validate_ok_url)
-from backend.constants import (CoordinateConstants, ContactsConstants,
-                               QuestionBlockConstants)
+from backend.validators import (
+    validate_telegram_url,
+    validate_vk_url,
+    validate_youtube_url,
+    validate_ok_url,
+)
+from backend.constants import (
+    CoordinateConstants,
+    ContactsConstants,
+    QuestionBlockConstants,
+)
 
 
 class Contacts(models.Model):
+    """Модель для хранения контактной информации.
+
+    Поддерживает различные типы контактов (телефон, email, соцсети и адрес),
+    подписи к ним, список значений (деталей) и, при необходимости,
+    координаты (широту и долготу) для отображения на карте.
+
+    Атрибуты:
+        contact_type: str - Тип контакта, выбирается из предопределённого списка.
+        label: str - Подпись к контакту (например, 'Техническая поддержка').
+        details: list[str] - Список значений (например, номера телефонов или URL).
+        latitude: Decimal - Широта для типа 'address'.
+        longitude: Decimal - Долгота для типа 'address'.
+    """
+
     CONTACT_TYPE_CHOICES = [
         ('phone', 'Телефон'),
         ('email', 'Электронная почта'),
@@ -62,7 +87,13 @@ class Contacts(models.Model):
         return f'{self.get_contact_type_display()}: {self.label}'
 
     def clean(self):
-        """Валидация содержимого details в зависимости от типа"""
+        """Валидация полей.
+
+        - Проверяет, что 'details' является непустым списком строк.
+        - Применяет соответствующий валидатор (email, телефон, URL соцсети и т.д.)
+          к каждому элементу списка 'details'.
+        - Если тип контакта не 'address', координаты не должны быть указаны.
+        """
         if not isinstance(self.details, list):
             raise ValidationError({'details': 'Поле должно быть списком строк.'})
         if not self.details:
@@ -88,6 +119,15 @@ class Contacts(models.Model):
 
 
 class QuestionBlock(models.Model):
+    """Модель для блока с вопросом и описанием.
+
+    Используется для отображения заголовка и markdown-контента
+    в разделе 'У вас есть вопросы?' или аналогичных информационных блоках.
+    Атрибуты:
+        label: str - Заголовок блока.
+        content: str - Контент блока в формате Markdown.
+    """
+
     label = models.CharField(
         'Заголовок', max_length=QuestionBlockConstants.MAX_LENGTH_LABEL
     )
