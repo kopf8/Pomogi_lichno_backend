@@ -1,10 +1,13 @@
 """Валидаторы."""
 
 import re  # type:ignore
+from urllib.parse import urlparse
 
 from django.core.exceptions import ValidationError  # type:ignore
+from django.core.validators import URLValidator
 
-from .constants import NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, PASSWORD_MAX_LENGTH
+from .constants import (NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, PASSWORD_MAX_LENGTH,
+                        DomainNames)
 
 
 def validate_username(username):
@@ -44,3 +47,29 @@ class MaxLengthPasswordValidator:
     def get_help_text(self):
         """Справка."""
         return f'Длина пароля не должна превышать {self.max_length} символов.'
+
+
+def validate_social_url(value, expected_domain, service_name):
+    if not value or not value.strip():
+        raise ValidationError(f'Ссылка на {service_name} не может быть пустой.')
+
+    URLValidator()(value)
+    parsed = urlparse(value)
+    if parsed.netloc.lower() != expected_domain.lower():
+        raise ValidationError(f'Ссылка должна вести на "{expected_domain}".')
+
+
+def validate_telegram_url(value):
+    validate_social_url(value, *DomainNames.TELEGRAM)
+
+
+def validate_vk_url(value):
+    validate_social_url(value, *DomainNames.VK)
+
+
+def validate_youtube_url(value):
+    validate_social_url(value, *DomainNames.YOUTUBE)
+
+
+def validate_ok_url(value):
+    validate_social_url(value, *DomainNames.OK)

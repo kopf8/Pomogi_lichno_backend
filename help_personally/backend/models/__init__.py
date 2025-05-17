@@ -6,6 +6,7 @@ from .family_image import FamilyImage
 from .requisites import Requisites
 from .reports import Reports
 from .document import Document
+from .contacts import Contacts, QuestionBlock
 
 
 __all__ = (
@@ -17,4 +18,6 @@ __all__ = (
     'Requisites',
     'Reports',
     'Document',
+    'Contacts',
+    'QuestionBlock',
 )

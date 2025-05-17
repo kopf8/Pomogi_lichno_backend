@@ -9,8 +9,8 @@
 
 ```
  git clone https://github.com/OksShubina/Pomogi_lichno_backend.git
- git checkout develop
  cd Pomogi_lichno_backend
+ git checkout develop
  python3.12 -m venv .venv
  source .venv/bin/activate
  pip install -r requirements.txt 
@@ -20,9 +20,11 @@
  python manage.py migrate
  python manage.py runserver
 ```
-* Если при коммите линтер Ruff выдал ошибки, то вероятнее всего он их исправит(в `.pre-commit-config.yaml` добавлен аргумент --fix).
-Поэтому просто запустить повторно, исправленные автоматически файлы должны пройти проверку.
-* запустить линтер отдельно можно командой `pre-commit run` (для файлов, добавленных к коммиту) или для всех файлов проекта `pre-commit run --all-files` 
+* Если при коммите линтер Ruff выдал ошибки, то некоторые из них исправит(в `.pre-commit-config.yaml` добавлен аргумент --fix).
+Поэтому просто запустите повторно, исправленные автоматически файлы должны пройти проверку.
+* запустить линтер отдельно можно командой `pre-commit run` (для файлов, добавленных к коммиту) или для всех файлов проекта `pre-commit run --all-files`
+*  Для показа изменений при ошибках  запустите `pre-commit run --show-diff-on-failure`
+*  `pre-commit run --help` покажет осталные доступные опции. 
 
 
 ## Конфигурация

@@ -54,8 +54,6 @@ DEBUG = bool(env_settings.debug)
 ALLOWED_HOSTS = env_settings.allowed_hosts
 
 
-
-
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -68,6 +66,7 @@ INSTALLED_APPS = [
     'drf_yasg',
     'backend.apps.BackendConfig',
     'mdeditor',
+    'phonenumber_field',
 ]
 
 MIDDLEWARE = [
@@ -116,7 +115,8 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+        'NAME': 'django.contrib.auth.password_validation.'
+        'UserAttributeSimilarityValidator',
     },
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
