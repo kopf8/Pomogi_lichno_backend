@@ -1,26 +1,71 @@
+import os
+from io import BytesIO
+from django.core.files.base import ContentFile
 from django.conf import settings
 from django.db import models
-from django.db.models.signals import pre_delete
 from django.dispatch import receiver
-from versatileimagefield.fields import VersatileImageField
+from django.db.models.signals import pre_save, post_delete
+from PIL import Image
 
-from backend.constants import DOCUMENT_NAME_MAX_LENGTH
+from backend.constants import (
+    DOCUMENT_NAME_MAX_LENGTH,
+    DOCUMENT_THUMBNAIL_DEFAULT_EXTENSION,
+    DOCUMENT_THUMBNAIL_MAX_HEIGHT,
+    DOCUMENT_THUMBNAIL_MAX_WIDTH,
+)
+
+
+def upload_to(instance, filename):
+    return f'{settings.DOCUMENT_IMAGES_FOLDER}/{filename}'
 
 
 class Document(models.Model):
     """Учредительные документы."""
 
-    name = models.CharField(
-        verbose_name='Название документа', max_length=DOCUMENT_NAME_MAX_LENGTH
+    name = models.CharField('Название документа', max_length=DOCUMENT_NAME_MAX_LENGTH)
+    original_image = models.ImageField(upload_to=upload_to)
+    thumbnail = models.ImageField(
+        upload_to=settings.DOCUMENT_THUMBNAILS_FOLDER, blank=True
     )
-    image = VersatileImageField(
-        'Изображение документа', upload_to=settings.DOCUMENT_IMAGES_FOLDER
-    )
+
+    class Meta:
+        verbose_name = 'Документ'
+        verbose_name_plural = 'Документы'
+
+    def __str__(self):
+        return self.name
+
+    def create_thumbnail(self):
+        """Создает превью на основе исходного изображения."""
+        img = Image.open(self.original_image)
+        img.thumbnail((DOCUMENT_THUMBNAIL_MAX_WIDTH, DOCUMENT_THUMBNAIL_MAX_HEIGHT))
+
+        with BytesIO() as thumb_io:
+            save_format = img.format or DOCUMENT_THUMBNAIL_DEFAULT_EXTENSION
+            save_kwargs = {'format': save_format}
+
+            img.save(thumb_io, **save_kwargs)
+
+            self.thumbnail.save(
+                f'{self.original_image.name}_thumbnail',
+                ContentFile(thumb_io.getvalue()),
+                save=False,
+            )
 
 
-@receiver(pre_delete, sender=Document)
-def delete_document_images(sender, instance, **kwargs):
-    """Удаляет изображения, связанные с удаляемым документом."""
+@receiver(pre_save, sender=Document)
+def generate_thumbnail(sender, instance, **kwargs):
+    if (
+        not instance.pk
+        or instance.original_image != sender.objects.get(pk=instance.pk).original_image
+    ):
+        instance.create_thumbnail()
 
-    instance.image.delete_all_created_images()
-    instance.image.delete(save=False)
+
+@receiver(post_delete, sender=Document)
+def delete_image_files(sender, instance, **kwargs):
+    if instance.original_image and os.path.isfile(instance.original_image.path):
+        os.remove(instance.original_image.path)
+
+    if instance.thumbnail and os.path.isfile(instance.thumbnail.path):
+        os.remove(instance.thumbnail.path)

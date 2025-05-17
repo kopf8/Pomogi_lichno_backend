@@ -1,13 +1,16 @@
 from rest_framework import serializers
 
-from backend.models import Requisites
+from backend.models import (
+    Requisites,
+    Contacts,
+    QuestionBlock,
+)
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
     class Meta:
         model = Requisites
         fields = (
-            'id',
             'name',
             'inn',
             'kpp',
@@ -19,3 +22,54 @@ class RequisitesSerializer(serializers.ModelSerializer):
             'correspondent_account',
             'address',
         )
+
+
+class ContactsSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели Contacts.
+
+    Сериализует поля `contact_type`, `label` и `details`.
+    При сериализации объекта с типом 'address' дополнительно
+    добавляет координаты `latitude` и `longitude`.
+    """
+    class Meta:
+        model = Contacts
+        fields = ('contact_type', 'label', 'details',)
+
+    def to_representation(self, instance):
+        """Расширяет представление сериализованных данных.
+
+        Если тип контакта — 'address', добавляет координаты.
+
+        Аргументы:
+            instance (Contacts): Экземпляр модели контакта.
+
+        Возвращает:
+            dict: Словарь с сериализованными данными.
+        """
+        data = super().to_representation(instance)
+
+        if instance.contact_type == 'address':
+            data['latitude'] = instance.latitude
+            data['longitude'] = instance.longitude
+
+        return data
+
+
+class QuestionBlockSerializer(serializers.ModelSerializer):
+    """
+    Сериализатор для модели QuestionBlock.
+
+    Сериализует поля `label` (заголовок) и `content` (markdown-содержимое).
+    """
+    class Meta:
+        model = QuestionBlock
+        fields = ('label', 'content',)
+
+
+# class DocumentSerializer(serializers.ModelSerializer):
+#     class Meta:
+#         model = Document
+#         fields = (
+#             'name',
+#             'image',
+#         )

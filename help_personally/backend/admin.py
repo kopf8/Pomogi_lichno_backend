@@ -2,11 +2,15 @@ from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.utils.html import format_html
 
-from backend.constants import (
-    DOCUMENT_PREVIEW_IMAGE_MAX_HEIGHT,
-    DOCUMENT_PREVIEW_IMAGE_MAX_WIDTH,
+from .models import (
+    Contacts,
+    Document,
+    FamilyCard,
+    QuestionBlock,
+    Reports,
+    Requisites,
+    FrequentQuestion,
 )
-from .models import Document, FamilyCard, Reports, Requisites, FrequentQuestion
 
 
 @admin.register(Reports)
@@ -31,6 +35,23 @@ class RequisitesAdmin(admin.ModelAdmin):
     list_editable = ('current_account', 'bik', 'correspondent_account', 'address')
 
 
+@admin.register(Contacts)
+class ContactsAdmin(admin.ModelAdmin):
+    list_display = (
+        'contact_type',
+        'label',
+        'details',
+    )
+
+
+@admin.register(QuestionBlock)
+class QuestionBlockAdmin(admin.ModelAdmin):
+    list_display = (
+        'label',
+        'content',
+    )
+
+
 User = get_user_model()
 
 admin.site.register(FamilyCard)
@@ -40,15 +61,13 @@ admin.site.empty_value_display = 'Не задано'
 
 @admin.register(Document)
 class DocumentAdmin(admin.ModelAdmin):
-    list_display = ('name', 'preview')
-    readonly_fields = ('preview',)
+    list_display = ('name', 'thumbnail_preview')
+    fields = ('name', 'original_image', 'thumbnail_preview')
+    readonly_fields = ('thumbnail_preview',)
 
-    def preview(self, obj):
-        if obj.image:
-            image = obj.image.thumbnail[
-                f'{DOCUMENT_PREVIEW_IMAGE_MAX_WIDTH}x{DOCUMENT_PREVIEW_IMAGE_MAX_HEIGHT}'
-            ].url
-            return format_html('<img src="{}"/>', image)
+    def thumbnail_preview(self, obj):
+        if obj.thumbnail:
+            return format_html('<img src="{}"/>', obj.thumbnail.url)
         return 'No image'
 
 
