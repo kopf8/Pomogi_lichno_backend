@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """
 Django settings for help_personally project.
 
@@ -52,9 +53,6 @@ SECRET_KEY = env_settings.secret_key.get_secret_value()
 DEBUG = bool(env_settings.debug)
 
 ALLOWED_HOSTS = env_settings.allowed_hosts
-
-
-
 
 INSTALLED_APPS = [
     'django.contrib.admin',

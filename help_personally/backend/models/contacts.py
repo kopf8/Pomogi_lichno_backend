@@ -4,10 +4,17 @@ from django.core.validators import validate_email, MinValueValidator, MaxValueVa
 from phonenumber_field.validators import validate_international_phonenumber
 from mdeditor.fields import MDTextField
 
-from backend.validators import (validate_telegram_url, validate_vk_url,
-                                validate_youtube_url, validate_ok_url)
-from backend.constants import (CoordinateConstants, ContactsConstants,
-                               QuestionBlockConstants)
+from backend.validators import (
+    validate_telegram_url,
+    validate_vk_url,
+    validate_youtube_url,
+    validate_ok_url,
+)
+from backend.constants import (
+    CoordinateConstants,
+    ContactsConstants,
+    QuestionBlockConstants,
+)
 
 
 class Contacts(models.Model):
@@ -31,23 +38,30 @@ class Contacts(models.Model):
     }
 
     contact_type = models.CharField(
-        'Тип контакта', choices=CONTACT_TYPE_CHOICES,
+        'Тип контакта',
+        choices=CONTACT_TYPE_CHOICES,
         max_length=ContactsConstants.MAX_LENGTH_LABEL_CONTACT_TYPE,
     )
     label = models.CharField('Подпись', max_length=ContactsConstants.MAX_LENGTH_LABEL)
     details = models.JSONField('Детали', default=list, blank=True)
 
     latitude = models.DecimalField(
-        'Широта', max_digits=CoordinateConstants.MAX_DIGITS,
-        decimal_places=CoordinateConstants.DECIMAL_PLACES, null=True, blank=True,
+        'Широта',
+        max_digits=CoordinateConstants.MAX_DIGITS,
+        decimal_places=CoordinateConstants.DECIMAL_PLACES,
+        null=True,
+        blank=True,
         validators=[
             MinValueValidator(CoordinateConstants.LATITUDE_MIN),
             MaxValueValidator(CoordinateConstants.LATITUDE_MAX),
         ],
     )
     longitude = models.DecimalField(
-        'Долгота', max_digits=CoordinateConstants.MAX_DIGITS,
-        decimal_places=CoordinateConstants.DECIMAL_PLACES, null=True, blank=True,
+        'Долгота',
+        max_digits=CoordinateConstants.MAX_DIGITS,
+        decimal_places=CoordinateConstants.DECIMAL_PLACES,
+        null=True,
+        blank=True,
         validators=[
             MinValueValidator(CoordinateConstants.LONGITUDE_MIN),
             MaxValueValidator(CoordinateConstants.LONGITUDE_MAX),
@@ -69,8 +83,7 @@ class Contacts(models.Model):
             raise ValidationError({'details': 'Поле не должно быть пустым.'})
         if self.contact_type != 'address' and (self.latitude or self.longitude):
             raise ValidationError(
-                'Координаты (широта и долгота) можно указывать только для типа '
-                '"Адрес".'
+                'Координаты (широта и долгота) можно указывать только для типа "Адрес".'
             )
         errors = []
         validator = self.CONTACT_VALIDATORS.get(self.contact_type)

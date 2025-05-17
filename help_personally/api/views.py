@@ -3,8 +3,12 @@ from rest_framework import viewsets
 from rest_framework.decorators import action
 
 from backend.models import Requisites, Contacts, QuestionBlock, Reports
-from .serializers import (RequisitesSerializer, ContactsSerializer,
-                          QuestionBlockSerializer, ReportsSerializer)
+from .serializers import (
+    RequisitesSerializer,
+    ContactsSerializer,
+    QuestionBlockSerializer,
+    ReportsSerializer,
+)
 
 
 class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):

@@ -6,8 +6,13 @@ from urllib.parse import urlparse
 from django.core.exceptions import ValidationError  # type:ignore
 from django.core.validators import URLValidator
 
-from .constants import (NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, PASSWORD_MAX_LENGTH,
-                        DomainNames)
+from .constants import (
+    NAME_MAX_LENGTH,
+    EMAIL_MAX_LENGTH,
+    PASSWORD_MAX_LENGTH,
+    DomainNames,
+    MAX_FILE_SIZE,
+)
 
 
 def validate_username(username):
@@ -73,3 +78,9 @@ def validate_youtube_url(value):
 
 def validate_ok_url(value):
     validate_social_url(value, *DomainNames.OK)
+
+
+def validate_pdf_size(value):
+    filesize = value.size
+    if filesize > MAX_FILE_SIZE:
+        raise ValidationError('Максимальный размер файла для загрузки = 50MB')

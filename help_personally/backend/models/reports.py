@@ -13,13 +13,11 @@ class Reports(models.Model):
         'PDF файл',
         upload_to='reports/',
         validators=[FileExtensionValidator(['pdf'])],
-        help_text='Загрузите PDF файл с годовым отчётом'
+        help_text='Загрузите PDF файл с годовым отчётом',
     )
     uploaded_at = models.DateTimeField('Дата загрузки', default=timezone.now)
     file_size = models.PositiveIntegerField(
-        'Размер файла (байт)',
-        editable=False,
-        null=True
+        'Размер файла (байт)', editable=False, null=True
     )
 
     def save(self, *args, **kwargs):

@@ -23,7 +23,11 @@ class RequisitesSerializer(serializers.ModelSerializer):
 class ContactsSerializer(serializers.ModelSerializer):
     class Meta:
         model = Contacts
-        fields = ('contact_type', 'label', 'details',)
+        fields = (
+            'contact_type',
+            'label',
+            'details',
+        )
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
@@ -38,7 +42,10 @@ class ContactsSerializer(serializers.ModelSerializer):
 class QuestionBlockSerializer(serializers.ModelSerializer):
     class Meta:
         model = QuestionBlock
-        fields = ('label', 'content',)
+        fields = (
+            'label',
+            'content',
+        )
 
 
 # class DocumentSerializer(serializers.ModelSerializer):
@@ -53,4 +60,9 @@ class QuestionBlockSerializer(serializers.ModelSerializer):
 class ReportsSerializer(serializers.ModelSerializer):
     class Meta:
         model = Reports
-        fields = ('year', 'pdf_file', 'uploaded_at', 'file_size',)
+        fields = (
+            'year',
+            'pdf_file',
+            'uploaded_at',
+            'file_size',
+        )
