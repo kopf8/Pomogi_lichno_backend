@@ -1,4 +1,5 @@
 """Константы."""
+from dataclasses import dataclass
 
 NAME_MAX_LENGTH: int = 200
 EMAIL_MAX_LENGTH: int = 300
@@ -14,3 +15,55 @@ ACCOUNT_MAX_LENGTH: int = 20
 INN_MAX_LENGTH: int = 12
 OGRN_MAX_LENGTH: int = 15
 YEARS_MAX_LENGTH: int = 4
+
+
+@dataclass(frozen=True)
+class DomainNames:
+    """Доменные имена."""
+
+    TELEGRAM: tuple[str] = ('t.me', 'telegram')
+    VK: tuple[str] = ('vk.com', 'ВКонтакте')
+    YOUTUBE: tuple[str] = ('youtube.com', 'YouTube')
+    OK: tuple[str] = ('ok.ru', 'Одноклассники')
+
+
+@dataclass(frozen=True)
+class CoordinateConstants:
+    """Константы для координат.
+
+    LATITUDE_MIN: int - Минимальное значение широты.
+    LATITUDE_MAX: int - Максимальное значение широты.
+    LONGITUDE_MIN: int - Минимальное значение долготы.
+    LONGITUDE_MAX: int - Максимальное значение долготы.
+    MAX_DIGITS: int - Количество знаков.
+    DECIMAL_PLACES: int - Количество знаков после запятой.
+    """
+
+    LATITUDE_MIN: int = -90
+    LATITUDE_MAX: int = 90
+    LONGITUDE_MIN: int = -180
+    LONGITUDE_MAX: int = 180
+    MAX_DIGITS: int = 9
+    DECIMAL_PLACES: int = 6
+
+
+@dataclass(frozen=True)
+class ContactsConstants:
+    """Константы для модели Contacts.
+
+    MAX_LENGTH_LABEL: int - Максимальная длина значений поля label.
+    MAX_LENGTH_LABEL_CONTACT_TYPE: int - Максимальная длина значений поля contact_type.
+    """
+
+    MAX_LENGTH_LABEL: int = 100
+    MAX_LENGTH_LABEL_CONTACT_TYPE: int = 20
+
+
+@dataclass(frozen=True)
+class QuestionBlockConstants:
+    """Константы для модели QuestionBlock.
+
+    MAX_LENGTH_LABEL: int - Максимальная длина значений поля label.
+    """
+
+    MAX_LENGTH_LABEL: int = 200
