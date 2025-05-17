@@ -36,6 +36,7 @@ class Document(models.Model):
         return self.name
 
     def create_thumbnail(self):
+        """Создает превью на основе исходного изображения."""
         img = Image.open(self.original_image)
         img.thumbnail((DOCUMENT_THUMBNAIL_MAX_WIDTH, DOCUMENT_THUMBNAIL_MAX_HEIGHT))
 
@@ -45,7 +46,6 @@ class Document(models.Model):
 
             img.save(thumb_io, **save_kwargs)
 
-            # Save to thumbnail field
             self.thumbnail.save(
                 f'{self.original_image.name}_thumbnail',
                 ContentFile(thumb_io.getvalue()),
