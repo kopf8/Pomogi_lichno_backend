@@ -16,6 +16,8 @@ INN_MAX_LENGTH: int = 12
 OGRN_MAX_LENGTH: int = 15
 YEARS_MAX_LENGTH: int = 4
 
+MAX_FILE_SIZE: int = 50 * 1024 * 1024 # 50MB for PDF reports
+
 
 @dataclass(frozen=True)
 class DomainNames:

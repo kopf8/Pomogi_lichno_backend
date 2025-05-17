@@ -1,4 +1,6 @@
+from django.core.validators import FileExtensionValidator
 from django.db import models
+from django.utils import timezone
 
 from ..constants import YEARS_MAX_LENGTH
 
@@ -7,7 +9,23 @@ class Reports(models.Model):
     """Модель отчётов."""
 
     year = models.CharField('Год', max_length=YEARS_MAX_LENGTH)
-    pdf_file = models.FileField('PDF', upload_to='reports/')
+    pdf_file = models.FileField(
+        'PDF файл',
+        upload_to='reports/',
+        validators=[FileExtensionValidator(['pdf'])],
+        help_text='Загрузите PDF файл с годовым отчётом'
+    )
+    uploaded_at = models.DateTimeField('Дата загрузки', default=timezone.now)
+    file_size = models.PositiveIntegerField(
+        'Размер файла (байт)',
+        editable=False,
+        null=True
+    )
+
+    def save(self, *args, **kwargs):
+        if self.pdf_file:
+            self.file_size = self.pdf_file.size
+        super().save(*args, **kwargs)
 
     class Meta:
         ordering = ('-year',)

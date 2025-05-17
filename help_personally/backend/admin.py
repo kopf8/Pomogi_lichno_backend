@@ -1,12 +1,28 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
+from django.utils.html import format_html
 
 from .models import FamilyCard, Reports, Requisites, Contacts, QuestionBlock
 
 
 @admin.register(Reports)
 class ReportsAdmin(admin.ModelAdmin):
-    list_display = ('year', 'pdf_file')
+    list_display = ('year', 'file_size_display', 'uploaded_at', 'pdf_link')
+    list_filter = ('year',)
+    search_fields = ('year', 'pdf_file',)
+    readonly_fields = ('file_size', 'uploaded_at',)
+
+    def file_size_display(self, obj):
+        if obj.file_size:
+            return f"{obj.file_size // 1024} KB"
+        return "-"
+    file_size_display.short_description = 'Размер файла'
+
+    def pdf_link(self, obj):
+        if obj.pdf_file:
+            return format_html('<a href="{}" target="_blank">Просмотреть отчёт</a>', obj.pdf_file.url)
+        return "-"
+    pdf_link.short_description = 'Ссылка на файл'
 
 
 @admin.register(Requisites)

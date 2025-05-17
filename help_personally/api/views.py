@@ -1,8 +1,10 @@
+from django.http import FileResponse
 from rest_framework import viewsets
+from rest_framework.decorators import action
 
-from backend.models import Requisites, Contacts, QuestionBlock
+from backend.models import Requisites, Contacts, QuestionBlock, Reports
 from .serializers import (RequisitesSerializer, ContactsSerializer,
-                          QuestionBlockSerializer)
+                          QuestionBlockSerializer, ReportsSerializer)
 
 
 class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
@@ -23,3 +25,13 @@ class QuestionBlockViewSet(viewsets.ReadOnlyModelViewSet):
 # class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
 #     queryset = Document.objects.all()
 #     serializer_class = DocumentSerializer
+
+
+class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Reports.objects.all().order_by('-year')
+    serializer_class = ReportsSerializer
+
+    @action(detail=True, methods=['get'])
+    def download(self, request, pk=None):
+        report = self.get_object()
+        return FileResponse(report.pdf_file, as_attachment=True)
