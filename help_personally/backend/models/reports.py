@@ -1,6 +1,6 @@
 from django.db import models
 
-from ..constants import YEARS_MAX_LENGTH
+from backend.constants import YEARS_MAX_LENGTH
 
 
 class Reports(models.Model):
