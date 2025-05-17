@@ -7,8 +7,8 @@ from django.core.validators import (
 )
 from django.conf import settings
 
-from ..validators import validate_username
-from ..constants import (
+from backend.validators import validate_username
+from backend.constants import (
     NAME_MAX_LENGTH,
     TEXT_MAX_LENGTH,
 )
