@@ -1,8 +1,10 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
+from django.utils.html import format_html
 
 from .models import (
     Contacts,
+    Document,
     FamilyCard,
     QuestionBlock,
     Reports,
@@ -34,12 +36,19 @@ class RequisitesAdmin(admin.ModelAdmin):
 
 @admin.register(Contacts)
 class ContactsAdmin(admin.ModelAdmin):
-    list_display = ('contact_type', 'label', 'details',)
+    list_display = (
+        'contact_type',
+        'label',
+        'details',
+    )
 
 
 @admin.register(QuestionBlock)
 class QuestionBlockAdmin(admin.ModelAdmin):
-    list_display = ('label', 'content',)
+    list_display = (
+        'label',
+        'content',
+    )
 
 
 User = get_user_model()
@@ -47,3 +56,15 @@ User = get_user_model()
 admin.site.register(FamilyCard)
 
 admin.site.empty_value_display = 'Не задано'
+
+
+@admin.register(Document)
+class DocumentAdmin(admin.ModelAdmin):
+    list_display = ('name', 'thumbnail_preview')
+    fields = ('name', 'original_image', 'thumbnail_preview')
+    readonly_fields = ('thumbnail_preview',)
+
+    def thumbnail_preview(self, obj):
+        if obj.thumbnail:
+            return format_html('<img src="{}"/>', obj.thumbnail.url)
+        return 'No image'
