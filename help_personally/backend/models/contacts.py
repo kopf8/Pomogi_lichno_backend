@@ -60,7 +60,10 @@ class Contacts(models.Model):
         max_length=ContactsConstants.MAX_LENGTH_LABEL_CONTACT_TYPE,
     )
     label = models.CharField('Подпись', max_length=ContactsConstants.MAX_LENGTH_LABEL)
-    details = models.JSONField('Детали', default=list, blank=True)
+    details = models.JSONField(
+        'Детали', default=list, blank=True,
+        help_text=ContactsConstants.HELP_TEXT_DETAILS,
+    )
 
     latitude = models.DecimalField(
         'Широта', max_digits=CoordinateConstants.MAX_DIGITS,
