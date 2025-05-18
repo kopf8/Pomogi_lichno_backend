@@ -2,14 +2,45 @@ from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.utils.html import format_html
 
+
 from .models import (
     Contacts,
     Document,
-    FamilyCard,
     QuestionBlock,
+    FamilyCard,
     Reports,
     Requisites,
+    FamilyApplication,
+    FamilyImage,
+    FamilyProject,
 )
+
+
+admin.site.empty_value_display = 'Не задано'
+User = get_user_model()
+
+
+@admin.register(User)
+class UserAdmin(admin.ModelAdmin):
+    """Регистрация админ. страницы пользователей."""
+    ordering = ['id']
+    readonly_fields = ['id', 'password', 'last_login']
+
+    filter_horizontal = (
+        'groups',
+        'user_permissions',
+    )
+    list_display = (
+        'username',
+        'email',
+        'role',
+        'first_name',
+        'last_name',
+        'phone',
+    )
+    list_filter = [
+        'role',
+    ]
 
 
 @admin.register(Reports)
@@ -78,9 +109,65 @@ class QuestionBlockAdmin(admin.ModelAdmin):
 
 User = get_user_model()
 
-admin.site.register(FamilyCard)
 
-admin.site.empty_value_display = 'Не задано'
+class FamilyImageInline(admin.TabularInline):
+    model = FamilyImage
+    extra = 0
+
+    
+@admin.register(FamilyCard)
+class FamilyCardAdmin(admin.ModelAdmin):
+    inlines = [
+        FamilyImageInline,
+    ]
+    list_display = (
+        'family_name',
+        'is_closed',
+        'created_at',
+        'updated_at',        
+    )
+    readonly_fields = ['created_at', 'updated_at',]
+    def __str__(self):
+        return (
+            f'{self.family_name} '
+            f'| created at: {self.created_at} | is closed: '
+            f'{self.is_closed}'
+        )
+    
+
+@admin.register(FamilyApplication)
+class FamilyApplicationAdmin(admin.ModelAdmin):
+    list_display = (
+        'contact_person',
+        'district',
+        'address',
+        'situation',
+        'status',
+        'registration_date',
+    )
+    ordering = ['contact_person',]
+    readonly_fields = ['registration_date',]
+
+
+@admin.register(FamilyImage)
+class FamilyImageAdmin(admin.ModelAdmin):
+    ordering = ('order',)
+
+
+@admin.register(FamilyProject)
+class FamilyProjectAdmin(admin.ModelAdmin):
+    list_display = (
+        'family',
+        'total_amount',
+        'current_amount',
+        'header',
+        'created_at',
+        'updated_at',
+        'is_closed',
+        'is_successful',
+    )
+    ordering = ['family',]
+    readonly_fields = ['created_at', 'updated_at',]
 
 
 @admin.register(Document)
@@ -93,3 +180,4 @@ class DocumentAdmin(admin.ModelAdmin):
         if obj.thumbnail:
             return format_html('<img src="{}"/>', obj.thumbnail.url)
         return 'No image'
+      
