@@ -1,5 +1,7 @@
 from django.db import models
 from django.conf import settings
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 
 from backend.constants import (
     TeamMemberConstants,
@@ -36,3 +38,9 @@ class Position(models.Model):
 
     def __str__(self):
         return self.name
+
+
+@receiver(post_delete, sender=TeamMember)
+def delete_report_file(sender, instance, **kwargs):
+    if instance.photo:
+        instance.photo.delete(save=False)
