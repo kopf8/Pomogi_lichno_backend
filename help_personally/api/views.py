@@ -7,12 +7,14 @@ from backend.models import (
     Contacts,
     QuestionBlock,
     Reports,
+    TeamMember,
 )
 from .serializers import (
     RequisitesSerializer,
     ContactsSerializer,
     QuestionBlockSerializer,
-    ReportsSerializer
+    ReportsSerializer,
+    TeamMemberSerializer,
 )
 
 
@@ -60,3 +62,8 @@ class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
     def download(self, request, pk=None):
         report = self.get_object()
         return FileResponse(report.pdf_file, as_attachment=True)
+
+
+class TeamMemberViewSet(viewsets.ModelViewSet):
+    queryset = TeamMember.objects.select_related('position').all()
+    serializer_class = TeamMemberSerializer

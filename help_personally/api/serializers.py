@@ -90,7 +90,7 @@ class ReportsSerializer(serializers.ModelSerializer):
 
 class TeamMemberSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Reports
+        model = TeamMember
         fields = (
             'name',
             'position',
