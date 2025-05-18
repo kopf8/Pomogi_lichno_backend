@@ -7,7 +7,7 @@ from .requisites import Requisites
 from .reports import Reports
 from .document import Document
 from .contacts import Contacts, QuestionBlock
-from .team_member import TeamMember
+from .team_member import TeamMember, Position
 
 
 __all__ = (
@@ -22,4 +22,5 @@ __all__ = (
     'Contacts',
     'QuestionBlock',
     'TeamMember',
+    'Position',
 )

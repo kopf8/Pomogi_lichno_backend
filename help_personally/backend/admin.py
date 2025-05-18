@@ -10,6 +10,7 @@ from .models import (
     Reports,
     Requisites,
     TeamMember,
+    Position,
 )
 
 
@@ -83,6 +84,13 @@ class TeamMemberAdmin(admin.ModelAdmin):
         'name',
         'position',
         'photo',
+    )
+
+
+@admin.register(Position)
+class PositionAdmin(admin.ModelAdmin):
+    list_display = (
+        'name',
     )
 
 

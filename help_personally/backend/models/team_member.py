@@ -9,9 +9,6 @@ from backend.constants import (
 class TeamMember(models.Model):
     name = models.CharField('Имя', max_length=TeamMemberConstants.MAX_LENGTH_NAME,)
     position = models.ForeignKey('Position', on_delete=models.PROTECT, verbose_name='Должность')
-    position = models.CharField(
-        'Должность', max_length=TeamMemberConstants.MAX_LENGTH_POSITION,
-    )
     photo = models.ImageField('Фотография', upload_to=settings.TEAM_MEMBER_FOLDER,)
 
     class Meta:
