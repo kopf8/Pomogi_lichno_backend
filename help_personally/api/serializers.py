@@ -5,6 +5,7 @@ from backend.models import (
     Contacts,
     QuestionBlock,
     Reports,
+    TeamMember,
 )
 
 
@@ -84,4 +85,14 @@ class ReportsSerializer(serializers.ModelSerializer):
             'pdf_file',
             'uploaded_at',
             'file_size',
+        )
+
+
+class TeamMemberSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Reports
+        fields = (
+            'name',
+            'position',
+            'photo',
         )

@@ -25,6 +25,11 @@ class TeamMember(models.Model):
     )
     position = models.ForeignKey('Position', on_delete=models.PROTECT, verbose_name='Должность')
     photo = models.ImageField('Фотография', upload_to=settings.TEAM_MEMBER_FOLDER,)
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        db_index=True,
+    )
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = 'Член команды'
