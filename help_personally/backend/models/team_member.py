@@ -23,7 +23,11 @@ class TeamMember(models.Model):
             validate_member_name,
         ),
     )
-    position = models.ForeignKey('Position', on_delete=models.PROTECT, verbose_name='Должность')
+    position = models.ForeignKey(
+        'Position',
+        on_delete=models.PROTECT,
+        verbose_name='Должность',
+    )
     photo = models.ImageField('Фотография', upload_to=settings.TEAM_MEMBER_FOLDER,)
     created_at = models.DateTimeField(
         auto_now_add=True,
