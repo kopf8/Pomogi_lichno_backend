@@ -1,5 +1,5 @@
-from django.db import models
 from django.conf import settings
+from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 
@@ -12,6 +12,11 @@ from backend.validators import (
 
 
 class TeamMember(models.Model):
+    """Модель представления члена команды.
+
+    Содержит имя, должность и фотографию участника.
+    """
+
     name = models.CharField(
         'Имя', max_length=TeamMemberConstants.MAX_LENGTH_NAME,
         validators=(
@@ -30,6 +35,8 @@ class TeamMember(models.Model):
 
 
 class Position(models.Model):
+    """Модель должности, связанной с членами команды."""
+
     name = models.CharField('Название должности', max_length=100, unique=True)
 
     class Meta:
@@ -42,5 +49,9 @@ class Position(models.Model):
 
 @receiver(post_delete, sender=TeamMember)
 def delete_report_file(sender, instance, **kwargs):
+    """Обработчик сигнала post_delete для удаления фото из файловой системы.
+
+    Удаляет файл фотографии после удаления объекта TeamMember.
+    """
     if instance.photo:
         instance.photo.delete(save=False)
