@@ -65,5 +65,14 @@ class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для получения членов команды (только чтение).
+
+    Предоставляет эндпоинты:
+    - `list`: список всех членов;
+    - `retrieve`: получение члена команды по ID.
+
+    Использует сериализатор `TeamMemberSerializer`.
+    """
+
     queryset = TeamMember.objects.select_related('position').all()
     serializer_class = TeamMemberSerializer

@@ -89,6 +89,12 @@ class ReportsSerializer(serializers.ModelSerializer):
 
 
 class TeamMemberSerializer(serializers.ModelSerializer):
+    """
+    Сериализатор для модели TeamMember.
+
+    Сериализует поля `name` (Имя), `position` (Должность) и `photo` (Фотография).
+    """
+
     class Meta:
         model = TeamMember
         fields = (
