@@ -24,6 +24,8 @@ DOCUMENT_THUMBNAIL_DEFAULT_EXTENSION = 'JPEG'
 
 FREQUENT_QUESTION_MAX_LENGTH = 100
 
+MAX_FILE_SIZE: int = 50 * 1024 * 1024  # 50MB for PDF reports
+
 
 @dataclass(frozen=True)
 class DomainNames:

@@ -5,8 +5,8 @@ from django.core.validators import (
     MaxLengthValidator,  # type:ignore
 )
 
-from ..validators import validate_username
-from ..constants import SHORT_TEXT_MAX_LENGTH
+from backend.validators import validate_username
+from backend.constants import SHORT_TEXT_MAX_LENGTH
 
 
 class FamilyCard(models.Model):
@@ -36,3 +36,7 @@ class FamilyCard(models.Model):
         ),
         blank=True,
     )
+    class Meta:
+        verbose_name = 'Карточка семьи'
+        verbose_name_plural = 'Карточки семей'
+        

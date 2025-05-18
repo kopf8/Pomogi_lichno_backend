@@ -4,6 +4,7 @@ from backend.models import (
     Requisites,
     Contacts,
     QuestionBlock,
+    Reports,
 )
 
 
@@ -73,3 +74,14 @@ class QuestionBlockSerializer(serializers.ModelSerializer):
 #             'name',
 #             'image',
 #         )
+
+
+class ReportsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Reports
+        fields = (
+            'year',
+            'pdf_file',
+            'uploaded_at',
+            'file_size',
+        )

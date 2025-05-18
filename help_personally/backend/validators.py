@@ -11,6 +11,7 @@ from .constants import (
     EMAIL_MAX_LENGTH,
     PASSWORD_MAX_LENGTH,
     DomainNames,
+    MAX_FILE_SIZE,
 )
 
 
@@ -113,3 +114,9 @@ def validate_ok_url(value):
         value: str - Введённый URL.
     """
     validate_social_url(value, *DomainNames.OK)
+
+
+def validate_pdf_size(value):
+    filesize = value.size
+    if filesize > MAX_FILE_SIZE:
+        raise ValidationError('Максимальный размер файла для загрузки = 50MB')

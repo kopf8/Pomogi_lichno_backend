@@ -2,20 +2,77 @@ from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.utils.html import format_html
 
+
 from .models import (
     Contacts,
     Document,
-    FamilyCard,
     QuestionBlock,
+    FamilyCard,
     Reports,
     Requisites,
     FrequentQuestion,
+    FamilyApplication,
+    FamilyImage,
+    FamilyProject,
 )
+
+
+admin.site.empty_value_display = 'Не задано'
+User = get_user_model()
+
+
+@admin.register(User)
+class UserAdmin(admin.ModelAdmin):
+    """Регистрация админ. страницы пользователей."""
+
+    ordering = ['id']
+    readonly_fields = ['id', 'password', 'last_login']
+
+    filter_horizontal = (
+        'groups',
+        'user_permissions',
+    )
+    list_display = (
+        'username',
+        'email',
+        'role',
+        'first_name',
+        'last_name',
+        'phone',
+    )
+    list_filter = [
+        'role',
+    ]
 
 
 @admin.register(Reports)
 class ReportsAdmin(admin.ModelAdmin):
-    list_display = ('year', 'pdf_file')
+    list_display = ('year', 'file_size_display', 'uploaded_at', 'pdf_link')
+    list_filter = ('year',)
+    search_fields = (
+        'year',
+        'pdf_file',
+    )
+    readonly_fields = (
+        'file_size',
+        'uploaded_at',
+    )
+
+    def file_size_display(self, obj):
+        if obj.file_size:
+            return f'{obj.file_size // 1024} KB'
+        return '-'
+
+    file_size_display.short_description = 'Размер файла'
+
+    def pdf_link(self, obj):
+        if obj.pdf_file:
+            return format_html(
+                '<a href="{}" target="_blank">Просмотреть отчёт</a>', obj.pdf_file.url
+            )
+        return '-'
+
+    pdf_link.short_description = 'Ссылка на файл'
 
 
 @admin.register(Requisites)
@@ -54,9 +111,78 @@ class QuestionBlockAdmin(admin.ModelAdmin):
 
 User = get_user_model()
 
-admin.site.register(FamilyCard)
 
-admin.site.empty_value_display = 'Не задано'
+class FamilyImageInline(admin.TabularInline):
+    model = FamilyImage
+    extra = 0
+
+
+@admin.register(FamilyCard)
+class FamilyCardAdmin(admin.ModelAdmin):
+    inlines = [
+        FamilyImageInline,
+    ]
+    list_display = (
+        'family_name',
+        'is_closed',
+        'created_at',
+        'updated_at',
+    )
+    readonly_fields = [
+        'created_at',
+        'updated_at',
+    ]
+
+    def __str__(self):
+        return (
+            f'{self.family_name} '
+            f'| created at: {self.created_at} | is closed: '
+            f'{self.is_closed}'
+        )
+
+
+@admin.register(FamilyApplication)
+class FamilyApplicationAdmin(admin.ModelAdmin):
+    list_display = (
+        'contact_person',
+        'district',
+        'address',
+        'situation',
+        'status',
+        'registration_date',
+    )
+    ordering = [
+        'contact_person',
+    ]
+    readonly_fields = [
+        'registration_date',
+    ]
+
+
+@admin.register(FamilyImage)
+class FamilyImageAdmin(admin.ModelAdmin):
+    ordering = ('order',)
+
+
+@admin.register(FamilyProject)
+class FamilyProjectAdmin(admin.ModelAdmin):
+    list_display = (
+        'family',
+        'total_amount',
+        'current_amount',
+        'header',
+        'created_at',
+        'updated_at',
+        'is_closed',
+        'is_successful',
+    )
+    ordering = [
+        'family',
+    ]
+    readonly_fields = [
+        'created_at',
+        'updated_at',
+    ]
 
 
 @admin.register(Document)

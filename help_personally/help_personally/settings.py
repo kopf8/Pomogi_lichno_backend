@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """
 Django settings for help_personally project.
 
@@ -172,3 +173,4 @@ MEDIA_URL = '/media/'
 FAMILY_IMAGES_FOLDER = 'family/'
 DOCUMENT_IMAGES_FOLDER = 'document_images/'
 DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
+REPORTS_FOLDER = 'reports/'

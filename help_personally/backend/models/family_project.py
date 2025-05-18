@@ -8,12 +8,12 @@ from django.core.validators import (
 from mdeditor.fields import MDTextField
 
 from .family_card import FamilyCard
-from ..constants import (
+from backend.constants import (
     MONEY_MAX_DIGITS,
     MONEY_DECIMAL_DIGITS,
     SHORT_TEXT_MAX_LENGTH,
 )
-from ..validators import validate_username
+from backend.validators import validate_username
 
 
 class FamilyProject(models.Model):

@@ -5,8 +5,8 @@ from django.core.validators import MaxLengthValidator  # type:ignore
 from django.conf import settings
 
 from .custom_user import CustomUser
-from ..validators import validate_username
-from ..constants import (
+from backend.validators import validate_username
+from backend.constants import (
     NAME_MAX_LENGTH,
     TEXT_MAX_LENGTH,
     SHORT_TEXT_MAX_LENGTH,

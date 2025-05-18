@@ -6,12 +6,12 @@ from django.core.validators import (
     MaxLengthValidator,  # type:ignore
     RegexValidator,
 )
-from ..validators import (
+from backend.validators import (
     validate_username,
     validate_email,
     MaxLengthPasswordValidator,
 )
-from ..constants import (
+from backend.constants import (
     NAME_MAX_LENGTH,
     EMAIL_MAX_LENGTH,
     PASSWORD_MAX_LENGTH,
