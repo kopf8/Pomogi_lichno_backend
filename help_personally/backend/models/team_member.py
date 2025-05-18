@@ -15,7 +15,7 @@ class TeamMember(models.Model):
 
     class Meta:
         verbose_name = 'Член команды'
-        verbose_name_plural = 'Команда'
+        verbose_name_plural = 'Наша команда'
 
     def __str__(self):
         return self.name

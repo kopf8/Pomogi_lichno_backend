@@ -9,6 +9,7 @@ from .models import (
     QuestionBlock,
     Reports,
     Requisites,
+    TeamMember,
 )
 
 
@@ -73,6 +74,15 @@ class QuestionBlockAdmin(admin.ModelAdmin):
     list_display = (
         'label',
         'content',
+    )
+
+
+@admin.register(TeamMember)
+class TeamMemberAdmin(admin.ModelAdmin):
+    list_display = (
+        'name',
+        'position',
+        'photo',
     )
 
 
