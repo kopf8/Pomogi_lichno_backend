@@ -81,3 +81,15 @@ class QuestionBlockConstants:
     """
 
     MAX_LENGTH_LABEL: int = 200
+
+
+@dataclass(frozen=True)
+class TeamMemberConstants:
+    """Константы для модели TeamMember.
+
+    MAX_LENGTH_NAME: int - Максимальная длина значений поля name.
+    MAX_LENGTH_POSITION: int - Максимальная длина значений поля position.
+    """
+
+    MAX_LENGTH_NAME: int = 100
+    MAX_LENGTH_POSITION: int = 100
