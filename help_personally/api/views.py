@@ -64,6 +64,6 @@ class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
         return FileResponse(report.pdf_file, as_attachment=True)
 
 
-class TeamMemberViewSet(viewsets.ModelViewSet):
+class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = TeamMember.objects.select_related('position').all()
     serializer_class = TeamMemberSerializer
