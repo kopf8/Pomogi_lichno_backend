@@ -103,6 +103,8 @@ class TeamMemberSerializer(serializers.ModelSerializer):
     Сериализует поля `name` (Имя), `position` (Должность) и `photo` (Фотография).
     """
 
+    position = serializers.StringRelatedField(read_only=True)
+
     class Meta:
         model = TeamMember
         fields = (
