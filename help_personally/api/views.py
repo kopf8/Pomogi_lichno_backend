@@ -73,6 +73,7 @@ class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class AboutTextViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для чтения информации о фонде."""
 
     queryset = AboutText.objects.all().order_by('-id')
     serializer_class = AboutTextSerializer
