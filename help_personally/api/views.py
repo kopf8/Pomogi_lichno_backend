@@ -8,6 +8,7 @@ from backend.models import (
     QuestionBlock,
     Reports,
     Document,
+    AboutText,
 )
 from .serializers import (
     RequisitesSerializer,
@@ -15,6 +16,7 @@ from .serializers import (
     QuestionBlockSerializer,
     ReportsSerializer,
     DocumentSerializer,
+    AboutTextSerializer,
 )
 
 
@@ -68,3 +70,9 @@ class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
     def download(self, request, pk=None):
         report = self.get_object()
         return FileResponse(report.pdf_file, as_attachment=True)
+
+
+class AboutTextViewSet(viewsets.ReadOnlyModelViewSet):
+
+    queryset = AboutText.objects.all().order_by('-id')
+    serializer_class = AboutTextSerializer

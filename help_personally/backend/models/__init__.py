@@ -13,7 +13,7 @@ from .about_text import AboutText
 
 
 __all__ = (
-    'AboutText'
+    'AboutText',
     'CustomUser',
     'VolunteerApplication',
     'FamilyApplication',
