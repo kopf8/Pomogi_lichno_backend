@@ -10,6 +10,7 @@ from .models import (
     FamilyCard,
     Reports,
     Requisites,
+    FrequentQuestion,
     TeamMember,
     Position,
     FamilyApplication,
@@ -25,6 +26,7 @@ User = get_user_model()
 @admin.register(User)
 class UserAdmin(admin.ModelAdmin):
     """Регистрация админ. страницы пользователей."""
+
     ordering = ['id']
     readonly_fields = ['id', 'password', 'last_login']
 
@@ -132,7 +134,7 @@ class FamilyImageInline(admin.TabularInline):
     model = FamilyImage
     extra = 0
 
-    
+
 @admin.register(FamilyCard)
 class FamilyCardAdmin(admin.ModelAdmin):
     inlines = [
@@ -142,16 +144,20 @@ class FamilyCardAdmin(admin.ModelAdmin):
         'family_name',
         'is_closed',
         'created_at',
-        'updated_at',        
+        'updated_at',
     )
-    readonly_fields = ['created_at', 'updated_at',]
+    readonly_fields = [
+        'created_at',
+        'updated_at',
+    ]
+
     def __str__(self):
         return (
             f'{self.family_name} '
             f'| created at: {self.created_at} | is closed: '
             f'{self.is_closed}'
         )
-    
+
 
 @admin.register(FamilyApplication)
 class FamilyApplicationAdmin(admin.ModelAdmin):
@@ -163,8 +169,12 @@ class FamilyApplicationAdmin(admin.ModelAdmin):
         'status',
         'registration_date',
     )
-    ordering = ['contact_person',]
-    readonly_fields = ['registration_date',]
+    ordering = [
+        'contact_person',
+    ]
+    readonly_fields = [
+        'registration_date',
+    ]
 
 
 @admin.register(FamilyImage)
@@ -184,8 +194,13 @@ class FamilyProjectAdmin(admin.ModelAdmin):
         'is_closed',
         'is_successful',
     )
-    ordering = ['family',]
-    readonly_fields = ['created_at', 'updated_at',]
+    ordering = [
+        'family',
+    ]
+    readonly_fields = [
+        'created_at',
+        'updated_at',
+    ]
 
 
 @admin.register(Document)
@@ -198,4 +213,8 @@ class DocumentAdmin(admin.ModelAdmin):
         if obj.thumbnail:
             return format_html('<img src="{}"/>', obj.thumbnail.url)
         return 'No image'
-      
+
+
+@admin.register(FrequentQuestion)
+class FrequentQuestionAdmin(admin.ModelAdmin):
+    list_display = ('question', 'answer')

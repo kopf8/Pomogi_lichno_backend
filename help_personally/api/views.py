@@ -7,6 +7,7 @@ from backend.models import (
     Contacts,
     QuestionBlock,
     Reports,
+    Document,
     TeamMember,
 )
 from .serializers import (
@@ -14,11 +15,14 @@ from .serializers import (
     ContactsSerializer,
     QuestionBlockSerializer,
     ReportsSerializer,
+    DocumentSerializer,
     TeamMemberSerializer,
 )
 
 
 class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для чтения Реквизитов."""
+
     queryset = Requisites.objects.all()
     serializer_class = RequisitesSerializer
 
@@ -49,12 +53,16 @@ class QuestionBlockViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = QuestionBlockSerializer
 
 
-# class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
-#     queryset = Document.objects.all()
-#     serializer_class = DocumentSerializer
+class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для чтения документов."""
+
+    queryset = Document.objects.all()
+    serializer_class = DocumentSerializer
 
 
 class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для получения отчетов (только чтение)."""
+
     queryset = Reports.objects.all().order_by('-year')
     serializer_class = ReportsSerializer
 

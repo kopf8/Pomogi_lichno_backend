@@ -5,11 +5,14 @@ from backend.models import (
     Contacts,
     QuestionBlock,
     Reports,
+    Document,
     TeamMember,
 )
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели Requisites."""
+
     class Meta:
         model = Requisites
         fields = (
@@ -68,16 +71,21 @@ class QuestionBlockSerializer(serializers.ModelSerializer):
         fields = ('label', 'content',)
 
 
-# class DocumentSerializer(serializers.ModelSerializer):
-#     class Meta:
-#         model = Document
-#         fields = (
-#             'name',
-#             'image',
-#         )
+class DocumentSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели Document."""
+
+    class Meta:
+        model = Document
+        fields = (
+            'name',
+            'original_image',
+            'thumbnail',
+        )
 
 
 class ReportsSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели Reports."""
+
     class Meta:
         model = Reports
         fields = (

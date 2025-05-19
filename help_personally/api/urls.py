@@ -6,6 +6,7 @@ from .views import (
     ContactsViewSet,
     QuestionBlockViewSet,
     ReportsViewSet,
+    DocumentViewSet,
     TeamMemberViewSet,
 )
 
@@ -13,7 +14,7 @@ router_v1 = DefaultRouter()
 router_v1.register(r'requisites', RequisitesViewSet, basename='requisites')
 router_v1.register(r'contacts', ContactsViewSet, basename='contacts')
 router_v1.register(r'questions', QuestionBlockViewSet, basename='questions')
-# router_v1.register(r'documents', DocumentViewSet, basename='documents')
+router_v1.register(r'documents', DocumentViewSet, basename='documents')
 router_v1.register(r'reports', ReportsViewSet, basename='reports')
 router_v1.register(r'team_members', TeamMemberViewSet, basename='team_members')
 
