@@ -1,13 +1,12 @@
-from rest_framework import serializers
-
 from backend.models import (
-    Requisites,
     Contacts,
+    Document,
     QuestionBlock,
     Reports,
-    Document,
+    Requisites,
     TeamMember,
 )
+from rest_framework import serializers
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
