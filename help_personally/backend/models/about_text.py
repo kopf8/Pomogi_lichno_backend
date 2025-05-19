@@ -8,7 +8,8 @@ class AboutText(models.Model):
     """Текст на странице 'О фонде'."""
 
     text = MDTextField(
-        f'Текст "О фонде" в формате markdown; максимум {AboutConstants.MAX_LENGTH_TEXT} символов',
+        f'Текст "О фонде" в формате markdown; максимум '
+        f'{AboutConstants.MAX_LENGTH_TEXT} символов',
         max_length=AboutConstants.MAX_LENGTH_TEXT,
         default=AboutConstants.DEFAULT_TEXT,
     )
