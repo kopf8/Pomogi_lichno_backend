@@ -11,7 +11,7 @@ from .settings import env_settings
 urlpatterns = [
     path('admin/', admin.site.urls),
     re_path(r'mdeditor/', include('mdeditor.urls')),
-    path('api/', include('api.urls')),
+    path('api/', include(('api.urls', 'api'), namespace='api')),
 ]
 
 schema_view = get_schema_view(
