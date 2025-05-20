@@ -9,6 +9,7 @@ from .views import (
     DocumentViewSet,
     AboutTextViewSet,
     GalleryViewSet,
+    TeamMemberViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -19,6 +20,7 @@ router_v1.register(r'documents', DocumentViewSet, basename='documents')
 router_v1.register(r'reports', ReportsViewSet, basename='reports')
 router_v1.register(r'about', AboutTextViewSet, basename='about')
 router_v1.register(r'galleries', GalleryViewSet, basename='gallery')
+router_v1.register(r'team_members', TeamMemberViewSet, basename='team_members')
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),

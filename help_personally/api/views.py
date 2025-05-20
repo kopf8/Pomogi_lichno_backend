@@ -12,6 +12,7 @@ from backend.models import (
     Document,
     AboutText,
     Gallery,
+    TeamMember,
 )
 from .serializers import (
     RequisitesSerializer,
@@ -22,6 +23,7 @@ from .serializers import (
     AboutTextSerializer,
     GalleryImageSerializer,
     GallerySerializer,
+    TeamMemberSerializer,
 )
 from .pagination import GalleryImagesPagination
 
@@ -136,3 +138,17 @@ class GalleryViewSet(viewsets.ReadOnlyModelViewSet):
             context={'request': request},
         )
         return paginator.get_paginated_response(serializer.data)
+
+
+class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для получения членов команды (только чтение).
+
+    Предоставляет эндпоинты:
+    - `list`: список всех членов;
+    - `retrieve`: получение члена команды по ID.
+
+    Использует сериализатор `TeamMemberSerializer`.
+    """
+
+    queryset = TeamMember.objects.select_related('position').all()
+    serializer_class = TeamMemberSerializer

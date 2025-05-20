@@ -1,15 +1,15 @@
-from rest_framework import serializers
-
 from backend.models import (
-    Requisites,
     Contacts,
+    Document,
     QuestionBlock,
     Reports,
-    Document,
+    Requisites,
+    TeamMember,
     AboutText,
     Gallery,
     GalleryImage,
 )
+from rest_framework import serializers
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
@@ -138,4 +138,22 @@ class GallerySerializer(serializers.ModelSerializer):
             'id',
             'title',  # Нас поддерживают
             'images',
+        )
+
+
+class TeamMemberSerializer(serializers.ModelSerializer):
+    """
+    Сериализатор для модели TeamMember.
+
+    Сериализует поля `name` (Имя), `position` (Должность) и `photo` (Фотография).
+    """
+
+    position = serializers.StringRelatedField(read_only=True)
+
+    class Meta:
+        model = TeamMember
+        fields = (
+            'name',
+            'position',
+            'photo',
         )

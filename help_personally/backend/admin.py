@@ -11,6 +11,8 @@ from .models import (
     Reports,
     Requisites,
     FrequentQuestion,
+    TeamMember,
+    Position,
     FamilyApplication,
     FamilyImage,
     FamilyProject,
@@ -107,6 +109,22 @@ class QuestionBlockAdmin(admin.ModelAdmin):
     list_display = (
         'label',
         'content',
+    )
+
+
+@admin.register(TeamMember)
+class TeamMemberAdmin(admin.ModelAdmin):
+    list_display = (
+        'name',
+        'position',
+        'photo',
+    )
+
+
+@admin.register(Position)
+class PositionAdmin(admin.ModelAdmin):
+    list_display = (
+        'name',
     )
 
 

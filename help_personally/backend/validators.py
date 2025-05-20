@@ -120,3 +120,28 @@ def validate_pdf_size(value):
     filesize = value.size
     if filesize > MAX_FILE_SIZE:
         raise ValidationError('Максимальный размер файла для загрузки = 50MB')
+
+
+def validate_member_name(name):
+    """Валидатор для имени(name) в модели TeamMember.
+
+    Проверяет, что имя:
+    - содержит только буквы, пробелы и дефисы,
+    - использует либо кириллицу, либо латиницу (но не обе одновременно),
+    - не содержит подряд идущих пробелов.
+    """
+    if not re.fullmatch(r'^[А-Яа-яЁёA-Za-z\s]+$', name):
+        raise ValidationError(
+            'Имя может содержать только буквы, пробелы и дефисы.'
+        )
+    if '  ' in name:
+        raise ValidationError(
+            'Имя не должно содержать более одного пробела подряд.'
+        )
+    is_cyrillic = re.search(r'[А-Яа-яЁё]', name)
+    is_latin = re.search(r'[A-Za-z]', name)
+    if is_cyrillic and is_latin:
+        raise ValidationError(
+            'Имя не может содержать одновременно русские и латинские буквы.'
+        )
+    return name

@@ -12,6 +12,7 @@ from .contacts import Contacts, QuestionBlock
 from .about_text import AboutText
 from .gallery import Gallery
 from .gallery_image import GalleryImage
+from .team_member import TeamMember, Position
 
 
 __all__ = (
@@ -30,4 +31,6 @@ __all__ = (
     'QuestionBlock',
     'Gallery',
     'GalleryImage',
+    'TeamMember',
+    'Position',
 )
