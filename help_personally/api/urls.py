@@ -18,9 +18,4 @@ router_v1.register(r'reports', ReportsViewSet, basename='reports')
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),
-    path(
-        'reports/<int:pk>/download/',
-        ReportsViewSet.as_view({'get': 'download'}),
-        name='report-download',
-    ),
 ]
