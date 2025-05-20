@@ -6,6 +6,7 @@ from backend.models import (
     QuestionBlock,
     Reports,
     Document,
+    AboutImage,
 )
 
 
@@ -92,4 +93,15 @@ class ReportsSerializer(serializers.ModelSerializer):
             'pdf_file',
             'uploaded_at',
             'file_size',
+        )
+
+
+class AboutImageSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели AboutImage."""
+
+    class Meta:
+        model = AboutImage
+        fields = (
+            'image',
+            'uploaded_at',
         )
