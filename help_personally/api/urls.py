@@ -7,6 +7,8 @@ from .views import (
     QuestionBlockViewSet,
     ReportsViewSet,
     DocumentViewSet,
+    AboutTextViewSet,
+    GalleryViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -15,12 +17,9 @@ router_v1.register(r'contacts', ContactsViewSet, basename='contacts')
 router_v1.register(r'questions', QuestionBlockViewSet, basename='questions')
 router_v1.register(r'documents', DocumentViewSet, basename='documents')
 router_v1.register(r'reports', ReportsViewSet, basename='reports')
+router_v1.register(r'about', AboutTextViewSet, basename='about')
+router_v1.register(r'galleries', GalleryViewSet, basename='gallery')
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),
-    path(
-        'reports/<int:pk>/download/',
-        ReportsViewSet.as_view({'get': 'download'}),
-        name='report-download',
-    ),
 ]

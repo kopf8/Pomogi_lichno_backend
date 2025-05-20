@@ -28,6 +28,7 @@ class EnvSettings(BaseSettings):
     db_pass: SecretStr = 'super_secret_password'
     debug: str | None = ''
     allowed_hosts: list[str] = ['127.0.0.1', 'localhost']
+    csrf_trusted_origins: list[str] = []
     admin_email: str | None = 'admin@somewhere.org'
     model_config = SettingsConfigDict(
         env_file='.env',  # файл с переменными окружения
@@ -53,7 +54,7 @@ SECRET_KEY = env_settings.secret_key.get_secret_value()
 DEBUG = bool(env_settings.debug)
 
 ALLOWED_HOSTS = env_settings.allowed_hosts
-
+CSRF_TRUSTED_ORIGINS = env_settings.csrf_trusted_origins
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -106,7 +107,7 @@ WSGI_APPLICATION = 'help_personally.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': BASE_DIR / 'database/db.sqlite3',
     }
 }
 
@@ -147,6 +148,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -174,3 +176,4 @@ FAMILY_IMAGES_FOLDER = 'family/'
 DOCUMENT_IMAGES_FOLDER = 'document_images/'
 DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
 REPORTS_FOLDER = 'reports/'
+GALLERY_IMAGES_FOLDER = 'galleries/'
