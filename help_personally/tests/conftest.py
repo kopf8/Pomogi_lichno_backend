@@ -10,10 +10,10 @@ def requisite_id():
 
 
 @pytest.fixture
-def requisites_url():
+def requisites_list_url():
     return reverse('api:requisites-list')
 
 
 @pytest.fixture
-def requisite_item_url(requisite_id):
+def requisites_retrieve_url(requisite_id):
     return reverse('api:requisites-detail', args=requisite_id)
