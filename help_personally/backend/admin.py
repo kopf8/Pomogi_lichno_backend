@@ -14,6 +14,7 @@ from .models import (
     FamilyApplication,
     FamilyImage,
     FamilyProject,
+    AboutText,
 )
 
 
@@ -200,3 +201,8 @@ class DocumentAdmin(admin.ModelAdmin):
 @admin.register(FrequentQuestion)
 class FrequentQuestionAdmin(admin.ModelAdmin):
     list_display = ('question', 'answer')
+
+
+@admin.register(AboutText)
+class AboutTextAdmin(admin.ModelAdmin):
+    ordering = ('id',)

@@ -7,6 +7,8 @@ from backend.models import (
     Reports,
     Document,
     AboutImage,
+    AboutText,
+
 )
 
 
@@ -105,3 +107,12 @@ class AboutImageSerializer(serializers.ModelSerializer):
             'image',
             'uploaded_at',
         )
+
+
+class AboutTextSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели AboutText."""
+
+    class Meta:
+        model = AboutText
+        fields = ('text',)
+
