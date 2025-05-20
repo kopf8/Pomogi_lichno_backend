@@ -57,7 +57,7 @@ class Position(models.Model):
 
 
 @receiver(post_delete, sender=TeamMember)
-def delete_report_file(sender, instance, **kwargs):
+def delete_photo(sender, instance, **kwargs):
     """Обработчик сигнала post_delete для удаления фото из файловой системы.
 
     Удаляет файл фотографии после удаления объекта TeamMember.
