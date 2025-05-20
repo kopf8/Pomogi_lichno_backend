@@ -1,6 +1,8 @@
 from django.http import FileResponse
 from rest_framework import viewsets
 from rest_framework.decorators import action
+from drf_yasg.utils import swagger_auto_schema
+from drf_yasg import openapi
 
 from backend.models import (
     Requisites,
@@ -9,6 +11,7 @@ from backend.models import (
     Reports,
     Document,
     AboutText,
+    Gallery,
 )
 from .serializers import (
     RequisitesSerializer,
@@ -17,7 +20,10 @@ from .serializers import (
     ReportsSerializer,
     DocumentSerializer,
     AboutTextSerializer,
+    GalleryImageSerializer,
+    GallerySerializer,
 )
+from .pagination import GalleryImagesPagination
 
 
 class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
@@ -36,6 +42,7 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
 
     Использует сериализатор `ContactsSerializer`.
     """
+
     queryset = Contacts.objects.all()
     serializer_class = ContactsSerializer
 
@@ -49,6 +56,7 @@ class QuestionBlockViewSet(viewsets.ReadOnlyModelViewSet):
 
     Использует сериализатор `QuestionBlockSerializer`.
     """
+
     queryset = QuestionBlock.objects.all()
     serializer_class = QuestionBlockSerializer
 
@@ -89,3 +97,42 @@ class AboutTextViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = AboutText.objects.all()
     serializer_class = AboutTextSerializer
+
+
+class GalleryViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет галереи 'Нас поддерживают' страницы 'О фонде'."""
+
+    queryset = Gallery.objects.all()
+    serializer_class = GallerySerializer
+
+    @swagger_auto_schema(
+        operation_description='Получить из галереи (пагинация через offset/limit)',
+        manual_parameters=[
+            openapi.Parameter(
+                name='limit',
+                in_=openapi.IN_QUERY,
+                description='Количество картинок на страницу (макс и по умолчанию = 6)',
+                type=openapi.TYPE_INTEGER,
+                default=6,
+            ),
+            openapi.Parameter(
+                name='offset',
+                in_=openapi.IN_QUERY,
+                description='Смещение (skip) для пагинации',
+                type=openapi.TYPE_INTEGER,
+                default=0,
+            ),
+        ],
+    )
+    @action(detail=True, methods=['get'])
+    def images(self, request, pk=None):
+        gallery = self.get_object()
+        images_qs = gallery.images.all()
+        paginator = GalleryImagesPagination()
+        page = paginator.paginate_queryset(images_qs, request)
+        serializer = GalleryImageSerializer(
+            page,
+            many=True,
+            context={'request': request},
+        )
+        return paginator.get_paginated_response(serializer.data)
