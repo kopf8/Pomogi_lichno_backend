@@ -9,10 +9,14 @@ from .reports import Reports
 from .frequent_question import FrequentQuestion
 from .document import Document
 from .contacts import Contacts, QuestionBlock
+from .about_text import AboutText
+from .gallery import Gallery
+from .gallery_image import GalleryImage
 from .team_member import TeamMember, Position
 
 
 __all__ = (
+    'AboutText',
     'CustomUser',
     'VolunteerApplication',
     'FamilyApplication',
@@ -25,6 +29,8 @@ __all__ = (
     'FrequentQuestion',
     'Contacts',
     'QuestionBlock',
+    'Gallery',
+    'GalleryImage',
     'TeamMember',
     'Position',
 )
