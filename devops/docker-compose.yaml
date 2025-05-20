@@ -1,0 +1,109 @@
+services:
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    volumes:
+      - nginxconf:/etc/nginx
+      - staticfiles-dev:/var/www/develop/static:ro
+      - uploads-dev:/var/www/develop/media:ro
+      - staticfiles-prod:/var/www/prod/static:ro
+      - uploads-prod:/var/www/prod/media:ro
+    ports:
+      - 80:80 # redirect to https
+      - 443:443 # instance from main branch
+      - 8000:8000 # instance from develop branch
+    networks:
+      pomogilichno:
+    restart: always
+
+  backend-dev:
+    image: pl.rassokha.pro:5050/pomogilichno/backend:${VERSION}
+    container_name: backend-dev
+    volumes:
+      - staticfiles-dev:/app/help_personally/static
+      - uploads-dev:/app/help_personally/uploads
+      - database-dev:/app/help_personally/database
+    environment:
+      - VERSION=$VERSION
+      - GITHUB_ACTOR=$GITHUB_ACTOR
+      - GITHUB_REF_NAME=$GITHUB_REF_NAME
+      - GITHUB_COMMIT_SHA=$GITHUB_COMMIT_SHA
+    env_file:
+        - ".env.develop"
+    networks:
+      pomogilichno:
+    restart: always
+
+  backend-prod:
+    image: pl.rassokha.pro:5050/pomogilichno/backend:${VERSION}
+    container_name: backend-prod
+    volumes:
+      - staticfiles-prod:/app/help_personally/static
+      - uploads-prod:/app/help_personally/uploads
+      - database-prod:/app/help_personally/database
+    environment:
+      - VERSION=$VERSION
+      - GITHUB_ACTOR=$GITHUB_ACTOR
+      - GITHUB_REF_NAME=$GITHUB_REF_NAME
+      - GITHUB_COMMIT_SHA=$GITHUB_COMMIT_SHA
+    env_file:
+      - ".env.prod"
+    networks:
+      pomogilichno:
+    restart: always
+
+
+networks:
+  pomogilichno:
+
+
+volumes:
+  nginxconf:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/nginx/conf"
+      o: bind
+
+  staticfiles-dev:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/develop/backend/staticfiles"
+      o: bind
+
+  uploads-dev:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/develop/backend/uploads"
+      o: bind
+
+  database-dev:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/develop/backend/database"
+      o: bind
+
+
+  staticfiles-prod:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/prod/backend/staticfiles"
+      o: bind
+
+  uploads-prod:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/prod/backend/uploads"
+      o: bind
+
+  database-prod:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/prod/backend/database"
+      o: bind
