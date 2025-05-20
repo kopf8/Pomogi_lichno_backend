@@ -9,9 +9,11 @@ from .reports import Reports
 from .frequent_question import FrequentQuestion
 from .document import Document
 from .contacts import Contacts, QuestionBlock
+from .about_text import AboutText
 
 
 __all__ = (
+    'AboutText',
     'CustomUser',
     'VolunteerApplication',
     'FamilyApplication',

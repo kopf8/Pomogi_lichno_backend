@@ -6,6 +6,7 @@ from backend.models import (
     QuestionBlock,
     Reports,
     Document,
+    AboutText,
 )
 
 
@@ -93,3 +94,11 @@ class ReportsSerializer(serializers.ModelSerializer):
             'uploaded_at',
             'file_size',
         )
+
+
+class AboutTextSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели AboutText."""
+
+    class Meta:
+        model = AboutText
+        fields = ('text',)

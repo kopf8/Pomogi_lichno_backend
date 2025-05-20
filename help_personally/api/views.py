@@ -8,6 +8,7 @@ from backend.models import (
     QuestionBlock,
     Reports,
     Document,
+    AboutText,
 )
 from .serializers import (
     RequisitesSerializer,
@@ -15,6 +16,7 @@ from .serializers import (
     QuestionBlockSerializer,
     ReportsSerializer,
     DocumentSerializer,
+    AboutTextSerializer,
 )
 
 
@@ -59,7 +61,14 @@ class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для получения отчетов (только чтение)."""
+    """Вьюсет для получения отчетов (только чтение).
+
+    Предоставляет эндпоинты:
+    - `list`: список всех отчетов;
+    - `retrieve`: получение одного отчета по ID.
+    - `download`: скачивание отчета в формате PDF.
+
+    Использует сериализатор `ReportsSerializer`."""
 
     queryset = Reports.objects.all().order_by('-year')
     serializer_class = ReportsSerializer
@@ -68,3 +77,15 @@ class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
     def download(self, request, pk=None):
         report = self.get_object()
         return FileResponse(report.pdf_file, as_attachment=True)
+
+
+class AboutTextViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для чтения информации о фонде.
+
+    Предоставляет эндпоинты:
+    - `list`: список всех блоков;
+    - `retrieve`: получение одного блока по ID.
+    Использует сериализатор `AboutTextSerializer`."""
+
+    queryset = AboutText.objects.all()
+    serializer_class = AboutTextSerializer

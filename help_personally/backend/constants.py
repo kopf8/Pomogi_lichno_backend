@@ -83,3 +83,15 @@ class QuestionBlockConstants:
     """
 
     MAX_LENGTH_LABEL: int = 200
+
+
+@dataclass(frozen=True)
+class AboutConstants:
+    """Константы для модели About.
+
+    MAX_LENGTH_TEXT: int - Максимальная длина значений поля text.
+    DEFAULT_TEXT: str - Значение поля text по умолчанию.
+    """
+
+    MAX_LENGTH_TEXT: int = 3000
+    DEFAULT_TEXT: str = '# Фонд "Помоги лично"'
