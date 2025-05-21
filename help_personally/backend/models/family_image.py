@@ -25,3 +25,9 @@ class FamilyImage(models.Model):
     class Meta:
         ordering = ('order',)
         unique_together = ('family', 'image')
+        verbose_name = 'Изображение семьи'
+        verbose_name_plural = 'Изображения семей'
+
+    def __str__(self):
+        """Строковое представление."""
+        return f'Изображение семьи с id {self.id}'

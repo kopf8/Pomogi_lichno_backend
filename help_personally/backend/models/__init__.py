@@ -11,6 +11,10 @@ from .document import Document
 from .contacts import Contacts, QuestionBlock
 from .about_image import AboutImage
 from .about_text import AboutText
+from .gallery import Gallery
+from .gallery_image import GalleryImage
+from .team_member import TeamMember, Position
+from .family_document import FamilyDocument
 
 
 __all__ = (
@@ -28,4 +32,9 @@ __all__ = (
     'Contacts',
     'QuestionBlock',
     'AboutImage',
+    'Gallery',
+    'GalleryImage',
+    'TeamMember',
+    'Position',
+    'FamilyDocument',
 )

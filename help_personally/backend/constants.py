@@ -27,6 +27,9 @@ FREQUENT_QUESTION_MAX_LENGTH = 100
 MAX_FILE_SIZE: int = 50 * 1024 * 1024  # 50MB for PDF reports
 MAX_IMAGE_SIZE: int = 10 * 1024 * 1024  # 5MB for images
 
+FAMILY_HISTORY_MAX_LENGTH: int = 2_500
+FAMILY_NEWS_MAX_LENGTH: int = 2_500
+
 
 @dataclass(frozen=True)
 class DomainNames:
@@ -96,3 +99,15 @@ class AboutConstants:
 
     MAX_LENGTH_TEXT: int = 3000
     DEFAULT_TEXT: str = '# Фонд "Помоги лично"'
+
+
+@dataclass(frozen=True)
+class TeamMemberConstants:
+    """Константы для модели TeamMember.
+
+    MAX_LENGTH_NAME: int - Максимальная длина значений поля name.
+    MAX_LENGTH_POSITION: int - Максимальная длина значений поля position.
+    """
+
+    MAX_LENGTH_NAME: int = 100
+    MAX_LENGTH_POSITION: int = 100

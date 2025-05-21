@@ -26,8 +26,9 @@ class EnvSettings(BaseSettings):
     db_host: str | None = '127.0.0.1'
     db_user: str | None = 'my_user'
     db_pass: SecretStr = 'super_secret_password'
-    debug: str | None = ''
+    debug: bool = 'True'
     allowed_hosts: list[str] = ['127.0.0.1', 'localhost']
+    csrf_trusted_origins: list[str] = []
     admin_email: str | None = 'admin@somewhere.org'
     model_config = SettingsConfigDict(
         env_file='.env',  # файл с переменными окружения
@@ -53,7 +54,7 @@ SECRET_KEY = env_settings.secret_key.get_secret_value()
 DEBUG = bool(env_settings.debug)
 
 ALLOWED_HOSTS = env_settings.allowed_hosts
-
+CSRF_TRUSTED_ORIGINS = env_settings.csrf_trusted_origins
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -106,7 +107,7 @@ WSGI_APPLICATION = 'help_personally.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': BASE_DIR / 'database/db.sqlite3',
     }
 }
 
@@ -147,6 +148,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -175,3 +177,42 @@ DOCUMENT_IMAGES_FOLDER = 'document_images/'
 DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
 REPORTS_FOLDER = 'reports/'
 ABOUT_LARGE_IMAGE_FOLDER = 'about_image/'
+
+GALLERY_IMAGES_FOLDER = 'galleries/'
+TEAM_MEMBER_FOLDER = 'team_member_photo/'
+VOLUNTEER_PHOTOS_FOLDER = 'volunteers/'
+FAMILY_DOCUMENTS_FOLDER = 'family_documents/'
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'filters': {
+        'require_debug_false': {
+            '()': 'django.utils.log.RequireDebugFalse',
+        },
+    },
+    'formatters': {
+        'console': {
+            'format': '%(asctime)s %(levelname)s: %(message)s [in %(pathname)s:%(lineno)d]',
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'console',
+            'filters': ['require_debug_false'],
+            'level': 'DEBUG',
+        },
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': True,
+        },
+        'django.db.backends': {
+            'handlers': ['console'],
+            'level': 'DEBUG',
+        },
+    },
+}

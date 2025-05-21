@@ -11,11 +11,14 @@ from .models import (
     Reports,
     Requisites,
     FrequentQuestion,
+    TeamMember,
+    Position,
     FamilyApplication,
     FamilyImage,
     FamilyProject,
     AboutText,
     AboutImage,
+    VolunteerApplication,
 )
 
 
@@ -111,6 +114,20 @@ class QuestionBlockAdmin(admin.ModelAdmin):
     )
 
 
+@admin.register(TeamMember)
+class TeamMemberAdmin(admin.ModelAdmin):
+    list_display = (
+        'name',
+        'position',
+        'photo',
+    )
+
+
+@admin.register(Position)
+class PositionAdmin(admin.ModelAdmin):
+    list_display = ('name',)
+
+
 User = get_user_model()
 
 
@@ -146,19 +163,23 @@ class FamilyCardAdmin(admin.ModelAdmin):
 @admin.register(FamilyApplication)
 class FamilyApplicationAdmin(admin.ModelAdmin):
     list_display = (
-        'contact_person',
         'district',
         'address',
         'situation',
         'status',
         'registration_date',
+        'first_name',
+        'last_name',
+        'middle_name',
+        'phone',
+        'email',
+        'city',
     )
-    ordering = [
-        'contact_person',
-    ]
-    readonly_fields = [
-        'registration_date',
-    ]
+    ordering = (
+        'city',
+        'last_name',
+    )
+    readonly_fields = ('registration_date',)
 
 
 @admin.register(FamilyImage)
@@ -213,3 +234,28 @@ class AboutTextAdmin(admin.ModelAdmin):
 class AboutImageAdmin(admin.ModelAdmin):
     ordering = ('image', 'uploaded_at', 'image_size')
     readonly_fields = ('uploaded_at', 'image_size')
+
+
+@admin.register(VolunteerApplication)
+class VolunteerApplicationAdmin(admin.ModelAdmin):
+    list_display = (
+        'birth_date',
+        'avatar',
+        'work',
+        'previous_org',
+        'experience',
+        'is_in_work',
+        'application_date',
+        'updated_at',
+        'first_name',
+        'last_name',
+        'middle_name',
+        'phone',
+        'email',
+        'city',
+    )
+    ordering = (
+        'city',
+        'last_name',
+    )
+    readonly_fields = ('application_date',)
