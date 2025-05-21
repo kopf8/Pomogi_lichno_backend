@@ -4,6 +4,7 @@ from django.core.validators import (
     validate_email,
     MinValueValidator,
     MaxValueValidator,
+    URLValidator,
 )
 from phonenumber_field.validators import validate_international_phonenumber
 from mdeditor.fields import MDTextField
@@ -39,12 +40,14 @@ class Contacts(models.Model):
     CONTACT_TYPE_CHOICES = [
         ('phone', 'Телефон'),
         ('email', 'Электронная почта'),
-        ('address', 'адрес'),
+        ('address', 'Адрес'),
+        ('link', 'Ссылка'),
     ]
 
     CONTACT_VALIDATORS = {
         'phone': validate_international_phonenumber,
         'email': validate_email,
+        'link': URLValidator(),
     }
     type = models.CharField(
         'Тип контакта',
