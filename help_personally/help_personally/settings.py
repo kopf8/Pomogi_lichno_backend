@@ -26,7 +26,7 @@ class EnvSettings(BaseSettings):
     db_host: str | None = '127.0.0.1'
     db_user: str | None = 'my_user'
     db_pass: SecretStr = 'super_secret_password'
-    debug: str | None = ''
+    debug: bool = 'True'
     allowed_hosts: list[str] = ['127.0.0.1', 'localhost']
     csrf_trusted_origins: list[str] = []
     admin_email: str | None = 'admin@somewhere.org'
@@ -178,3 +178,37 @@ DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
 REPORTS_FOLDER = 'reports/'
 GALLERY_IMAGES_FOLDER = 'galleries/'
 TEAM_MEMBER_FOLDER = 'team_member_photo/'
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'filters': {
+        'require_debug_false': {
+            '()': 'django.utils.log.RequireDebugFalse',
+        },
+    },
+    'formatters': {
+        'console': {
+            'format': '%(asctime)s %(levelname)s: %(message)s [in %(pathname)s:%(lineno)d]',
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'console',
+            'filters': ['require_debug_false'],
+            'level': 'DEBUG',
+        },
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': True,
+        },
+        'django.db.backends': {
+            'handlers': ['console'],
+            'level': 'DEBUG',
+        },
+    },
+}
