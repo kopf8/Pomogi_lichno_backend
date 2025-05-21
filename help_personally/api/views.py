@@ -14,6 +14,7 @@ from backend.models import (
     AboutText,
     Gallery,
     TeamMember,
+    SocialLink,
 )
 from .serializers import (
     RequisitesSerializer,
@@ -26,6 +27,7 @@ from .serializers import (
     GalleryImageSerializer,
     GallerySerializer,
     TeamMemberSerializer,
+    SocialLinkSerializer,
 )
 from .pagination import GalleryImagesPagination
 
@@ -161,3 +163,8 @@ class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = TeamMember.objects.select_related('position').all()
     serializer_class = TeamMemberSerializer
+
+
+class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = SocialLink.objects.all()
+    serializer_class = SocialLinkSerializer

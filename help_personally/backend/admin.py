@@ -19,6 +19,7 @@ from .models import (
     AboutText,
     AboutImage,
     VolunteerApplication,
+    SocialLink,
 )
 
 
@@ -259,3 +260,12 @@ class VolunteerApplicationAdmin(admin.ModelAdmin):
         'last_name',
     )
     readonly_fields = ('application_date',)
+
+
+@admin.register(SocialLink)
+class SocialLinkAdmin(admin.ModelAdmin):
+    list_display = (
+        'label',
+        'link',
+        'icon',
+    )

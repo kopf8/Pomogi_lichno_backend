@@ -9,6 +9,7 @@ from backend.models import (
     AboutText,
     Gallery,
     GalleryImage,
+    SocialLink,
 )
 from rest_framework import serializers
 
@@ -169,3 +170,9 @@ class TeamMemberSerializer(serializers.ModelSerializer):
             'position',
             'photo',
         )
+
+
+class SocialLinkSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SocialLink
+        fields = ('label', 'link', 'icon')
