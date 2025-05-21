@@ -349,14 +349,12 @@ class Migration(migrations.Migration):
             name='VolunteerApplication',
             fields=[
                 (
-                    'customuser_ptr',
-                    models.OneToOneField(
+                    'id',
+                    models.BigAutoField(
                         auto_created=True,
-                        on_delete=django.db.models.deletion.CASCADE,
-                        parent_link=True,
                         primary_key=True,
                         serialize=False,
-                        to=settings.AUTH_USER_MODEL,
+                        verbose_name='ID',
                     ),
                 ),
                 (
@@ -467,10 +465,7 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'users',
                 'abstract': False,
             },
-            bases=('backend.customuser',),
-            managers=[
-                ('objects', django.contrib.auth.models.UserManager()),
-            ],
+            bases=(),
         ),
         migrations.CreateModel(
             name='FamilyApplication',

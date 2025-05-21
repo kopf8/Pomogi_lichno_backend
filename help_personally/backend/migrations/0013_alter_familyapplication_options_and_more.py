@@ -64,11 +64,7 @@ class Migration(migrations.Migration):
             model_name="volunteerapplication",
             name="availability",
         ),
-        migrations.RemoveField(
-            model_name="volunteerapplication",
-            name="customuser_ptr",
-        ),
-        migrations.RemoveField(
+          migrations.RemoveField(
             model_name="volunteerapplication",
             name="is_working",
         ),
