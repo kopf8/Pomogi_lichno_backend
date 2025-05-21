@@ -36,7 +36,7 @@ class FamilyCard(models.Model):
         ),
         blank=True,
     )
+
     class Meta:
         verbose_name = 'Карточка семьи'
         verbose_name_plural = 'Карточки семей'
-        

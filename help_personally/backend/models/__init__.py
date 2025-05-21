@@ -13,7 +13,6 @@ from .about_image import AboutImage
 from .about_text import AboutText
 
 
-
 __all__ = (
     'AboutText',
     'CustomUser',
@@ -28,5 +27,5 @@ __all__ = (
     'FrequentQuestion',
     'Contacts',
     'QuestionBlock',
-    'AboutImage'
+    'AboutImage',
 )

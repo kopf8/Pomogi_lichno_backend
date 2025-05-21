@@ -7,7 +7,7 @@ from .views import (
     QuestionBlockViewSet,
     ReportsViewSet,
     DocumentViewSet,
-    AboutTextViewSet
+    AboutTextViewSet,
 )
 
 router_v1 = DefaultRouter()

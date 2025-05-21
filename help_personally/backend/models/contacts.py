@@ -62,7 +62,9 @@ class Contacts(models.Model):
     )
     label = models.CharField('Подпись', max_length=ContactsConstants.MAX_LENGTH_LABEL)
     details = models.JSONField(
-        'Детали', default=list, blank=True,
+        'Детали',
+        default=list,
+        blank=True,
         help_text=ContactsConstants.HELP_TEXT_DETAILS,
     )
 

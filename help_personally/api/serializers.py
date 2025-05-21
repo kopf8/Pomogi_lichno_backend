@@ -8,7 +8,6 @@ from backend.models import (
     Document,
     AboutImage,
     AboutText,
-
 )
 
 
@@ -38,9 +37,14 @@ class ContactsSerializer(serializers.ModelSerializer):
     При сериализации объекта с типом 'address' дополнительно
     добавляет координаты `latitude` и `longitude`.
     """
+
     class Meta:
         model = Contacts
-        fields = ('contact_type', 'label', 'details',)
+        fields = (
+            'contact_type',
+            'label',
+            'details',
+        )
 
     def to_representation(self, instance):
         """Расширяет представление сериализованных данных.
@@ -68,9 +72,13 @@ class QuestionBlockSerializer(serializers.ModelSerializer):
 
     Сериализует поля `label` (заголовок) и `content` (markdown-содержимое).
     """
+
     class Meta:
         model = QuestionBlock
-        fields = ('label', 'content',)
+        fields = (
+            'label',
+            'content',
+        )
 
 
 class DocumentSerializer(serializers.ModelSerializer):
@@ -115,4 +123,3 @@ class AboutTextSerializer(serializers.ModelSerializer):
     class Meta:
         model = AboutText
         fields = ('text',)
-

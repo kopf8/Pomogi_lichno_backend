@@ -10,7 +10,6 @@ from backend.models import (
     Document,
     AboutImage,
     AboutText,
-
 )
 from .serializers import (
     RequisitesSerializer,
@@ -39,6 +38,7 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
 
     Использует сериализатор `ContactsSerializer`.
     """
+
     queryset = Contacts.objects.all()
     serializer_class = ContactsSerializer
 
@@ -52,6 +52,7 @@ class QuestionBlockViewSet(viewsets.ReadOnlyModelViewSet):
 
     Использует сериализатор `QuestionBlockSerializer`.
     """
+
     queryset = QuestionBlock.objects.all()
     serializer_class = QuestionBlockSerializer
 

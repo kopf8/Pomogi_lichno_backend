@@ -12,7 +12,6 @@ from .constants import (
     PASSWORD_MAX_LENGTH,
     DomainNames,
     MAX_FILE_SIZE,
-    MAX_IMAGE_SIZE,
 )
 
 
@@ -125,4 +124,6 @@ def validate_pdf_size(value):
 
 def validate_image_size(image):
     if image.size > MAX_FILE_SIZE:
-        raise ValidationError('Максимальный размер изображения должен быть не более 10МБ')
+        raise ValidationError(
+            'Максимальный размер изображения должен быть не более 10МБ'
+        )
