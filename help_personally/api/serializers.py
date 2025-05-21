@@ -35,7 +35,7 @@ class RequisitesSerializer(serializers.ModelSerializer):
 class ContactsSerializer(serializers.ModelSerializer):
     """Сериализатор для модели Contacts.
 
-    Сериализует поля `contact_type`, `label` и `details`.
+    Сериализует поля `type`, `title` и `details`.
     При сериализации объекта с типом 'address' дополнительно
     добавляет координаты `latitude` и `longitude`.
     """
