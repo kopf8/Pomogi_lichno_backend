@@ -43,8 +43,8 @@ class ContactsSerializer(serializers.ModelSerializer):
     class Meta:
         model = Contacts
         fields = (
-            'contact_type',
-            'label',
+            'type',
+            'title',
             'details',
         )
 
@@ -61,7 +61,7 @@ class ContactsSerializer(serializers.ModelSerializer):
         """
         data = super().to_representation(instance)
 
-        if instance.contact_type == 'address':
+        if instance.type == 'address':
             data['latitude'] = instance.latitude
             data['longitude'] = instance.longitude
 

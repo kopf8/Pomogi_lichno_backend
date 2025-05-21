@@ -100,8 +100,8 @@ class RequisitesAdmin(admin.ModelAdmin):
 @admin.register(Contacts)
 class ContactsAdmin(admin.ModelAdmin):
     list_display = (
-        'contact_type',
-        'label',
+        'type',
+        'title',
         'details',
     )
 

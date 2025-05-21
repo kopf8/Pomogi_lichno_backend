@@ -39,28 +39,19 @@ class Contacts(models.Model):
     CONTACT_TYPE_CHOICES = [
         ('phone', 'Телефон'),
         ('email', 'Электронная почта'),
-        ('address', 'Адрес'),
-        ('telegram', 'Телеграм'),
-        ('vk', 'ВКонтакте'),
-        ('youtube', 'YouTube'),
-        ('ok', 'Одноклассники'),
+        ('address', 'адрес'),
     ]
 
     CONTACT_VALIDATORS = {
         'phone': validate_international_phonenumber,
         'email': validate_email,
-        'telegram': validate_telegram_url,
-        'vk': validate_vk_url,
-        'youtube': validate_youtube_url,
-        'ok': validate_ok_url,
     }
-
-    contact_type = models.CharField(
+    type = models.CharField(
         'Тип контакта',
         choices=CONTACT_TYPE_CHOICES,
         max_length=ContactsConstants.MAX_LENGTH_LABEL_CONTACT_TYPE,
     )
-    label = models.CharField('Подпись', max_length=ContactsConstants.MAX_LENGTH_LABEL)
+    title = models.CharField('Подпись', max_length=ContactsConstants.MAX_LENGTH_LABEL)
     details = models.JSONField(
         'Детали',
         default=list,
@@ -96,7 +87,7 @@ class Contacts(models.Model):
         verbose_name_plural = 'Контакты'
 
     def __str__(self):
-        return f'{self.get_contact_type_display()}: {self.label}'
+        return f'{self.get_type_display()}: {self.title}'
 
     def clean(self):
         """Валидация полей.
@@ -110,12 +101,12 @@ class Contacts(models.Model):
             raise ValidationError({'details': 'Поле должно быть списком строк.'})
         if not self.details:
             raise ValidationError({'details': 'Поле не должно быть пустым.'})
-        if self.contact_type != 'address' and (self.latitude or self.longitude):
+        if self.type != 'address' and (self.latitude or self.longitude):
             raise ValidationError(
                 'Координаты (широта и долгота) можно указывать только для типа "Адрес".'
             )
         errors = []
-        validator = self.CONTACT_VALIDATORS.get(self.contact_type)
+        validator = self.CONTACT_VALIDATORS.get(self.type)
         for item in self.details:
             if not isinstance(item, str):
                 errors.append(f'Недопустимый тип элемента: {item} (ожидается строка)')
