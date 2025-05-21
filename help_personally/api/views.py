@@ -10,6 +10,7 @@ from backend.models import (
     QuestionBlock,
     Reports,
     Document,
+    AboutImage,
     AboutText,
     Gallery,
     TeamMember,
@@ -20,6 +21,7 @@ from .serializers import (
     QuestionBlockSerializer,
     ReportsSerializer,
     DocumentSerializer,
+    AboutImageSerializer,
     AboutTextSerializer,
     GalleryImageSerializer,
     GallerySerializer,
@@ -87,6 +89,13 @@ class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
     def download(self, request, pk=None):
         report = self.get_object()
         return FileResponse(report.pdf_file, as_attachment=True)
+
+
+class AboutImageViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для получения изображения о компании."""
+
+    queryset = AboutImage.objects.all()
+    serializer_class = AboutImageSerializer
 
 
 class AboutTextViewSet(viewsets.ReadOnlyModelViewSet):

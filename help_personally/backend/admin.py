@@ -17,6 +17,7 @@ from .models import (
     FamilyImage,
     FamilyProject,
     AboutText,
+    AboutImage,
     VolunteerApplication,
 )
 
@@ -227,6 +228,12 @@ class FrequentQuestionAdmin(admin.ModelAdmin):
 @admin.register(AboutText)
 class AboutTextAdmin(admin.ModelAdmin):
     ordering = ('id',)
+
+
+@admin.register(AboutImage)
+class AboutImageAdmin(admin.ModelAdmin):
+    ordering = ('image', 'uploaded_at', 'image_size')
+    readonly_fields = ('uploaded_at', 'image_size')
 
 
 @admin.register(VolunteerApplication)

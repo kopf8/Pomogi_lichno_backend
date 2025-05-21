@@ -41,6 +41,7 @@ class FamilyCard(models.Model):
         ),
         blank=True,
     )
+
     history = MDTextField(
         verbose_name='История семьи (Markdown)',
         blank=True,
@@ -52,6 +53,7 @@ class FamilyCard(models.Model):
         blank=True,
         max_length=FAMILY_NEWS_MAX_LENGTH,
     )
+
 
     class Meta:
         verbose_name = 'Карточка семьи'

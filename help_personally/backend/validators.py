@@ -129,6 +129,14 @@ def validate_pdf_size(value):
         raise ValidationError('Максимальный размер файла для загрузки = 50MB')
 
 
+
+def validate_image_size(image):
+    if image.size > MAX_FILE_SIZE:
+        raise ValidationError(
+            'Максимальный размер изображения должен быть не более 10МБ'
+        )
+
+
 def validate_member_name(name):
     """Валидатор для имени(name) в модели TeamMember.
 

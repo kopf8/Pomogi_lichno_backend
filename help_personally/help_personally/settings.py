@@ -176,6 +176,8 @@ FAMILY_IMAGES_FOLDER = 'family/'
 DOCUMENT_IMAGES_FOLDER = 'document_images/'
 DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
 REPORTS_FOLDER = 'reports/'
+ABOUT_LARGE_IMAGE_FOLDER = 'about_image/'
+
 GALLERY_IMAGES_FOLDER = 'galleries/'
 TEAM_MEMBER_FOLDER = 'team_member_photo/'
 VOLUNTEER_PHOTOS_FOLDER = 'volunteers/'
