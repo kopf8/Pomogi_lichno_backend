@@ -67,3 +67,11 @@ class FamilyProject(models.Model):
         verbose_name='Успешно',
         help_text='Удалось ли собрать требуемую сумму.',
     )
+
+    class Meta:
+        verbose_name = 'Проект сбора средств'
+        verbose_name_plural = 'Проекты сбора средств'
+
+    def __str__(self):
+        """Строковое представление."""
+        return f'Проект сбора средств с id {self.id}'

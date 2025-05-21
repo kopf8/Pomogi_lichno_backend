@@ -178,6 +178,8 @@ DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
 REPORTS_FOLDER = 'reports/'
 GALLERY_IMAGES_FOLDER = 'galleries/'
 TEAM_MEMBER_FOLDER = 'team_member_photo/'
+VOLUNTEER_PHOTOS_FOLDER = 'volunteers/'
+FAMILY_DOCUMENTS_FOLDER = 'family_documents/'
 
 LOGGING = {
     'version': 1,

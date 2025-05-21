@@ -26,6 +26,9 @@ FREQUENT_QUESTION_MAX_LENGTH = 100
 
 MAX_FILE_SIZE: int = 50 * 1024 * 1024  # 50MB for PDF reports
 
+FAMILY_HISTORY_MAX_LENGTH: int = 2_500
+FAMILY_NEWS_MAX_LENGTH: int = 2_500
+
 
 @dataclass(frozen=True)
 class DomainNames:

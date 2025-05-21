@@ -17,6 +17,7 @@ from .models import (
     FamilyImage,
     FamilyProject,
     AboutText,
+    VolunteerApplication,
 )
 
 
@@ -123,9 +124,7 @@ class TeamMemberAdmin(admin.ModelAdmin):
 
 @admin.register(Position)
 class PositionAdmin(admin.ModelAdmin):
-    list_display = (
-        'name',
-    )
+    list_display = ('name',)
 
 
 User = get_user_model()
@@ -163,19 +162,23 @@ class FamilyCardAdmin(admin.ModelAdmin):
 @admin.register(FamilyApplication)
 class FamilyApplicationAdmin(admin.ModelAdmin):
     list_display = (
-        'contact_person',
         'district',
         'address',
         'situation',
         'status',
         'registration_date',
+        'first_name',
+        'last_name',
+        'middle_name',
+        'phone',
+        'email',
+        'city',
     )
-    ordering = [
-        'contact_person',
-    ]
-    readonly_fields = [
-        'registration_date',
-    ]
+    ordering = (
+        'city',
+        'last_name',
+    )
+    readonly_fields = ('registration_date',)
 
 
 @admin.register(FamilyImage)
@@ -224,3 +227,28 @@ class FrequentQuestionAdmin(admin.ModelAdmin):
 @admin.register(AboutText)
 class AboutTextAdmin(admin.ModelAdmin):
     ordering = ('id',)
+
+
+@admin.register(VolunteerApplication)
+class VolunteerApplicationAdmin(admin.ModelAdmin):
+    list_display = (
+        'birth_date',
+        'avatar',
+        'work',
+        'previous_org',
+        'experience',
+        'is_in_work',
+        'application_date',
+        'updated_at',
+        'first_name',
+        'last_name',
+        'middle_name',
+        'phone',
+        'email',
+        'city',
+    )
+    ordering = (
+        'city',
+        'last_name',
+    )
+    readonly_fields = ('application_date',)

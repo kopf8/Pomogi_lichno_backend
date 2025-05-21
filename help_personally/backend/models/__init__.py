@@ -13,6 +13,7 @@ from .about_text import AboutText
 from .gallery import Gallery
 from .gallery_image import GalleryImage
 from .team_member import TeamMember, Position
+from .family_document import FamilyDocument
 
 
 __all__ = (
@@ -33,4 +34,5 @@ __all__ = (
     'GalleryImage',
     'TeamMember',
     'Position',
+    'FamilyDocument',
 )
