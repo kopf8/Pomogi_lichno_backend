@@ -30,12 +30,14 @@ class EnvSettings(BaseSettings):
     allowed_hosts: list[str] = ['127.0.0.1', 'localhost']
     csrf_trusted_origins: list[str] = []
 
-    admin_email: str | None = 'admin@somewhere.org'
-    email_host: str
-    email_port: int
-    email_host_user: str
-    email_host_password: str
-    default_from_email: str
+    email_backend: str = 'django.core.mail.backends.console.EmailBackend'
+    email_use_ssl: bool = True
+    admin_email: str = 'admin@somewhere.org'
+    email_host: str = 'smtp.yandex.ru'
+    email_port: int = 465
+    email_host_user: str = 'ваш_email@gmail.com'
+    email_host_password: str = 'ваш_пароль'
+    default_from_email: str = 'ваш_email@gmail.com'
 
     model_config = SettingsConfigDict(
         env_file='.env',  # файл с переменными окружения
@@ -222,9 +224,8 @@ LOGGING = {
         },
     },
 }
-
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-EMAIL_USE_SSL = True
+EMAIL_USE_SSL = env_settings.email_use_ssl
+EMAIL_BACKEND = env_settings.email_backend
 EMAIL_HOST = env_settings.email_host
 EMAIL_PORT = env_settings.email_port
 EMAIL_HOST_USER = env_settings.email_host_user
