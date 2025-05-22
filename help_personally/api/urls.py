@@ -10,6 +10,7 @@ from .views import (
     AboutTextViewSet,
     GalleryViewSet,
     TeamMemberViewSet,
+    AboutImageViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -19,6 +20,7 @@ router_v1.register(r'questions', QuestionBlockViewSet, basename='questions')
 router_v1.register(r'documents', DocumentViewSet, basename='documents')
 router_v1.register(r'reports', ReportsViewSet, basename='reports')
 router_v1.register(r'about', AboutTextViewSet, basename='about')
+router_v1.register(r'image', AboutImageViewSet, basename='image')
 router_v1.register(r'galleries', GalleryViewSet, basename='gallery')
 router_v1.register(r'team_members', TeamMemberViewSet, basename='team_members')
 
