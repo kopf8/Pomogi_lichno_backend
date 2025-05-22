@@ -101,7 +101,7 @@ class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class AboutImageViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для получения изображения о компании."""
+    """Вьюсет для чтения изображения о фонде."""
 
     queryset = AboutImage.objects.all()
     serializer_class = AboutImageSerializer

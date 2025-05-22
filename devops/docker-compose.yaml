@@ -12,6 +12,7 @@ services:
       - 80:80 # redirect to https
       - 443:443 # instance from main branch
       - 8000:8000 # instance from develop branch
+      - 3000:3000 # Frontned develop instance
     networks:
       pomogilichno:
     restart: always

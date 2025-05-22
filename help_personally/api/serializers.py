@@ -117,6 +117,7 @@ class AboutImageSerializer(serializers.ModelSerializer):
         fields = (
             'image',
             'uploaded_at',
+            'image_size',
         )
 
 
