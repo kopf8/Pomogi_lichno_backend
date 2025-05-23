@@ -123,6 +123,10 @@ class AboutImageSerializer(serializers.ModelSerializer):
 class AboutTextSerializer(serializers.ModelSerializer):
     """Сериализатор для модели AboutText."""
 
+    @staticmethod
+    def to_representation(instance):
+        return instance.text
+
     class Meta:
         model = AboutText
         fields = ('text',)
