@@ -10,6 +10,7 @@ from .views import (
     AboutTextViewSet,
     GalleryViewSet,
     TeamMemberViewSet,
+    VolunteerApplicationViewSet,
     AboutImageViewSet,
 )
 
@@ -23,6 +24,12 @@ router_v1.register(r'about', AboutTextViewSet, basename='about')
 router_v1.register(r'image', AboutImageViewSet, basename='image')
 router_v1.register(r'galleries', GalleryViewSet, basename='gallery')
 router_v1.register(r'team_members', TeamMemberViewSet, basename='team_members')
+router_v1.register(
+    r'volunteer-applications',
+    VolunteerApplicationViewSet,
+    basename='volunteer-application',
+)
+
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),

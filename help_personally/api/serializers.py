@@ -9,6 +9,7 @@ from backend.models import (
     AboutText,
     Gallery,
     GalleryImage,
+    VolunteerApplication,
 )
 from rest_framework import serializers
 
@@ -173,4 +174,24 @@ class TeamMemberSerializer(serializers.ModelSerializer):
             'name',
             'position',
             'photo',
+        )
+
+
+class VolunteerApplicationSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели VolunteerApplication."""
+
+    class Meta:
+        model = VolunteerApplication
+        fields = (
+            'first_name',
+            'last_name',
+            'middle_name',
+            'phone',
+            'email',
+            'city',
+            'birth_date',
+            'avatar',
+            'work',
+            'previous_org',
+            'experience',
         )
