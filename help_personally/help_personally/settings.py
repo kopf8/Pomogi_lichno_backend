@@ -232,3 +232,5 @@ EMAIL_HOST_USER = env_settings.email_host_user
 EMAIL_HOST_PASSWORD = env_settings.email_host_password
 DEFAULT_FROM_EMAIL = env_settings.default_from_email
 ADMIN_EMAIL = env_settings.admin_email
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
