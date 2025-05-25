@@ -1,0 +1,23 @@
+from django.db import models
+from django.conf import settings
+from mdeditor.fields import MDTextField
+from django.urls import reverse
+
+
+class Blog(models.Model):
+    title = models.CharField(max_length=100)
+    image = models.ImageField(upload_to=settings.BLOG_IMAGES_FOLDER)
+    text = MDTextField('Статья')
+    created_at = models.DateField(auto_now_add=True)
+    link = models.URLField('Ссылка на статью')
+
+    class Meta:
+        ordering = ('-created_at',)
+        verbose_name = 'Блог'
+        verbose_name_plural = 'Блог'
+
+    def get_absolute_url(self):
+        return reverse('api:blog-detail', args=[self.id])
+
+    def __str__(self):
+        return self.title

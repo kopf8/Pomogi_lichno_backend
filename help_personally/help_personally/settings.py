@@ -66,6 +66,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'api.apps.ApiConfig',
     'drf_yasg',
+    'django_extensions',
     'backend.apps.BackendConfig',
     'mdeditor',
     'phonenumber_field',
@@ -177,6 +178,7 @@ DOCUMENT_IMAGES_FOLDER = 'document_images/'
 DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
 REPORTS_FOLDER = 'reports/'
 ABOUT_LARGE_IMAGE_FOLDER = 'about_image/'
+BLOG_IMAGES_FOLDER = 'blog_images/'
 
 GALLERY_IMAGES_FOLDER = 'galleries/'
 TEAM_MEMBER_FOLDER = 'team_member_photo/'

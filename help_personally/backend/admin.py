@@ -19,6 +19,7 @@ from .models import (
     AboutText,
     AboutImage,
     VolunteerApplication,
+    Blog,
 )
 
 
@@ -259,3 +260,14 @@ class VolunteerApplicationAdmin(admin.ModelAdmin):
         'last_name',
     )
     readonly_fields = ('application_date',)
+
+
+@admin.register(Blog)
+class BlogAdmin(admin.ModelAdmin):
+    list_display = (
+        'id',
+        'title',
+        'image',
+        'created_at',
+    )
+    readonly_fields = ('created_at', 'link')
