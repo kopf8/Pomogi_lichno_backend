@@ -10,6 +10,7 @@ from backend.models import (
     Gallery,
     GalleryImage,
     Blog,
+    VolunteerApplication,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -125,6 +126,10 @@ class AboutImageSerializer(serializers.ModelSerializer):
 class AboutTextSerializer(serializers.ModelSerializer):
     """Сериализатор для модели AboutText."""
 
+    @staticmethod
+    def to_representation(instance):
+        return instance.text
+
     class Meta:
         model = AboutText
         fields = ('text',)
@@ -200,3 +205,23 @@ class BlogDetailSerializer(BaseBlogSerializer):
     class Meta:
         model = Blog
         fields = ('id', 'title', 'image', 'text', 'created_at', 'link')
+
+
+class VolunteerApplicationSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели VolunteerApplication."""
+
+    class Meta:
+        model = VolunteerApplication
+        fields = (
+            'first_name',
+            'last_name',
+            'middle_name',
+            'phone',
+            'email',
+            'city',
+            'birth_date',
+            'avatar',
+            'work',
+            'previous_org',
+            'experience',
+        )
