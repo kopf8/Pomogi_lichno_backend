@@ -18,17 +18,19 @@ class TeamMember(models.Model):
     """
 
     name = models.CharField(
-        'Имя', max_length=TeamMemberConstants.MAX_LENGTH_NAME,
-        validators=(
-            validate_member_name,
-        ),
+        'Имя',
+        max_length=TeamMemberConstants.MAX_LENGTH_NAME,
+        validators=(validate_member_name,),
     )
     position = models.ForeignKey(
         'Position',
         on_delete=models.PROTECT,
         verbose_name='Должность',
     )
-    photo = models.ImageField('Фотография', upload_to=settings.TEAM_MEMBER_FOLDER,)
+    photo = models.ImageField(
+        'Фотография',
+        upload_to=settings.TEAM_MEMBER_FOLDER,
+    )
     created_at = models.DateTimeField(
         auto_now_add=True,
         db_index=True,

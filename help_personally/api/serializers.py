@@ -9,6 +9,7 @@ from backend.models import (
     AboutText,
     Gallery,
     GalleryImage,
+    VolunteerApplication,
     SocialLink,
 )
 from rest_framework import serializers
@@ -117,11 +118,16 @@ class AboutImageSerializer(serializers.ModelSerializer):
         fields = (
             'image',
             'uploaded_at',
+            'image_size',
         )
 
 
 class AboutTextSerializer(serializers.ModelSerializer):
     """Сериализатор для модели AboutText."""
+
+    @staticmethod
+    def to_representation(instance):
+        return instance.text
 
     class Meta:
         model = AboutText
@@ -169,6 +175,26 @@ class TeamMemberSerializer(serializers.ModelSerializer):
             'name',
             'position',
             'photo',
+        )
+
+
+class VolunteerApplicationSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели VolunteerApplication."""
+
+    class Meta:
+        model = VolunteerApplication
+        fields = (
+            'first_name',
+            'last_name',
+            'middle_name',
+            'phone',
+            'email',
+            'city',
+            'birth_date',
+            'avatar',
+            'work',
+            'previous_org',
+            'experience',
         )
 
 

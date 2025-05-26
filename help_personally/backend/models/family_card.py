@@ -54,7 +54,6 @@ class FamilyCard(models.Model):
         max_length=FAMILY_NEWS_MAX_LENGTH,
     )
 
-
     class Meta:
         verbose_name = 'Карточка семьи'
         verbose_name_plural = 'Карточки семей'

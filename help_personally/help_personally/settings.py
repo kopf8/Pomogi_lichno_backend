@@ -29,7 +29,16 @@ class EnvSettings(BaseSettings):
     debug: bool = 'True'
     allowed_hosts: list[str] = ['127.0.0.1', 'localhost']
     csrf_trusted_origins: list[str] = []
-    admin_email: str | None = 'admin@somewhere.org'
+
+    email_backend: str = 'django.core.mail.backends.console.EmailBackend'
+    email_use_ssl: bool = True
+    admin_email: str = 'admin@somewhere.org'
+    email_host: str = 'smtp.yandex.ru'
+    email_port: int = 465
+    email_host_user: str = 'ваш_email@gmail.com'
+    email_host_password: str = 'ваш_пароль'
+    default_from_email: str = 'ваш_email@gmail.com'
+
     model_config = SettingsConfigDict(
         env_file='.env',  # файл с переменными окружения
         env_file_encoding='utf-8',
@@ -40,7 +49,6 @@ env_settings = EnvSettings()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -86,7 +94,7 @@ ROOT_URLCONF = 'help_personally.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -216,3 +224,13 @@ LOGGING = {
         },
     },
 }
+EMAIL_USE_SSL = env_settings.email_use_ssl
+EMAIL_BACKEND = env_settings.email_backend
+EMAIL_HOST = env_settings.email_host
+EMAIL_PORT = env_settings.email_port
+EMAIL_HOST_USER = env_settings.email_host_user
+EMAIL_HOST_PASSWORD = env_settings.email_host_password
+DEFAULT_FROM_EMAIL = env_settings.default_from_email
+ADMIN_EMAIL = env_settings.admin_email
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

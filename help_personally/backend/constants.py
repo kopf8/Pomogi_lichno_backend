@@ -113,6 +113,12 @@ class TeamMemberConstants:
     MAX_LENGTH_POSITION: int = 100
 
 
+@dataclass(frozen=True)
+class EmailSubjectConstants:
+    VOLUNTEER: str = 'Ваша заявка принята'
+    VOLUNTEER_ADMIN: str = 'Поступила новая заявка от волонтера'
+
+
 class SocialLinkConstants:
     """Константы для модели SocialLink.
 

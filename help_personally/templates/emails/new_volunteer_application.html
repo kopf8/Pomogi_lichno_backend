@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Новая заявка волонтёра</title>
+</head>
+<body>
+    <p>Уважаемый администратор,</p>
+    <p>Поступила новая заявка от {{ application.first_name }} {{ application.last_name }}.</p>
+    <p><b>Электронная почта:</b> {{ application.email }}</p>
+    <p><b>Телефон:</b> {{ application.phone }}</p>
+    <p>Просмотр заявки доступен в админке сайта.</p>
+</body>
+</html>

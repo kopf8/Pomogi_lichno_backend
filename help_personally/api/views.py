@@ -1,6 +1,10 @@
+from django.core.mail import send_mail
+from django.conf import settings
 from django.http import FileResponse
-from rest_framework import viewsets
+from django.template.loader import render_to_string
+from rest_framework import viewsets, status
 from rest_framework.decorators import action
+from rest_framework.response import Response
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
 
@@ -14,8 +18,12 @@ from backend.models import (
     AboutText,
     Gallery,
     TeamMember,
+    VolunteerApplication,
     SocialLink,
 )
+
+from backend.constants import EmailSubjectConstants
+
 from .serializers import (
     RequisitesSerializer,
     ContactsSerializer,
@@ -27,6 +35,7 @@ from .serializers import (
     GalleryImageSerializer,
     GallerySerializer,
     TeamMemberSerializer,
+    VolunteerApplicationSerializer,
     SocialLinkSerializer,
 )
 from .pagination import GalleryImagesPagination
@@ -94,7 +103,7 @@ class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class AboutImageViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для получения изображения о компании."""
+    """Вьюсет для чтения изображения о фонде."""
 
     queryset = AboutImage.objects.all()
     serializer_class = AboutImageSerializer
@@ -163,6 +172,59 @@ class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = TeamMember.objects.select_related('position').all()
     serializer_class = TeamMemberSerializer
+
+
+class VolunteerApplicationViewSet(viewsets.ModelViewSet):
+    """ViewSet для обработки заявок волонтёра."""
+
+    queryset = VolunteerApplication.objects.all()
+    serializer_class = VolunteerApplicationSerializer
+
+    def create(self, request, *args, **kwargs):
+        """
+        Создаёт новую заявку волонтёра.
+        Отправляет письма-уведомления пользователю и администратору.
+
+        Args:
+            request: HTTP-запрос с данными заявки.
+            *args: Дополнительные аргументы.
+            **kwargs: Дополнительные именованные аргументы.
+
+        Returns:
+            Response: Ответ с данными созданной заявки.
+        """
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        volunteer_application = serializer.save()
+
+        # Отправка email пользователю
+        send_mail(
+            subject=EmailSubjectConstants.VOLUNTEER,
+            message='',
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[volunteer_application.email],
+            html_message=render_to_string(
+                'emails/volunteer_application_success.html',
+                {'application': volunteer_application},
+            ),
+        )
+
+        # Отправка email администратору
+        send_mail(
+            subject=EmailSubjectConstants.VOLUNTEER_ADMIN,
+            message='',
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[settings.ADMIN_EMAIL],
+            html_message=render_to_string(
+                'emails/new_volunteer_application.html',
+                {'application': volunteer_application},
+            ),
+        )
+
+        headers = self.get_success_headers(serializer.data)
+        return Response(
+            serializer.data, status=status.HTTP_201_CREATED, headers=headers
+        )
 
 
 class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
