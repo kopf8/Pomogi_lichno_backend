@@ -1,7 +1,7 @@
 from django.urls import reverse
 import pytest
 
-from backend.models import Requisites
+from backend.models import Requisites, QuestionBlock
 from backend.constants import (
     INN_MAX_LENGTH,
     KPP_BIK_MAX_LENGTH,
@@ -44,3 +44,23 @@ def requisites_list_url():
 @pytest.fixture
 def requisites_retrieve_url(requisite_id):
     return reverse('api:requisites-detail', args=requisite_id)
+
+
+@pytest.fixture
+def question_block():
+    return QuestionBlock.objects.create(label='Заголовок', content='Контент')
+
+
+@pytest.fixture
+def question_block_id(question_block):
+    return (question_block.id,)
+
+
+@pytest.fixture
+def question_block_list_url():
+    return reverse('api:questions-list')
+
+
+@pytest.fixture
+def question_block_retrieve_url(question_block_id):
+    return reverse('api:questions-detail', args=question_block_id)
