@@ -1,5 +1,11 @@
 from django.db import models
 
+from backend.constants import (
+    DomainNames,
+    SocialLinkConstants,
+)
+from backend.validators import validate_social_url
+
 
 class SocialLink(models.Model):
 
@@ -10,10 +16,10 @@ class SocialLink(models.Model):
         ('OkIcon', 'ok'),
     ]
 
-    label = models.CharField('Подпись', max_length=255)
+    label = models.CharField('Подпись', max_length=SocialLinkConstants.MAX_LENGTH_LABEL)
     link = models.URLField('Ссылка')
     icon = models.CharField(
-        'Иконка', max_length=100,
+        'Иконка', max_length=SocialLinkConstants.MAX_LENGTH_ICON,
         choices=ICON_CHOICES,
     )
 
@@ -23,3 +29,15 @@ class SocialLink(models.Model):
 
     def __str__(self):
         return self.label
+
+    def clean(self):
+        """Валидирует поле `link` в зависимости от значения `icon`."""
+        icon_validators = {
+            'TelegramIcon': DomainNames.TELEGRAM,
+            'YoutubeIcon': DomainNames.YOUTUBE,
+            'VkIcon': DomainNames.VK,
+            'OkIcon': DomainNames.OK,
+        }
+        domain_data = icon_validators.get(self.icon)
+        if domain_data:
+            validate_social_url(self.link, *domain_data)

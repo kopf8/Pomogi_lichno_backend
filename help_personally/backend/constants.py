@@ -111,3 +111,14 @@ class TeamMemberConstants:
 
     MAX_LENGTH_NAME: int = 100
     MAX_LENGTH_POSITION: int = 100
+
+
+class SocialLinkConstants:
+    """Константы для модели SocialLink.
+
+    MAX_LENGTH_LABEL: int - Максимальная длина значений поля label.
+    MAX_LENGTH_ICON: int - Максимальная длина значений поля icon.
+    """
+
+    MAX_LENGTH_LABEL: int = 255
+    MAX_LENGTH_ICON: int = 100
