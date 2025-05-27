@@ -10,6 +10,7 @@ from backend.models import (
     Gallery,
     GalleryImage,
     VolunteerApplication,
+    FamilyApplication,
 )
 from rest_framework import serializers
 
@@ -194,4 +195,24 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
             'work',
             'previous_org',
             'experience',
+        )
+
+
+class FamilyApplicationSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели FamilyApplication."""
+
+    class Meta:
+        model = FamilyApplication
+        fields = (
+            'first_name',
+            'last_name',
+            'middle_name',
+            'phone',
+            'email',
+            'city',
+            'district',
+            'address',
+            'situation',
+            'status',
+            'registration_date',
         )
