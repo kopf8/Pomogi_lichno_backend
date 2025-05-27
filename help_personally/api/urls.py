@@ -12,6 +12,7 @@ from .views import (
     TeamMemberViewSet,
     VolunteerApplicationViewSet,
     AboutImageViewSet,
+    FamilyApplicationViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -29,7 +30,11 @@ router_v1.register(
     VolunteerApplicationViewSet,
     basename='volunteer-application',
 )
-
+router_v1.register(
+    r'family-applications',
+    FamilyApplicationViewSet,
+    basename='family-application',
+)
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),
