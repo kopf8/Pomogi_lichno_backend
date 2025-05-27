@@ -74,7 +74,6 @@ INSTALLED_APPS = [
     'rest_framework',
     'api.apps.ApiConfig',
     'drf_yasg',
-    'django_extensions',
     'backend.apps.BackendConfig',
     'mdeditor',
     'phonenumber_field',
