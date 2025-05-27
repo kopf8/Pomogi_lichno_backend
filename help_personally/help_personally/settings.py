@@ -188,6 +188,7 @@ REPORTS_FOLDER = 'reports/'
 
 TEST_RUNNER = '.tests.PytestTestRunner'
 ABOUT_LARGE_IMAGE_FOLDER = 'about_image/'
+BLOG_IMAGES_FOLDER = 'blog_images/'
 
 GALLERY_IMAGES_FOLDER = 'galleries/'
 TEAM_MEMBER_FOLDER = 'team_member_photo/'
