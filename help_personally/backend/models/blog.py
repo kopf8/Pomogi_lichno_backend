@@ -3,9 +3,11 @@ from django.conf import settings
 from mdeditor.fields import MDTextField
 from django.urls import reverse
 
+from backend.constants import BLOG_TITLE_MAX_LENGTH
+
 
 class Blog(models.Model):
-    title = models.CharField(max_length=100)
+    title = models.CharField(max_length=BLOG_TITLE_MAX_LENGTH)
     image = models.ImageField(upload_to=settings.BLOG_IMAGES_FOLDER)
     text = MDTextField('Статья')
     created_at = models.DateField(auto_now_add=True)
