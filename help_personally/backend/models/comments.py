@@ -18,6 +18,8 @@ class BaseComment(models.Model):
 
     class Meta:
         abstract = True
+        verbose_name = 'Комментарий'
+        verbose_name_plural = 'Комментарии'
 
     def __str__(self):
         return f'{self.user.username}: {self.content[:50]}'
