@@ -9,10 +9,12 @@ from backend.models import (
     AboutText,
     Gallery,
     GalleryImage,
+    Blog,
     VolunteerApplication,
     FamilyApplication,
 )
 from rest_framework import serializers
+from django.urls import reverse
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
@@ -176,6 +178,34 @@ class TeamMemberSerializer(serializers.ModelSerializer):
             'position',
             'photo',
         )
+
+
+class BaseBlogSerializer(serializers.ModelSerializer):
+    """Базовый сериализатор для модели Blog с универсальным полем link."""
+
+    created_at = serializers.DateField(format='%d %B %Y', read_only=True)
+    link = serializers.SerializerMethodField()
+
+    def get_link(self, obj):
+        request = self.context.get('request')
+        url = reverse('api:blog-detail', args=[obj.id])
+        return request.build_absolute_uri(url)
+
+
+class BlogSerializer(BaseBlogSerializer):
+    """Сериализатор для списка блогов."""
+
+    class Meta:
+        model = Blog
+        fields = ('id', 'title', 'image', 'created_at', 'link')
+
+
+class BlogDetailSerializer(BaseBlogSerializer):
+    """Детальный сериализатор для блога."""
+
+    class Meta:
+        model = Blog
+        fields = ('id', 'title', 'image', 'text', 'created_at', 'link')
 
 
 class VolunteerApplicationSerializer(serializers.ModelSerializer):

@@ -18,6 +18,7 @@ from backend.models import (
     AboutText,
     Gallery,
     TeamMember,
+    Blog,
     VolunteerApplication,
     FamilyApplication,
 )
@@ -35,10 +36,12 @@ from .serializers import (
     GalleryImageSerializer,
     GallerySerializer,
     TeamMemberSerializer,
+    BlogSerializer,
+    BlogDetailSerializer,
     VolunteerApplicationSerializer,
     FamilyApplicationSerializer,
 )
-from .pagination import GalleryImagesPagination
+from .pagination import GalleryImagesPagination, BlogPagination
 
 
 class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
@@ -172,6 +175,19 @@ class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = TeamMember.objects.select_related('position').all()
     serializer_class = TeamMemberSerializer
+
+
+class BlogViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для получения блога (только чтение)."""
+
+    queryset = Blog.objects.all()
+    pagination_class = BlogPagination
+
+    def get_serializer_class(self):
+        serializer_classes = {
+            'retrieve': BlogDetailSerializer,
+        }
+        return serializer_classes.get(self.action, BlogSerializer)
 
 
 class VolunteerApplicationViewSet(viewsets.ModelViewSet):

@@ -15,6 +15,7 @@ from .gallery import Gallery
 from .gallery_image import GalleryImage
 from .team_member import TeamMember, Position
 from .family_document import FamilyDocument
+from .blog import Blog
 
 
 __all__ = (
@@ -37,4 +38,5 @@ __all__ = (
     'TeamMember',
     'Position',
     'FamilyDocument',
+    'Blog',
 )
