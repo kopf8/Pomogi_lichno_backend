@@ -33,8 +33,8 @@ def test_retrieve_question_block_structure(client, question_block_retrieve_url):
 
 
 @pytest.mark.django_db
-def test_retrieve_nonexistent_requisite(client):
-    response = client.get('/api/v1/question_block/0/')  # Несуществующий ID
+def test_retrieve_nonexistent_question_block(client):
+    response = client.get('/api/v1/questions/0/')  # Несуществующий ID
     assert response.status_code == 404, (
         'Запрос несуществующих блоков вопросов должен возвращать статус 404 (Not Found)'
     )
