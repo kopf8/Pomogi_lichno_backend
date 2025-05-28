@@ -19,11 +19,30 @@ from .models import (
     AboutText,
     AboutImage,
     VolunteerApplication,
+    Blog,
+    Gallery,
+    GalleryImage,
+    FamilyDocument,
 )
 
 
 admin.site.empty_value_display = 'Не задано'
 User = get_user_model()
+
+
+@admin.register(Gallery)
+class GalleryAdmin(admin.ModelAdmin):
+    pass
+
+
+@admin.register(GalleryImage)
+class GalleryImageAdmin(admin.ModelAdmin):
+    pass
+
+
+@admin.register(FamilyDocument)
+class FamilyDocumentAdmin(admin.ModelAdmin):
+    pass
 
 
 @admin.register(User)
@@ -259,3 +278,14 @@ class VolunteerApplicationAdmin(admin.ModelAdmin):
         'last_name',
     )
     readonly_fields = ('application_date',)
+
+
+@admin.register(Blog)
+class BlogAdmin(admin.ModelAdmin):
+    list_display = (
+        'id',
+        'title',
+        'image',
+        'created_at',
+    )
+    readonly_fields = ('created_at', 'link')

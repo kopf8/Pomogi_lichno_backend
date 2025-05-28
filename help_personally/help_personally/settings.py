@@ -172,6 +172,7 @@ SWAGGER_SETTINGS = {
         'Bearer': {'type': 'apiKey', 'name': 'Authorization', 'in': 'header'}
     }
 }
+SWAGGER_USE_COMPAT_RENDERERS = False
 
 # mdeditor settings
 X_FRAME_OPTIONS = 'SAMEORIGIN'
@@ -184,7 +185,10 @@ FAMILY_IMAGES_FOLDER = 'family/'
 DOCUMENT_IMAGES_FOLDER = 'document_images/'
 DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
 REPORTS_FOLDER = 'reports/'
+
+TEST_RUNNER = '.tests.PytestTestRunner'
 ABOUT_LARGE_IMAGE_FOLDER = 'about_image/'
+BLOG_IMAGES_FOLDER = 'blog_images/'
 
 GALLERY_IMAGES_FOLDER = 'galleries/'
 TEAM_MEMBER_FOLDER = 'team_member_photo/'

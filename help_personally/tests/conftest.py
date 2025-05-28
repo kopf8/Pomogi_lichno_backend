@@ -2,6 +2,7 @@ from django.urls import reverse
 import pytest
 
 from backend.models import Requisites, QuestionBlock
+from backend.models import __all__ as models
 from backend.constants import (
     INN_MAX_LENGTH,
     KPP_BIK_MAX_LENGTH,
@@ -29,6 +30,29 @@ CRITICAL_FIELDS = {
     'current_account': ACCOUNT_MAX_LENGTH,
     'correspondent_account': ACCOUNT_MAX_LENGTH,
 }
+
+
+@pytest.fixture
+def index_page():
+    return '/'
+
+
+@pytest.fixture
+def api_page():
+    return 'api/v1'
+
+
+@pytest.fixture
+def admin_page():
+    return 'admin:index'
+
+
+@pytest.fixture
+def admin_pages_name_list():
+    name_list = ['admin:index']
+    for model in models:
+        name_list.append(f'admin:backend_{model.lower()}_changelist')
+    return name_list
 
 
 @pytest.fixture
