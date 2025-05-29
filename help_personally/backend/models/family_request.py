@@ -16,12 +16,18 @@ from backend.constants import (
 from backend.validators import validate_username
 
 
-class FamilyProject(models.Model):
-    """Модель проекта сбора средств."""
+class FamilyRequest(models.Model):
+    """Модель запроса сбора средств."""
+
+    class Status(models.TextChoices):
+        NEW = 'new', 'Новый'
+        PROCESSING = 'processing', 'В процессе'
+        DONE = 'done', 'Выполнен'
+        CANCELLED = 'cancelled', 'Отменён'
 
     family = models.ForeignKey(
         FamilyCard,
-        related_name='projects',
+        related_name='requests',
         on_delete=models.CASCADE,
     )
     total_amount = models.DecimalField(
@@ -57,20 +63,28 @@ class FamilyProject(models.Model):
         db_index=True,
     )
     updated_at = models.DateTimeField(auto_now=True)
-    is_closed = models.BooleanField(
-        default=False,
-        verbose_name='Закрыто',
-        help_text='Завершённый проект закрывается.',
+    status = models.CharField(
+        max_length=10, choices=Status.choices, default=Status.NEW, verbose_name='Статус'
     )
-    is_successful = models.BooleanField(
+    publish_request = models.BooleanField(
         default=False,
-        verbose_name='Успешно',
-        help_text='Удалось ли собрать требуемую сумму.',
+        verbose_name='Опубликовать сбор средств',
+        help_text='Опубликовать сбор средств',
+    )
+    publish_result = models.BooleanField(
+        default=False,
+        verbose_name='Опубликовать на странице Кому помогли',
+        help_text='Опубликовать на странице Кому помогли',
+    )
+    # Для страницы Кому помогли
+    result_text = MDTextField(
+        verbose_name='Результат сбора средств (Markdown)',
+        blank=True,
     )
 
     class Meta:
-        verbose_name = 'Проект сбора средств'
-        verbose_name_plural = 'Проекты сбора средств'
+        verbose_name = 'Семья - запрос сбора'
+        verbose_name_plural = 'Семья - запросы сбора'
 
     def __str__(self):
         """Строковое представление."""
