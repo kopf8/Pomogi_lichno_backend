@@ -11,6 +11,7 @@ from backend.models import (
     GalleryImage,
     Blog,
     VolunteerApplication,
+    FamilyApplication,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -224,4 +225,24 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
             'work',
             'previous_org',
             'experience',
+        )
+
+
+class FamilyApplicationSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели FamilyApplication."""
+
+    class Meta:
+        model = FamilyApplication
+        fields = (
+            'first_name',
+            'last_name',
+            'middle_name',
+            'phone',
+            'email',
+            'city',
+            'district',
+            'address',
+            'situation',
+            'status',
+            'registration_date',
         )

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Email</title>
+    <title> {{ title }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -73,7 +73,7 @@
         <div class="content">
             <p>Здравствуйте, <span class="highlight">{{ application.first_name }}</span>!</p>
             <p>
-                Мы получили вашу заявку на участие в программе волонтёров. Ваш запрос будет
+                Мы получили вашу заявку на {{ text }}. Ваш запрос будет
                 рассмотрен в ближайшее время. Мы свяжемся с вами по электронной почте
                 или по телефону.
             </p>
