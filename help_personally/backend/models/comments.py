@@ -1,7 +1,4 @@
 from django.db import models
-from django.utils.translation import gettext_lazy as _
-
-from .custom_user import CustomUser
 
 
 class BaseComment(models.Model):
@@ -9,12 +6,14 @@ class BaseComment(models.Model):
     Абстрактная модель комментариев.
     """
 
-    user = models.ForeignKey(
-        CustomUser, on_delete=models.CASCADE, verbose_name=_('Пользователь')
+    name = models.TextField(verbose_name='Имя')
+    email = models.EmailField(verbose_name='Электронная почта')
+    text = models.TextField(verbose_name='Текст комментария')
+    accept_confidential_policy = models.BooleanField(
+        default=False,
+        verbose_name='Согласие с политикой конфиденциальности',
+        help_text='Согласие с политикой конфиденциальности.',
     )
-    content = models.TextField(_('Текст комментария'))
-    created_at = models.DateTimeField(_('Дата создания'), auto_now_add=True)
-    updated_at = models.DateTimeField(_('Дата обновления'), auto_now=True)
 
     class Meta:
         abstract = True
@@ -22,4 +21,4 @@ class BaseComment(models.Model):
         verbose_name_plural = 'Комментарии'
 
     def __str__(self):
-        return f'{self.user.username}: {self.content[:50]}'
+        return f'{self.name}: {self.text[:50]}'
