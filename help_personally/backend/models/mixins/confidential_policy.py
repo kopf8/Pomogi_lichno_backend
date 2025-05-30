@@ -11,3 +11,6 @@ class ConfidentialPolicyMixin(models.Model):
         verbose_name='Согласие с политикой конфиденциальности',
         help_text='Согласие с политикой конфиденциальности.',
     )
+
+    class Meta:
+        abstract = True

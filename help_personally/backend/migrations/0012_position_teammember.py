@@ -13,7 +13,7 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='Position',
+            name='TeamMemberTitle',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('name', models.CharField(max_length=100, unique=True, verbose_name='Название должности')),
@@ -31,7 +31,7 @@ class Migration(migrations.Migration):
                 ('photo', models.ImageField(upload_to='team_member_photo/', verbose_name='Фотография')),
                 ('created_at', models.DateTimeField(auto_now_add=True, db_index=True)),
                 ('updated_at', models.DateTimeField(auto_now=True)),
-                ('position', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='backend.position', verbose_name='Должность')),
+                ('position', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='backend.TeamMemberTitle', verbose_name='Должность')),
             ],
             options={
                 'verbose_name': 'Член команды',

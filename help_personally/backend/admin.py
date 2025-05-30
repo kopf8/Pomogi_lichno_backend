@@ -172,7 +172,7 @@ class TeamMemberAdmin(admin.ModelAdmin):
 
 
 @admin.register(TeamMemberTitle)
-class PositionAdmin(admin.ModelAdmin):
+class TeamMemberTitleAdmin(admin.ModelAdmin):
     list_display = ('name',)
 
 
