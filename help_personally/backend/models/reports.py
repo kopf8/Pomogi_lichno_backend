@@ -3,13 +3,13 @@ from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
-from django.utils import timezone
 
 from backend.constants import YEARS_MAX_LENGTH
 from backend.validators import validate_pdf_size
+from backend.models.mixins import CreatedUpdatedMixin
 
 
-class Reports(models.Model):
+class Reports(CreatedUpdatedMixin):
     """Модель отчётов."""
 
     year = models.CharField('Год', max_length=YEARS_MAX_LENGTH)
@@ -19,7 +19,6 @@ class Reports(models.Model):
         validators=[FileExtensionValidator(['pdf']), validate_pdf_size],
         help_text='Загрузите PDF файл с годовым отчётом',
     )
-    uploaded_at = models.DateTimeField('Дата загрузки', default=timezone.now)
     file_size = models.PositiveIntegerField(
         'Размер файла (байт)', editable=False, null=True
     )

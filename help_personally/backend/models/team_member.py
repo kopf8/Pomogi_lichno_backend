@@ -9,9 +9,10 @@ from backend.constants import (
 from backend.validators import (
     validate_member_name,
 )
+from backend.models.mixins import CreatedUpdatedMixin
 
 
-class TeamMember(models.Model):
+class TeamMember(CreatedUpdatedMixin):
     """Модель представления члена команды.
 
     Содержит имя, должность и фотографию участника.
@@ -31,28 +32,10 @@ class TeamMember(models.Model):
         'Фотография',
         upload_to=settings.TEAM_MEMBER_FOLDER,
     )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        db_index=True,
-    )
-    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = 'Член команды'
         verbose_name_plural = 'Наша команда'
-
-    def __str__(self):
-        return self.name
-
-
-class Position(models.Model):
-    """Модель должности, связанной с членами команды."""
-
-    name = models.CharField('Название должности', max_length=100, unique=True)
-
-    class Meta:
-        verbose_name = 'Должность'
-        verbose_name_plural = 'Должности'
 
     def __str__(self):
         return self.name
