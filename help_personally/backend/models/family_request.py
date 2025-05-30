@@ -14,10 +14,9 @@ from backend.constants import (
     SHORT_TEXT_MAX_LENGTH,
 )
 from backend.validators import validate_username
-from backend.models.mixins import CreatedUpdatedMixin
 
 
-class FamilyRequest(CreatedUpdatedMixin):
+class FamilyRequest(models.Model):
     """Модель запроса сбора средств."""
 
     class Status(models.TextChoices):
@@ -58,6 +57,12 @@ class FamilyRequest(CreatedUpdatedMixin):
         verbose_name='Описание (Markdown)',
         blank=True,
     )
+    created_at = models.DateTimeField(
+        verbose_name='Дата создания проекта',
+        auto_now_add=True,
+        db_index=True,
+    )
+    updated_at = models.DateTimeField(auto_now=True)
     status = models.CharField(
         max_length=10, choices=Status.choices, default=Status.NEW, verbose_name='Статус'
     )
@@ -73,7 +78,7 @@ class FamilyRequest(CreatedUpdatedMixin):
     )
     # Для страницы Кому помогли
     result_text = MDTextField(
-        verbose_name='Текст на странице Кому помогли (Markdown)',
+        verbose_name='Результат сбора средств (Markdown)',
         blank=True,
     )
 

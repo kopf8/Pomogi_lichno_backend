@@ -6,6 +6,7 @@ from django.core.validators import (
     MaxValueValidator,
 )
 from phonenumber_field.validators import validate_international_phonenumber
+from mdeditor.fields import MDTextField
 
 from backend.validators import (
     validate_telegram_url,
@@ -16,6 +17,7 @@ from backend.validators import (
 from backend.constants import (
     CoordinateConstants,
     ContactsConstants,
+    QuestionBlockConstants,
 )
 
 
@@ -125,3 +127,26 @@ class Contacts(models.Model):
                     errors.append(str(error))
         if errors:
             raise ValidationError({'details': errors})
+
+
+class QuestionBlock(models.Model):
+    """Модель для блока с вопросом и описанием.
+
+    Используется для отображения заголовка и markdown-контента
+    в разделе 'У вас есть вопросы?' или аналогичных информационных блоках.
+    Атрибуты:
+        label: str - Заголовок блока.
+        content: str - Контент блока в формате Markdown.
+    """
+
+    label = models.CharField(
+        'Заголовок', max_length=QuestionBlockConstants.MAX_LENGTH_LABEL
+    )
+    content = MDTextField('Контент (markdown)')
+
+    class Meta:
+        verbose_name = 'Блок вопросов'
+        verbose_name_plural = 'Блоки вопросов'
+
+    def __str__(self):
+        return self.label

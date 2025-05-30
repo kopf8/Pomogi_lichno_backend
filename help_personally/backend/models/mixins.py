@@ -1,4 +1,4 @@
-"""Миксин с полями пользователей."""
+"""Миксины с общими полями для моделей."""
 
 from django.db import models  # type:ignore
 from django.core.validators import MaxLengthValidator  # type:ignore
@@ -10,7 +10,7 @@ from backend.validators import validate_username
 
 class UserFieldsMixin(models.Model):
     first_name = models.CharField(
-        verbose_name='Имя',
+        verbose_name='Имя пользователя',
         max_length=NAME_MAX_LENGTH,
         validators=(
             MaxLengthValidator(

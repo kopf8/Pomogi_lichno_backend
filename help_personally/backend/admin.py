@@ -30,11 +30,6 @@ admin.site.empty_value_display = 'Не задано'
 User = get_user_model()
 
 
-@admin.register(GalleryImage)
-class GalleryImageAdmin(admin.ModelAdmin):
-    ordering = ('order',)
-
-
 class GalleryImageInline(admin.TabularInline):
     model = GalleryImage
     extra = 0
@@ -93,13 +88,7 @@ class UserAdmin(admin.ModelAdmin):
 
 @admin.register(Reports)
 class ReportsAdmin(admin.ModelAdmin):
-    list_display = (
-        'year',
-        'file_size_display',
-        'created_at',
-        'updated_at',
-        'pdf_link',
-    )
+    list_display = ('year', 'file_size_display', 'uploaded_at', 'pdf_link')
     list_filter = ('year',)
     search_fields = (
         'year',
@@ -107,8 +96,7 @@ class ReportsAdmin(admin.ModelAdmin):
     )
     readonly_fields = (
         'file_size',
-        'created_at',
-        'updated_at',
+        'uploaded_at',
     )
 
     def file_size_display(self, obj):
@@ -176,11 +164,6 @@ class PositionAdmin(admin.ModelAdmin):
     list_display = ('name',)
 
 
-@admin.register(FamilyImage)
-class FamilyImageAdmin(admin.ModelAdmin):
-    ordering = ('order',)
-
-
 class FamilyImageInline(admin.TabularInline):
     model = FamilyImage
     extra = 0
@@ -237,8 +220,7 @@ class FamilyApplicationAdmin(admin.ModelAdmin):
         'address',
         'situation',
         'status',
-        'created_at',
-        'updated_at',
+        'registration_date',
         'first_name',
         'last_name',
         'middle_name',
@@ -250,15 +232,12 @@ class FamilyApplicationAdmin(admin.ModelAdmin):
         'city',
         'last_name',
     )
-    readonly_fields = (
-        'created_at',
-        'updated_at',
-    )
+    readonly_fields = ('registration_date',)
 
 
-@admin.register(RequestImage)
-class RequestImageAdmin(admin.ModelAdmin):
-    pass
+@admin.register(FamilyImage)
+class FamilyImageAdmin(admin.ModelAdmin):
+    ordering = ('order',)
 
 
 class RequestImageInline(admin.TabularInline):
@@ -336,16 +315,8 @@ class AboutTextAdmin(admin.ModelAdmin):
 
 @admin.register(AboutImage)
 class AboutImageAdmin(admin.ModelAdmin):
-    ordering = (
-        'image',
-        'created_at',
-        'image_size',
-    )
-    readonly_fields = (
-        'created_at',
-        'updated_at',
-        'image_size',
-    )
+    ordering = ('image', 'uploaded_at', 'image_size')
+    readonly_fields = ('uploaded_at', 'image_size')
 
 
 @admin.register(VolunteerApplication)
@@ -357,7 +328,7 @@ class VolunteerApplicationAdmin(admin.ModelAdmin):
         'previous_org',
         'experience',
         'is_in_work',
-        'created_at',
+        'application_date',
         'updated_at',
         'first_name',
         'last_name',
@@ -370,10 +341,7 @@ class VolunteerApplicationAdmin(admin.ModelAdmin):
         'city',
         'last_name',
     )
-    readonly_fields = (
-        'created_at',
-        'updated_at',
-    )
+    readonly_fields = ('application_date',)
 
 
 @admin.register(Blog)
@@ -383,6 +351,5 @@ class BlogAdmin(admin.ModelAdmin):
         'title',
         'image',
         'created_at',
-        'updated_at',
     )
     readonly_fields = ('created_at', 'link')

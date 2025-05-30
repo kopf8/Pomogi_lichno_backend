@@ -4,13 +4,13 @@ from mdeditor.fields import MDTextField
 from django.urls import reverse
 
 from backend.constants import BLOG_TITLE_MAX_LENGTH
-from backend.models.mixins import CreatedUpdatedMixin
 
 
-class Blog(CreatedUpdatedMixin):
+class Blog(models.Model):
     title = models.CharField(max_length=BLOG_TITLE_MAX_LENGTH)
     image = models.ImageField(upload_to=settings.BLOG_IMAGES_FOLDER)
     text = MDTextField('Статья')
+    created_at = models.DateField(auto_now_add=True)
     link = models.URLField('Ссылка на статью')
 
     class Meta:

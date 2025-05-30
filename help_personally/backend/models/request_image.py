@@ -20,9 +20,9 @@ class RequestImage(models.Model):
 
     class Meta:
         unique_together = ('request', 'image')
-        verbose_name = 'Кому помогли – изображение'
-        verbose_name_plural = 'Кому помогли – изображения'
+        verbose_name = 'Успешный сбор – изображение'
+        verbose_name_plural = 'Успешный сбор – изображения'
 
     def __str__(self):
         """Строковое представление."""
-        return f'Изображение на странице Кому помогли с id {self.id}'
+        return f'Изображение результата сбора средств с id {self.id}'
