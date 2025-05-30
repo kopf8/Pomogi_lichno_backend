@@ -23,8 +23,8 @@ class TeamMember(CreatedUpdatedMixin):
         max_length=TeamMemberConstants.MAX_LENGTH_NAME,
         validators=(validate_member_name,),
     )
-    member_title = models.ForeignKey(
-        'TeamMemberTitle',
+    position = models.ForeignKey(
+        'Position',
         on_delete=models.PROTECT,
         verbose_name='Должность',
     )
