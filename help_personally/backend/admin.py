@@ -12,7 +12,7 @@ from .models import (
     Requisites,
     FrequentQuestion,
     TeamMember,
-    Position,
+    TeamMemberTitle,
     FamilyApplication,
     FamilyImage,
     FamilyRequest,
@@ -166,12 +166,12 @@ class QuestionBlockAdmin(admin.ModelAdmin):
 class TeamMemberAdmin(admin.ModelAdmin):
     list_display = (
         'name',
-        'position',
+        'member_title',
         'photo',
     )
 
 
-@admin.register(Position)
+@admin.register(TeamMemberTitle)
 class PositionAdmin(admin.ModelAdmin):
     list_display = ('name',)
 

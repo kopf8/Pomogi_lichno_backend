@@ -251,7 +251,7 @@ class Migration(migrations.Migration):
             name="confidentialpolicymixin_ptr",
             field=models.OneToOneField(
                 auto_created=True,
-                default=django.utils.timezone.now,
+                default=None,
                 on_delete=django.db.models.deletion.CASCADE,
                 parent_link=True,
                 primary_key=True,
@@ -265,7 +265,7 @@ class Migration(migrations.Migration):
             name="confidentialpolicymixin_ptr",
             field=models.OneToOneField(
                 auto_created=True,
-                default=django.utils.timezone.now,
+                default=None,
                 on_delete=django.db.models.deletion.CASCADE,
                 parent_link=True,
                 primary_key=True,
