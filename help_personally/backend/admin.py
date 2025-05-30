@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
-from django.utils.html import format_html
+from django.utils.html import format_html, mark_safe
 
 
 from .models import (
@@ -15,14 +15,14 @@ from .models import (
     Position,
     FamilyApplication,
     FamilyImage,
-    FamilyProject,
+    FamilyRequest,
     AboutText,
     AboutImage,
     VolunteerApplication,
     Blog,
     Gallery,
     GalleryImage,
-    FamilyDocument,
+    RequestImage,
 )
 
 
@@ -30,19 +30,40 @@ admin.site.empty_value_display = 'Не задано'
 User = get_user_model()
 
 
+class GalleryImageInline(admin.TabularInline):
+    model = GalleryImage
+    extra = 0
+    readonly_fields = ('image_preview',)
+
+    fieldsets = (
+        (
+            None,
+            {
+                'fields': (
+                    'image_preview',
+                    'image',
+                )
+            },
+        ),
+    )
+
+    def image_preview(self, obj):
+        if obj.image:
+            return mark_safe(
+                f'<img src="{obj.image_file.url}" style="max-height:200px;" />'
+            )
+        return '–'
+
+    image_preview.short_description = 'Текущее фото'
+
+
 @admin.register(Gallery)
 class GalleryAdmin(admin.ModelAdmin):
-    pass
-
-
-@admin.register(GalleryImage)
-class GalleryImageAdmin(admin.ModelAdmin):
-    pass
-
-
-@admin.register(FamilyDocument)
-class FamilyDocumentAdmin(admin.ModelAdmin):
-    pass
+    list_display = (
+        'title',
+        'description',
+    )
+    inlines = (GalleryImageInline,)
 
 
 @admin.register(User)
@@ -59,14 +80,10 @@ class UserAdmin(admin.ModelAdmin):
     list_display = (
         'username',
         'email',
-        'role',
         'first_name',
         'last_name',
         'phone',
     )
-    list_filter = [
-        'role',
-    ]
 
 
 @admin.register(Reports)
@@ -147,12 +164,29 @@ class PositionAdmin(admin.ModelAdmin):
     list_display = ('name',)
 
 
-User = get_user_model()
-
-
 class FamilyImageInline(admin.TabularInline):
     model = FamilyImage
     extra = 0
+    readonly_fields = ('image_preview',)
+
+    fieldsets = (
+        (
+            None,
+            {
+                'fields': (
+                    'image_preview',
+                    'image',
+                )
+            },
+        ),
+    )
+
+    def image_preview(self, obj):
+        if obj.image:
+            return mark_safe(f'<img src="{obj.image.url}" style="max-height:200px;" />')
+        return '–'
+
+    image_preview.short_description = 'Текущее фото'
 
 
 @admin.register(FamilyCard)
@@ -206,25 +240,55 @@ class FamilyImageAdmin(admin.ModelAdmin):
     ordering = ('order',)
 
 
-@admin.register(FamilyProject)
-class FamilyProjectAdmin(admin.ModelAdmin):
+class RequestImageInline(admin.TabularInline):
+    model = RequestImage
+    extra = 0
+    readonly_fields = ('image_preview',)
+
+    fieldsets = (
+        (
+            None,
+            {
+                'fields': (
+                    'image_preview',
+                    'image',
+                )
+            },
+        ),
+    )
+
+    def image_preview(self, obj):
+        if obj.image:
+            return mark_safe(f'<img src="{obj.image.url}" style="max-height:200px;" />')
+        return '–'
+
+    image_preview.short_description = 'Текущее фото'
+
+
+@admin.register(FamilyRequest)
+class FamilyRequestAdmin(admin.ModelAdmin):
     list_display = (
-        'family',
+        'family__family_name',
         'total_amount',
         'current_amount',
         'header',
         'created_at',
         'updated_at',
-        'is_closed',
-        'is_successful',
+        'get_status_display',
+        'publish_request',
+        'publish_result',
+        'result_text',
     )
-    ordering = [
-        'family',
-    ]
-    readonly_fields = [
+    ordering = ('family__family_name',)
+    readonly_fields = (
         'created_at',
         'updated_at',
-    ]
+    )
+    inlines = (RequestImageInline,)
+    list_filter = (
+        'publish_request',
+        'publish_result',
+    )
 
 
 @admin.register(Document)

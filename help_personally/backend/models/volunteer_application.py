@@ -19,7 +19,6 @@ class VolunteerApplication(UserFieldsMixin):
     avatar = models.ImageField(
         verbose_name='Фотография',
         upload_to=settings.VOLUNTEER_PHOTOS_FOLDER,
-        default=settings.DEFAULT_AVATAR,
         blank=True,
     )
     work = models.CharField(
@@ -66,6 +65,11 @@ class VolunteerApplication(UserFieldsMixin):
         verbose_name='Дата подачи заявки', auto_now_add=True, db_index=True
     )
     updated_at = models.DateTimeField(auto_now=True)
+    accept_conidential_policy = models.BooleanField(
+        default=False,
+        verbose_name='Согласие с политикой конфиденциальности',
+        help_text='Согласие с политикой конфиденциальности.',
+    )
 
     class Meta:
         verbose_name = 'Заявка волонтёра'

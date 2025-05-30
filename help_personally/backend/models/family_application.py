@@ -75,10 +75,15 @@ class FamilyApplication(UserFieldsMixin):
     registration_date = models.DateTimeField(
         verbose_name='Дата подачи заявки', auto_now_add=True, db_index=True
     )
+    accept_conidential_policy = models.BooleanField(
+        default=False,
+        verbose_name='Согласие с политикой конфиденциальности',
+        help_text='Согласие с политикой конфиденциальности.',
+    )
 
     class Meta:
-        verbose_name = 'Заявка семьи'
-        verbose_name_plural = 'Заявки семей'
+        verbose_name = 'Семья – заявка'
+        verbose_name_plural = 'Семья – заявки'
 
     def __str__(self):
         """Строковое представление."""

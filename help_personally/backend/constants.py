@@ -112,9 +112,3 @@ class TeamMemberConstants:
 
     MAX_LENGTH_NAME: int = 100
     MAX_LENGTH_POSITION: int = 100
-
-
-@dataclass(frozen=True)
-class EmailSubjectConstants:
-    VOLUNTEER: str = 'Ваша заявка принята'
-    VOLUNTEER_ADMIN: str = 'Поступила новая заявка от волонтера'
