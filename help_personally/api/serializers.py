@@ -244,5 +244,4 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'address',
             'situation',
             'status',
-            'registration_date',
         )
