@@ -4,7 +4,7 @@ import backend.validators
 import django.core.validators
 import mdeditor.fields
 from django.db import migrations, models
-
+import django.utils.timezone
 
 class Migration(migrations.Migration):
 
@@ -63,7 +63,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='aboutimage',
             name='created_at',
-            field=models.DateTimeField(auto_now_add=True, db_index=True, default=None, verbose_name='Дата создания'),
+            field=models.DateTimeField(auto_now_add=True, db_index=True, default=django.utils.timezone.now, verbose_name='Дата создания'),
             preserve_default=False,
         ),
         migrations.AddField(
@@ -79,7 +79,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='familyapplication',
             name='created_at',
-            field=models.DateTimeField(auto_now_add=True, db_index=True, default=None, verbose_name='Дата создания'),
+            field=models.DateTimeField(auto_now_add=True, db_index=True, default=django.utils.timezone.now, verbose_name='Дата создания'),
             preserve_default=False,
         ),
         migrations.AddField(
@@ -90,7 +90,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='reports',
             name='created_at',
-            field=models.DateTimeField(auto_now_add=True, db_index=True, default=None, verbose_name='Дата создания'),
+            field=models.DateTimeField(auto_now_add=True, db_index=True, default=django.utils.timezone.now, verbose_name='Дата создания'),
             preserve_default=False,
         ),
         migrations.AddField(
@@ -101,7 +101,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='volunteerapplication',
             name='created_at',
-            field=models.DateTimeField(auto_now_add=True, db_index=True, default=None, verbose_name='Дата создания'),
+            field=models.DateTimeField(auto_now_add=True, db_index=True, default=django.utils.timezone.now, verbose_name='Дата создания'),
             preserve_default=False,
         ),
         migrations.AlterField(
