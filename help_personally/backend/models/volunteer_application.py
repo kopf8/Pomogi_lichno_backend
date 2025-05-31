@@ -9,10 +9,16 @@ from backend.constants import (
     NAME_MAX_LENGTH,
     TEXT_MAX_LENGTH,
 )
-from .mixins import UserFieldsMixin
+from backend.models.mixins import (
+    CreatedUpdatedMixin,
+    UserFieldsMixin,
+    ConfidentialPolicyMixin,
+)
 
 
-class VolunteerApplication(UserFieldsMixin):
+class VolunteerApplication(
+    UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMixin
+):
     """Модель заявки волонтёра."""
 
     birth_date = models.DateField('Дата рождения', null=True, blank=True)
@@ -60,15 +66,6 @@ class VolunteerApplication(UserFieldsMixin):
         'Заявка в работе? True, False',
         default=True,
         help_text='Отмечайте, если заявка в работе',
-    )
-    application_date = models.DateTimeField(
-        verbose_name='Дата подачи заявки', auto_now_add=True, db_index=True
-    )
-    updated_at = models.DateTimeField(auto_now=True)
-    accept_conidential_policy = models.BooleanField(
-        default=False,
-        verbose_name='Согласие с политикой конфиденциальности',
-        help_text='Согласие с политикой конфиденциальности.',
     )
 
     class Meta:

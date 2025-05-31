@@ -1,7 +1,11 @@
 from django.db import models
+from backend.models.mixins import (
+    CreatedUpdatedMixin,
+    ConfidentialPolicyMixin,
+)
 
 
-class BaseComment(models.Model):
+class BaseComment(CreatedUpdatedMixin, ConfidentialPolicyMixin):
     """
     Абстрактная модель комментариев.
     """
@@ -9,11 +13,6 @@ class BaseComment(models.Model):
     name = models.TextField(verbose_name='Имя')
     email = models.EmailField(verbose_name='Электронная почта')
     text = models.TextField(verbose_name='Текст комментария')
-    accept_confidential_policy = models.BooleanField(
-        default=False,
-        verbose_name='Согласие с политикой конфиденциальности',
-        help_text='Согласие с политикой конфиденциальности.',
-    )
 
     class Meta:
         abstract = True

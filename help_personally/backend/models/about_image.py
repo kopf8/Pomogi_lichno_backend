@@ -2,9 +2,10 @@ from django.db import models
 from django.conf import settings
 
 from backend.validators import validate_image_size
+from backend.models.mixins import CreatedUpdatedMixin
 
 
-class AboutImage(models.Model):
+class AboutImage(CreatedUpdatedMixin):
     """Модель для изображения в блоке о фонде"""
 
     image = models.ImageField(
@@ -12,13 +13,12 @@ class AboutImage(models.Model):
         upload_to=settings.ABOUT_LARGE_IMAGE_FOLDER,
         validators=[validate_image_size],
     )
-    uploaded_at = models.DateTimeField('Дата загрузки', auto_now_add=True)
     image_size = models.PositiveIntegerField(
         'Размер изображения', editable=False, null=True
     )
 
     class Meta:
-        ordering = ('-uploaded_at',)
+        ordering = ('-created_at',)
         verbose_name = 'Изображение'
         verbose_name_plural = 'Изображения'
 
