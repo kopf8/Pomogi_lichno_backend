@@ -11,5 +11,9 @@ class Gallery(models.Model):
     title = models.CharField(max_length=NAME_MAX_LENGTH)
     description = models.TextField(blank=True)
 
+    class Meta:
+        verbose_name = 'Галерея "Нас поддерживают"'
+        verbose_name_plural = 'Галереи "Нас поддерживают"'
+
     def __str__(self):
         return self.title

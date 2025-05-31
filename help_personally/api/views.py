@@ -173,7 +173,7 @@ class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
     Использует сериализатор `TeamMemberSerializer`.
     """
 
-    queryset = TeamMember.objects.select_related('position').all()
+    queryset = TeamMember.objects.select_related('member_title').all()
     serializer_class = TeamMemberSerializer
 
 

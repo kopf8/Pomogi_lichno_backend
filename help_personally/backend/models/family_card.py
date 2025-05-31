@@ -11,17 +11,12 @@ from backend.constants import (
     SHORT_TEXT_MAX_LENGTH,
     FAMILY_HISTORY_MAX_LENGTH,
 )
+from backend.models.mixins import CreatedUpdatedMixin
 
 
-class FamilyCard(models.Model):
+class FamilyCard(CreatedUpdatedMixin):
     """Модель карточки семьи."""
 
-    created_at = models.DateTimeField(
-        verbose_name='Дата создания карточки', auto_now_add=True, db_index=True
-    )
-    updated_at = models.DateTimeField(
-        verbose_name='Дата изменения карточки', auto_now=True
-    )
     is_closed = models.BooleanField(
         default=False,
         verbose_name='Закрыто',
