@@ -9,10 +9,13 @@ from backend.models import (
     AboutText,
     Gallery,
     GalleryImage,
+    Blog,
     VolunteerApplication,
+    FamilyApplication,
     SocialLink,
 )
 from rest_framework import serializers
+from django.urls import reverse
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
@@ -105,7 +108,7 @@ class ReportsSerializer(serializers.ModelSerializer):
         fields = (
             'year',
             'pdf_file',
-            'uploaded_at',
+            'created_at',
             'file_size',
         )
 
@@ -117,7 +120,7 @@ class AboutImageSerializer(serializers.ModelSerializer):
         model = AboutImage
         fields = (
             'image',
-            'uploaded_at',
+            'created_at',
             'image_size',
         )
 
@@ -164,18 +167,46 @@ class TeamMemberSerializer(serializers.ModelSerializer):
     """
     Сериализатор для модели TeamMember.
 
-    Сериализует поля `name` (Имя), `position` (Должность) и `photo` (Фотография).
+    Сериализует поля `name` (Имя), `member_title` (Должность) и `photo` (Фотография).
     """
 
-    position = serializers.StringRelatedField(read_only=True)
+    member_title = serializers.StringRelatedField(read_only=True)
 
     class Meta:
         model = TeamMember
         fields = (
             'name',
-            'position',
+            'member_title',
             'photo',
         )
+
+
+class BaseBlogSerializer(serializers.ModelSerializer):
+    """Базовый сериализатор для модели Blog с универсальным полем link."""
+
+    created_at = serializers.DateField(format='%d %B %Y', read_only=True)
+    link = serializers.SerializerMethodField()
+
+    def get_link(self, obj):
+        request = self.context.get('request')
+        url = reverse('api:blog-detail', args=[obj.id])
+        return request.build_absolute_uri(url)
+
+
+class BlogSerializer(BaseBlogSerializer):
+    """Сериализатор для списка блогов."""
+
+    class Meta:
+        model = Blog
+        fields = ('id', 'title', 'image', 'created_at', 'link')
+
+
+class BlogDetailSerializer(BaseBlogSerializer):
+    """Детальный сериализатор для блога."""
+
+    class Meta:
+        model = Blog
+        fields = ('id', 'title', 'image', 'text', 'created_at', 'link')
 
 
 class VolunteerApplicationSerializer(serializers.ModelSerializer):
@@ -195,6 +226,25 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
             'work',
             'previous_org',
             'experience',
+        )
+
+
+class FamilyApplicationSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели FamilyApplication."""
+
+    class Meta:
+        model = FamilyApplication
+        fields = (
+            'first_name',
+            'last_name',
+            'middle_name',
+            'phone',
+            'email',
+            'city',
+            'district',
+            'address',
+            'situation',
+            'status',
         )
 
 

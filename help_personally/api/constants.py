@@ -1,4 +1,18 @@
 """Константы."""
 
+from dataclasses import dataclass
+
 GALLERY_DEFAULT_LIMIT: int = 6
 GALLERY_MAX_LIMIT: int = 6
+
+
+@dataclass(frozen=True)
+class EmailConstants:
+    """Константы для email-уведомлений."""
+
+    VOLUNTEER: str = 'Ваша заявка на участие в волонтерской программе принята'
+    VOLUNTEER_ADMIN: str = 'Поступила новая заявка от волонтера'
+    FAMILY: str = 'Ваша заявка на получение помощи принята'
+    FAMILY_ADMIN: str = 'Поступила новая заявка на получение помощи'
+    EMAIL_TO_VOLUNTEER: str = 'участие в программе волонтёров'
+    EMAIL_TO_FAMILY: str = 'получение помощи'

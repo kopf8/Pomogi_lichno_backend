@@ -1,7 +1,8 @@
 from django.urls import reverse
 import pytest
 
-from backend.models import Requisites
+from backend.models import Requisites, QuestionBlock
+from backend.models import __all__ as models
 from backend.constants import (
     INN_MAX_LENGTH,
     KPP_BIK_MAX_LENGTH,
@@ -32,6 +33,29 @@ CRITICAL_FIELDS = {
 
 
 @pytest.fixture
+def index_page():
+    return '/'
+
+
+@pytest.fixture
+def api_page():
+    return 'api/v1'
+
+
+@pytest.fixture
+def admin_page():
+    return 'admin:index'
+
+
+@pytest.fixture
+def admin_pages_name_list():
+    name_list = ['admin:index']
+    for model in models:
+        name_list.append(f'admin:backend_{model.lower()}_changelist')
+    return name_list
+
+
+@pytest.fixture
 def requisite_id():
     return (Requisites.objects.get(id=1).id,)
 
@@ -44,3 +68,18 @@ def requisites_list_url():
 @pytest.fixture
 def requisites_retrieve_url(requisite_id):
     return reverse('api:requisites-detail', args=requisite_id)
+
+
+@pytest.fixture
+def question_block():
+    return QuestionBlock.objects.create(label='Заголовок', content='Контент')
+
+
+@pytest.fixture
+def question_block_list_url():
+    return reverse('api:questions-list')
+
+
+@pytest.fixture
+def question_block_retrieve_url(question_block):
+    return reverse('api:questions-detail', args=(question_block.id,))
