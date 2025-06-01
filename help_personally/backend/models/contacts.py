@@ -23,16 +23,14 @@ from backend.constants import (
 class Contacts(models.Model):
     """Модель для хранения контактной информации.
 
-    Поддерживает различные типы контактов (телефон, email, соцсети и адрес),
-    подписи к ним, список значений (деталей) и, при необходимости,
-    координаты (широту и долготу) для отображения на карте.
+    Поддерживает различные типы контактов (телефон, email, соцсети, адрес и текст),
+    подписи к ним, список значений (деталей) и, при необходимости, ссылку (для типа 'link').
 
     Атрибуты:
         type: str - Тип контакта, выбирается из предопределённого списка.
         title: str - Заголовок к контакту (например, 'Техническая поддержка').
-        details: list[str] - Список значений (например, номера телефонов или URL).
-        latitude: Decimal - Широта для типа 'address'.
-        longitude: Decimal - Долгота для типа 'address'.
+        details: list[str] - Список значений (например, номера телефонов или email).
+        url: str - Ссылка, используется только при типе 'link'.
     """
 
     CONTACT_TYPE_CHOICES = [
@@ -40,6 +38,7 @@ class Contacts(models.Model):
         ('email', 'Электронная почта'),
         ('address', 'Адрес'),
         ('link', 'Ссылка'),
+        ('text', 'Текст'),
     ]
 
     CONTACT_VALIDATORS = {
@@ -47,6 +46,7 @@ class Contacts(models.Model):
         'email': validate_email,
         'link': URLValidator(),
     }
+
     type = models.CharField(
         'Тип контакта',
         choices=CONTACT_TYPE_CHOICES,
@@ -59,29 +59,7 @@ class Contacts(models.Model):
         blank=True,
         help_text=ContactsConstants.HELP_TEXT_DETAILS,
     )
-
-    latitude = models.DecimalField(
-        'Широта',
-        max_digits=CoordinateConstants.MAX_DIGITS,
-        decimal_places=CoordinateConstants.DECIMAL_PLACES,
-        null=True,
-        blank=True,
-        validators=[
-            MinValueValidator(CoordinateConstants.LATITUDE_MIN),
-            MaxValueValidator(CoordinateConstants.LATITUDE_MAX),
-        ],
-    )
-    longitude = models.DecimalField(
-        'Долгота',
-        max_digits=CoordinateConstants.MAX_DIGITS,
-        decimal_places=CoordinateConstants.DECIMAL_PLACES,
-        null=True,
-        blank=True,
-        validators=[
-            MinValueValidator(CoordinateConstants.LONGITUDE_MIN),
-            MaxValueValidator(CoordinateConstants.LONGITUDE_MAX),
-        ],
-    )
+    url = models.URLField('Ссылка', blank=True)
 
     class Meta:
         verbose_name = 'Контакт'
@@ -93,29 +71,43 @@ class Contacts(models.Model):
     def clean(self):
         """Валидация полей.
 
-        - Проверяет, что 'details' является непустым списком строк.
-        - Применяет соответствующий валидатор (email, телефон, URL соцсети и т.д.)
-          к каждому элементу списка 'details'.
-        - Если тип контакта не 'address', координаты не должны быть указаны.
+        - 'details' должен быть непустым списком строк (кроме 'address').
+        - Применяет валидаторы к каждому элементу списка, если нужно.
+        - Для типа 'link' поле 'url' обязательно и должно быть валидным URL.
         """
+        errors = {}
+
+        # Проверка details
         if not isinstance(self.details, list):
-            raise ValidationError({'details': 'Поле должно быть списком строк.'})
-        if not self.details:
-            raise ValidationError({'details': 'Поле не должно быть пустым.'})
-        if self.type != 'address' and (self.latitude or self.longitude):
-            raise ValidationError(
-                'Координаты (широта и долгота) можно указывать только для типа "Адрес".'
-            )
-        errors = []
-        validator = self.CONTACT_VALIDATORS.get(self.type)
-        for item in self.details:
-            if not isinstance(item, str):
-                errors.append(f'Недопустимый тип элемента: {item} (ожидается строка)')
-                continue
-            if validator:
+            errors['details'] = 'Поле должно быть списком строк.'
+        elif not self.details:
+            errors['details'] = 'Поле не должно быть пустым.'
+        else:
+            validator = self.CONTACT_VALIDATORS.get(self.type)
+            item_errors = []
+            for item in self.details:
+                if not isinstance(item, str):
+                    item_errors.append(
+                        f'Недопустимый тип элемента: {item} (ожидается строка)'
+                    )
+                    continue
+                if validator:
+                    try:
+                        validator(item)
+                    except ValidationError as error:
+                        item_errors.append(str(error))
+            if item_errors:
+                errors['details'] = item_errors
+
+        # Проверка url
+        if self.type == 'link':
+            if not self.url:
+                errors['url'] = 'Поле обязательно для типа "Ссылка".'
+            else:
                 try:
-                    validator(item)
+                    URLValidator()(self.url)
                 except ValidationError as error:
-                    errors.append(str(error))
+                    errors['url'] = str(error)
+
         if errors:
-            raise ValidationError({'details': errors})
+            raise ValidationError(errors)
