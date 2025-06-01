@@ -65,10 +65,8 @@ class ContactsSerializer(serializers.ModelSerializer):
         """
         data = super().to_representation(instance)
 
-        if instance.type == 'address':
-            data['latitude'] = instance.latitude
-            data['longitude'] = instance.longitude
-
+        if instance.type == 'link':
+            data['url'] = instance.url
         return data
 
 
