@@ -15,22 +15,6 @@ from backend.constants import (
 from .mixins import UserFieldsMixin
 
 
-class Role(models.TextChoices):
-    """Роли пользователя."""
-
-    USER = 'user', 'Пользователь'
-    ADMIN = 'admin', 'Администратор'
-    MODERATOR = 'moderator', 'Модератор'
-
-
-def get_role_max_length():
-    """Длина поля роли."""
-    return max(len(role[0]) for role in Role.choices)
-
-
-ROLE_MAX_LENGTH = get_role_max_length()
-
-
 class CustomUser(UserFieldsMixin, AbstractUser):
     """Модель пользователя."""
 
@@ -59,18 +43,6 @@ class CustomUser(UserFieldsMixin, AbstractUser):
         verbose_name='Пароль',
         blank=True,
     )
-    role = models.CharField(
-        verbose_name='Роль',
-        choices=Role.choices,
-        max_length=ROLE_MAX_LENGTH,
-        validators=(
-            MaxLengthValidator(
-                ROLE_MAX_LENGTH,
-                f'Длина роли не может быть больше {ROLE_MAX_LENGTH}.',
-            ),
-        ),
-        default=Role.USER,
-    )
 
     class Meta:
         """Настройки."""
@@ -82,9 +54,3 @@ class CustomUser(UserFieldsMixin, AbstractUser):
     def __str__(self):
         """Строковое представление."""
         return self.username
-
-    @property
-    def is_superuser_or_admin(self):
-        """Является ли пользователь суперпользователем или администратором."""
-        self.refresh_from_db()
-        return self.is_superuser or self.role == Role.ADMIN

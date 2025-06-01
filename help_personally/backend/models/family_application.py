@@ -10,8 +10,13 @@ from backend.validators import validate_address
 from backend.constants import (
     NAME_MAX_LENGTH,
     TEXT_MAX_LENGTH,
+    LONG_TEXT_MAX_LENGTH,
 )
-from .mixins import UserFieldsMixin
+from backend.models.mixins import (
+    CreatedUpdatedMixin,
+    UserFieldsMixin,
+    ConfidentialPolicyMixin,
+)
 
 
 class Status(models.TextChoices):
@@ -29,7 +34,7 @@ def get_status_max_length():
 STATUS_MAX_LENGTH = get_status_max_length()
 
 
-class FamilyApplication(UserFieldsMixin):
+class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMixin):
     """Модель заявки семьи."""
 
     district = models.CharField(
@@ -58,7 +63,7 @@ class FamilyApplication(UserFieldsMixin):
     )
     situation = models.CharField(
         verbose_name='Ситуация',
-        max_length=TEXT_MAX_LENGTH,
+        max_length=LONG_TEXT_MAX_LENGTH,
         validators=(
             MaxLengthValidator(
                 TEXT_MAX_LENGTH,
@@ -72,13 +77,10 @@ class FamilyApplication(UserFieldsMixin):
         choices=Status.choices,
         default=Status.NEW_IN,
     )
-    registration_date = models.DateTimeField(
-        verbose_name='Дата подачи заявки', auto_now_add=True, db_index=True
-    )
 
     class Meta:
-        verbose_name = 'Заявка семьи'
-        verbose_name_plural = 'Заявки семей'
+        verbose_name = 'Семья – заявка'
+        verbose_name_plural = 'Семья – заявки'
 
     def __str__(self):
         """Строковое представление."""

@@ -36,7 +36,7 @@ def test_retrieve_requisites_structure(client, requisites_retrieve_url):
     for field, expected_type in REQUISITES_FIELDS.items():
         assert isinstance(data[field], expected_type), (
             f'Поле {field} должно быть типа {expected_type.__name__}, '
-            'получено {type(data[field]).__name__}'
+            f'получено {type(data[field]).__name__}'
         )
 
 

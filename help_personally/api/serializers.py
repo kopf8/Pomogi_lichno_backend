@@ -11,6 +11,7 @@ from backend.models import (
     GalleryImage,
     Blog,
     VolunteerApplication,
+    FamilyApplication,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -106,7 +107,7 @@ class ReportsSerializer(serializers.ModelSerializer):
         fields = (
             'year',
             'pdf_file',
-            'uploaded_at',
+            'created_at',
             'file_size',
         )
 
@@ -118,7 +119,7 @@ class AboutImageSerializer(serializers.ModelSerializer):
         model = AboutImage
         fields = (
             'image',
-            'uploaded_at',
+            'created_at',
             'image_size',
         )
 
@@ -165,16 +166,16 @@ class TeamMemberSerializer(serializers.ModelSerializer):
     """
     Сериализатор для модели TeamMember.
 
-    Сериализует поля `name` (Имя), `position` (Должность) и `photo` (Фотография).
+    Сериализует поля `name` (Имя), `member_title` (Должность) и `photo` (Фотография).
     """
 
-    position = serializers.StringRelatedField(read_only=True)
+    member_title = serializers.StringRelatedField(read_only=True)
 
     class Meta:
         model = TeamMember
         fields = (
             'name',
-            'position',
+            'member_title',
             'photo',
         )
 
@@ -224,4 +225,23 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
             'work',
             'previous_org',
             'experience',
+        )
+
+
+class FamilyApplicationSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели FamilyApplication."""
+
+    class Meta:
+        model = FamilyApplication
+        fields = (
+            'first_name',
+            'last_name',
+            'middle_name',
+            'phone',
+            'email',
+            'city',
+            'district',
+            'address',
+            'situation',
+            'status',
         )
