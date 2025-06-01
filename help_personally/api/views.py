@@ -228,5 +228,11 @@ class VolunteerApplicationViewSet(viewsets.ModelViewSet):
 
 
 class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
+    """ViewSet для получения списка и деталей социальных ссылок.
+
+    Этот ViewSet предоставляет только операции чтения (GET):
+    - список всех социальных ссылок (list)
+    - детальную информацию о конкретной социальной ссылке (retrieve)
+    """
     queryset = SocialLink.objects.all()
     serializer_class = SocialLinkSerializer

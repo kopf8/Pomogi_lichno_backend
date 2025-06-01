@@ -8,6 +8,7 @@ from backend.validators import validate_social_url
 
 
 class SocialLink(models.Model):
+    """Модель для социальных сетей."""
 
     ICON_CHOICES = [
         ('TelegramIcon', 'telegram'),
