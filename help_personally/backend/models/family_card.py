@@ -10,19 +10,13 @@ from backend.validators import validate_username
 from backend.constants import (
     SHORT_TEXT_MAX_LENGTH,
     FAMILY_HISTORY_MAX_LENGTH,
-    FAMILY_NEWS_MAX_LENGTH,
 )
+from backend.models.mixins import CreatedUpdatedMixin
 
 
-class FamilyCard(models.Model):
+class FamilyCard(CreatedUpdatedMixin):
     """Модель карточки семьи."""
 
-    created_at = models.DateTimeField(
-        verbose_name='Дата создания карточки', auto_now_add=True, db_index=True
-    )
-    updated_at = models.DateTimeField(
-        verbose_name='Дата изменения карточки', auto_now=True
-    )
     is_closed = models.BooleanField(
         default=False,
         verbose_name='Закрыто',
@@ -47,17 +41,10 @@ class FamilyCard(models.Model):
         blank=True,
         max_length=FAMILY_HISTORY_MAX_LENGTH,
     )
-    # Крылова Лиза новости
-    news = MDTextField(
-        verbose_name='Новости (Markdown)',
-        blank=True,
-        max_length=FAMILY_NEWS_MAX_LENGTH,
-    )
-
 
     class Meta:
-        verbose_name = 'Карточка семьи'
-        verbose_name_plural = 'Карточки семей'
+        verbose_name = 'Семья – карточка'
+        verbose_name_plural = 'Семьи - карточки'
         ordering = ('family_name',)
 
     def __str__(self):

@@ -21,7 +21,7 @@ def validate_username(username):
         raise ValidationError(
             f'Длина имени не должна превышать {NAME_MAX_LENGTH} символов.'
         )
-    if not re.fullmatch(r'^[\w.-—–]+$', username):
+    if not re.fullmatch(r'^[\w.-—–\s]+$', username):
         raise ValidationError('Имя содержит недопустимые символы.')
     return username
 
@@ -127,7 +127,6 @@ def validate_pdf_size(value):
     filesize = value.size
     if filesize > MAX_FILE_SIZE:
         raise ValidationError('Максимальный размер файла для загрузки = 50MB')
-
 
 
 def validate_image_size(image):

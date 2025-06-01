@@ -1,6 +1,10 @@
+from django.core.mail import send_mail
+from django.conf import settings
 from django.http import FileResponse
-from rest_framework import viewsets
+from django.template.loader import render_to_string
+from rest_framework import viewsets, status
 from rest_framework.decorators import action
+from rest_framework.response import Response
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
 
@@ -14,7 +18,13 @@ from backend.models import (
     AboutText,
     Gallery,
     TeamMember,
+    Blog,
+    VolunteerApplication,
+    FamilyApplication,
 )
+
+from .constants import EmailConstants
+
 from .serializers import (
     RequisitesSerializer,
     ContactsSerializer,
@@ -26,8 +36,12 @@ from .serializers import (
     GalleryImageSerializer,
     GallerySerializer,
     TeamMemberSerializer,
+    BlogSerializer,
+    BlogDetailSerializer,
+    VolunteerApplicationSerializer,
+    FamilyApplicationSerializer,
 )
-from .pagination import GalleryImagesPagination
+from .pagination import GalleryImagesPagination, BlogPagination
 
 
 class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
@@ -92,7 +106,7 @@ class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class AboutImageViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для получения изображения о компании."""
+    """Вьюсет для чтения изображения о фонде."""
 
     queryset = AboutImage.objects.all()
     serializer_class = AboutImageSerializer
@@ -159,5 +173,138 @@ class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
     Использует сериализатор `TeamMemberSerializer`.
     """
 
-    queryset = TeamMember.objects.select_related('position').all()
+    queryset = TeamMember.objects.select_related('member_title').all()
     serializer_class = TeamMemberSerializer
+
+
+class BlogViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для получения блога (только чтение)."""
+
+    queryset = Blog.objects.all()
+    pagination_class = BlogPagination
+
+    def get_serializer_class(self):
+        serializer_classes = {
+            'retrieve': BlogDetailSerializer,
+        }
+        return serializer_classes.get(self.action, BlogSerializer)
+
+
+class VolunteerApplicationViewSet(viewsets.ModelViewSet):
+    """ViewSet для обработки заявок волонтёра."""
+
+    queryset = VolunteerApplication.objects.all()
+    serializer_class = VolunteerApplicationSerializer
+
+    def create(self, request, *args, **kwargs):
+        """
+        Создаёт новую заявку волонтёра.
+        Отправляет письма-уведомления пользователю и администратору.
+
+        Args:
+            request: HTTP-запрос с данными заявки.
+            *args: Дополнительные аргументы.
+            **kwargs: Дополнительные именованные аргументы.
+
+        Returns:
+            Response: Ответ с данными созданной заявки.
+        """
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        volunteer_application = serializer.save()
+
+        # Отправка email пользователю
+        send_mail(
+            subject=EmailConstants.VOLUNTEER,
+            message='',
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[volunteer_application.email],
+            html_message=render_to_string(
+                'emails/notification_to_user.html',
+                {
+                    'application': volunteer_application,
+                    'title': EmailConstants.VOLUNTEER,
+                    'text': EmailConstants.EMAIL_TO_VOLUNTEER,
+                },
+            ),
+        )
+
+        # Отправка email администратору
+        send_mail(
+            subject=EmailConstants.VOLUNTEER_ADMIN,
+            message='',
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[settings.ADMIN_EMAIL],
+            html_message=render_to_string(
+                'emails/notification_to_admin.html',
+                {
+                    'application': volunteer_application,
+                    'title': EmailConstants.VOLUNTEER_ADMIN,
+                },
+            ),
+        )
+
+        headers = self.get_success_headers(serializer.data)
+        return Response(
+            serializer.data, status=status.HTTP_201_CREATED, headers=headers
+        )
+
+
+class FamilyApplicationViewSet(viewsets.ModelViewSet):
+    """ViewSet для обработки заявок на получение помощи."""
+
+    queryset = FamilyApplication.objects.all()
+    serializer_class = FamilyApplicationSerializer
+
+    def create(self, request, *args, **kwargs):
+        """
+        Создаёт новую заявку на получение помощи.
+        Отправляет письма-уведомления пользователю и администратору.
+
+        Args:
+            request: HTTP-запрос с данными заявки.
+            *args: Дополнительные аргументы.
+            **kwargs: Дополнительные именованные аргументы.
+
+        Returns:
+            Response: Ответ с данными созданной заявки.
+        """
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        family_application = serializer.save()
+
+        # Отправка email пользователю
+        send_mail(
+            subject=EmailConstants.FAMILY,
+            message='',
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[family_application.email],
+            html_message=render_to_string(
+                'emails/notification_to_user.html',
+                {
+                    'application': family_application,
+                    'title': EmailConstants.FAMILY,
+                    'text': EmailConstants.EMAIL_TO_FAMILY,
+                },
+            ),
+        )
+
+        # Отправка email администратору
+        send_mail(
+            subject=EmailConstants.FAMILY_ADMIN,
+            message='',
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[settings.ADMIN_EMAIL],
+            html_message=render_to_string(
+                'emails/notification_to_admin.html',
+                {
+                    'application': family_application,
+                    'title': EmailConstants.FAMILY_ADMIN,
+                },
+            ),
+        )
+
+        headers = self.get_success_headers(serializer.data)
+        return Response(
+            serializer.data, status=status.HTTP_201_CREATED, headers=headers
+        )

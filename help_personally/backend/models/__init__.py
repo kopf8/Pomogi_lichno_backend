@@ -1,21 +1,24 @@
 from .custom_user import CustomUser
 from .volunteer_application import VolunteerApplication
 from .family_application import FamilyApplication
-from .family_project import FamilyProject
+from .family_request import FamilyRequest
 from .family_card import FamilyCard
 from .family_image import FamilyImage
 from .requisites import Requisites
 from .reports import Reports
 from .frequent_question import FrequentQuestion
 from .document import Document
-from .contacts import Contacts, QuestionBlock
+from .contacts import Contacts
 from .about_image import AboutImage
 from .about_text import AboutText
 from .gallery import Gallery
 from .gallery_image import GalleryImage
-from .team_member import TeamMember, Position
-from .family_document import FamilyDocument
-
+from .team_member import TeamMember
+from .blog import Blog
+from .request_image import RequestImage
+from .team_member_title import TeamMemberTitle
+from .question_block import QuestionBlock
+from .comments import BaseComment
 
 __all__ = (
     'AboutText',
@@ -23,7 +26,7 @@ __all__ = (
     'VolunteerApplication',
     'FamilyApplication',
     'FamilyCard',
-    'FamilyProject',
+    'FamilyRequest',
     'FamilyImage',
     'Requisites',
     'Reports',
@@ -35,6 +38,8 @@ __all__ = (
     'Gallery',
     'GalleryImage',
     'TeamMember',
-    'Position',
-    'FamilyDocument',
+    'TeamMemberTitle',
+    'Blog',
+    'RequestImage',
+    'BaseComment',
 )

@@ -9,48 +9,33 @@ from backend.constants import (
 from backend.validators import (
     validate_member_name,
 )
+from backend.models.mixins import CreatedUpdatedMixin
 
 
-class TeamMember(models.Model):
+class TeamMember(CreatedUpdatedMixin):
     """Модель представления члена команды.
 
     Содержит имя, должность и фотографию участника.
     """
 
     name = models.CharField(
-        'Имя', max_length=TeamMemberConstants.MAX_LENGTH_NAME,
-        validators=(
-            validate_member_name,
-        ),
+        'Имя',
+        max_length=TeamMemberConstants.MAX_LENGTH_NAME,
+        validators=(validate_member_name,),
     )
-    position = models.ForeignKey(
-        'Position',
+    member_title = models.ForeignKey(
+        'TeamMemberTitle',
         on_delete=models.PROTECT,
         verbose_name='Должность',
     )
-    photo = models.ImageField('Фотография', upload_to=settings.TEAM_MEMBER_FOLDER,)
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        db_index=True,
+    photo = models.ImageField(
+        'Фотография',
+        upload_to=settings.TEAM_MEMBER_FOLDER,
     )
-    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = 'Член команды'
         verbose_name_plural = 'Наша команда'
-
-    def __str__(self):
-        return self.name
-
-
-class Position(models.Model):
-    """Модель должности, связанной с членами команды."""
-
-    name = models.CharField('Название должности', max_length=100, unique=True)
-
-    class Meta:
-        verbose_name = 'Должность'
-        verbose_name_plural = 'Должности'
 
     def __str__(self):
         return self.name
