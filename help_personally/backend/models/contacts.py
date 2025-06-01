@@ -2,20 +2,11 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from django.core.validators import (
     validate_email,
-    MinValueValidator,
-    MaxValueValidator,
     URLValidator,
 )
 from phonenumber_field.validators import validate_international_phonenumber
 
-from backend.validators import (
-    validate_telegram_url,
-    validate_vk_url,
-    validate_youtube_url,
-    validate_ok_url,
-)
 from backend.constants import (
-    CoordinateConstants,
     ContactsConstants,
 )
 
@@ -24,7 +15,8 @@ class Contacts(models.Model):
     """Модель для хранения контактной информации.
 
     Поддерживает различные типы контактов (телефон, email, соцсети, адрес и текст),
-    подписи к ним, список значений (деталей) и, при необходимости, ссылку (для типа 'link').
+    подписи к ним, список значений (деталей) и, при необходимости,
+    ссылку (для типа 'link').
 
     Атрибуты:
         type: str - Тип контакта, выбирается из предопределённого списка.
