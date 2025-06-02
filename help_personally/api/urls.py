@@ -14,6 +14,7 @@ from .views import (
     AboutImageViewSet,
     FamilyApplicationViewSet,
     BlogViewSet,
+    BlogCommentViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -27,6 +28,9 @@ router_v1.register(r'about', AboutTextViewSet, basename='about')
 router_v1.register(r'image', AboutImageViewSet, basename='image')
 router_v1.register(r'team_members', TeamMemberViewSet, basename='team_members')
 router_v1.register(r'blog', BlogViewSet, basename='blog')
+router_v1.register(
+    r'blog/(?P<blog_id>[\d]+)/comments', BlogCommentViewSet, basename='blog-comments'
+)
 router_v1.register(
     r'volunteer-applications',
     VolunteerApplicationViewSet,
