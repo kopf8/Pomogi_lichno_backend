@@ -137,12 +137,19 @@ class RequisitesAdmin(admin.ModelAdmin):
         'ogrn',
         'current_account',
         'bik',
+        'bank',
         'executive_director',
         'email',
         'correspondent_account',
         'address',
     )
-    list_editable = ('current_account', 'bik', 'correspondent_account', 'address')
+    list_editable = (
+        'current_account',
+        'bik',
+        'bank',
+        'correspondent_account',
+        'address',
+    )
 
 
 @admin.register(Contacts)
