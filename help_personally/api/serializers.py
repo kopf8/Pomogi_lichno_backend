@@ -251,4 +251,4 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
 class SocialLinkSerializer(serializers.ModelSerializer):
     class Meta:
         model = SocialLink
-        fields = ('label', 'link', 'icon')
+        fields = ('label', 'link', 'icon', 'slug')

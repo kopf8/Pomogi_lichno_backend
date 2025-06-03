@@ -321,3 +321,4 @@ class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
     """
     queryset = SocialLink.objects.all()
     serializer_class = SocialLinkSerializer
+    lookup_field = 'slug'

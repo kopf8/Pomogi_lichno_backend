@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import slugify
 
 from backend.constants import (
     DomainNames,
@@ -23,10 +24,14 @@ class SocialLink(models.Model):
         'Иконка', max_length=SocialLinkConstants.MAX_LENGTH_ICON,
         choices=ICON_CHOICES,
     )
+    slug = models.SlugField(
+        'Слаг', max_length=50, unique=True,
+        help_text='Уникальный слаг, например: vk, telegram'
+    )
 
     class Meta:
-        verbose_name = 'Социальная ссылка'
-        verbose_name_plural = 'Социальные ссылки'
+        verbose_name = 'Социальная сеть'
+        verbose_name_plural = 'Социальные сети'
 
     def __str__(self):
         return self.label
@@ -42,3 +47,8 @@ class SocialLink(models.Model):
         domain_data = icon_validators.get(self.icon)
         if domain_data:
             validate_social_url(self.link, *domain_data)
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.icon.replace('Icon', ''))
+        super().save(*args, **kwargs)
