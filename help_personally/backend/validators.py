@@ -155,3 +155,9 @@ def validate_member_name(name):
             'Имя не может содержать одновременно русские и латинские буквы.'
         )
     return name
+
+
+def validate_accept_confidential_policy(value):
+    if not value:
+        raise ValidationError('Вы должны принять политику конфиденциальности.')
+    return value
