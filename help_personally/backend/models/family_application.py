@@ -84,4 +84,4 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
 
     def __str__(self):
         """Строковое представление."""
-        return f'Заявка {self.last_name} от {self.registration_date}'
+        return f'Заявка {self.last_name} от {self.created_at}'
