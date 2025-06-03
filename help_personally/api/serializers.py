@@ -202,6 +202,10 @@ class BlogSerializer(BaseBlogSerializer):
 
 
 class BlogCommentSerializer(serializers.ModelSerializer):
+    """Сериализатор для комментариев для блога."""
+
+    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M')
+
     class Meta:
         model = BlogComment
         fields = (
