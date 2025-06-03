@@ -177,3 +177,6 @@ cython_debug/
 
 #upload
 upload/
+
+.DS_Store
+.DS_Store/
