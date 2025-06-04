@@ -65,7 +65,7 @@ class ContactsSerializer(serializers.ModelSerializer):
         """
         data = super().to_representation(instance)
 
-        if instance.type == 'link':
+        if instance.contact_type == 'link':
             data['url'] = instance.url
         return data
 
