@@ -12,6 +12,8 @@ from backend.models import (
     Blog,
     VolunteerApplication,
     FamilyApplication,
+    BlogComment,
+    SocialLink,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -39,16 +41,14 @@ class RequisitesSerializer(serializers.ModelSerializer):
 class ContactsSerializer(serializers.ModelSerializer):
     """Сериализатор для модели Contacts.
 
-    Сериализует поля `contact_type`, `label` и `details`.
-    При сериализации объекта с типом 'address' дополнительно
-    добавляет координаты `latitude` и `longitude`.
+    Сериализует поля `contact_type`, `title` и `details`.
     """
 
     class Meta:
         model = Contacts
         fields = (
             'contact_type',
-            'label',
+            'title',
             'details',
         )
 
@@ -65,10 +65,8 @@ class ContactsSerializer(serializers.ModelSerializer):
         """
         data = super().to_representation(instance)
 
-        if instance.contact_type == 'address':
-            data['latitude'] = instance.latitude
-            data['longitude'] = instance.longitude
-
+        if instance.contact_type == 'link':
+            data['url'] = instance.url
         return data
 
 
@@ -200,12 +198,29 @@ class BlogSerializer(BaseBlogSerializer):
         fields = ('id', 'title', 'image', 'created_at', 'link')
 
 
+class BlogCommentSerializer(serializers.ModelSerializer):
+    """Сериализатор для комментариев для блога."""
+
+    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M')
+
+    class Meta:
+        model = BlogComment
+        fields = (
+            'id',
+            'name',
+            'text',
+            'created_at',
+        )
+
+
 class BlogDetailSerializer(BaseBlogSerializer):
     """Детальный сериализатор для блога."""
 
+    comments = BlogCommentSerializer(many=True, read_only=True)
+
     class Meta:
         model = Blog
-        fields = ('id', 'title', 'image', 'text', 'created_at', 'link')
+        fields = ('id', 'title', 'image', 'text', 'created_at', 'link', 'comments')
 
 
 class VolunteerApplicationSerializer(serializers.ModelSerializer):
@@ -247,3 +262,9 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'status',
             'accept_confidential_policy',
         )
+
+
+class SocialLinkSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SocialLink
+        fields = ('label', 'link', 'icon', 'slug')

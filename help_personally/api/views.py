@@ -21,6 +21,8 @@ from backend.models import (
     Blog,
     VolunteerApplication,
     FamilyApplication,
+    BlogComment,
+    SocialLink,
 )
 
 from .constants import EmailConstants
@@ -40,6 +42,8 @@ from .serializers import (
     BlogDetailSerializer,
     VolunteerApplicationSerializer,
     FamilyApplicationSerializer,
+    BlogCommentSerializer,
+    SocialLinkSerializer,
 )
 from .pagination import GalleryImagesPagination, BlogPagination
 
@@ -124,7 +128,7 @@ class AboutTextViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = AboutTextSerializer
 
 
-class GalleryViewSet(viewsets.ReadOnlyModelViewSet):
+class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет галереи 'Нас поддерживают' страницы 'О фонде'."""
 
     queryset = Gallery.objects.all()
@@ -308,3 +312,25 @@ class FamilyApplicationViewSet(viewsets.ModelViewSet):
         return Response(
             serializer.data, status=status.HTTP_201_CREATED, headers=headers
         )
+
+
+class BlogCommentViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для комментариев к определенному блогу."""
+
+    serializer_class = BlogCommentSerializer
+
+    def get_queryset(self):
+        blog_id = self.kwargs['blog_id']
+        return BlogComment.objects.filter(blog_id=blog_id)
+
+
+class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
+    """ViewSet для получения списка и деталей социальных ссылок.
+
+    Этот ViewSet предоставляет только операции чтения (GET):
+    - список всех социальных ссылок (list)
+    - детальную информацию о конкретной социальной ссылке (retrieve)
+    """
+    queryset = SocialLink.objects.all()
+    serializer_class = SocialLinkSerializer
+    lookup_field = 'slug'
