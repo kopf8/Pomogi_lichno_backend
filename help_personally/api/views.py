@@ -22,6 +22,7 @@ from backend.models import (
     VolunteerApplication,
     FamilyApplication,
     BlogComment,
+    SocialLink,
 )
 
 from .constants import EmailConstants
@@ -42,6 +43,7 @@ from .serializers import (
     VolunteerApplicationSerializer,
     FamilyApplicationSerializer,
     BlogCommentSerializer,
+    SocialLinkSerializer,
 )
 from .pagination import GalleryImagesPagination, BlogPagination
 
@@ -320,3 +322,15 @@ class BlogCommentViewSet(viewsets.ReadOnlyModelViewSet):
     def get_queryset(self):
         blog_id = self.kwargs['blog_id']
         return BlogComment.objects.filter(blog_id=blog_id)
+
+
+class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
+    """ViewSet для получения списка и деталей социальных ссылок.
+
+    Этот ViewSet предоставляет только операции чтения (GET):
+    - список всех социальных ссылок (list)
+    - детальную информацию о конкретной социальной ссылке (retrieve)
+    """
+    queryset = SocialLink.objects.all()
+    serializer_class = SocialLinkSerializer
+    lookup_field = 'slug'

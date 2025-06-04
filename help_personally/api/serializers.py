@@ -13,6 +13,7 @@ from backend.models import (
     VolunteerApplication,
     FamilyApplication,
     BlogComment,
+    SocialLink,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -263,3 +264,9 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'situation',
             'status',
         )
+
+
+class SocialLinkSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SocialLink
+        fields = ('label', 'link', 'icon', 'slug')
