@@ -23,6 +23,7 @@ from .models import (
     Gallery,
     GalleryImage,
     RequestImage,
+    BlogComment,
 )
 
 
@@ -386,3 +387,10 @@ class BlogAdmin(admin.ModelAdmin):
         'updated_at',
     )
     readonly_fields = ('created_at', 'link')
+
+
+@admin.register(BlogComment)
+class BlogCommentAdmin(admin.ModelAdmin):
+    list_display = ('id', 'name', 'email', 'blog', 'created_at')
+    list_filter = ('created_at',)
+    search_fields = ('name', 'email', 'created_at')
