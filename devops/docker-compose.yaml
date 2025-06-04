@@ -1,4 +1,22 @@
 services:
+  backend-demo-api:
+    image: pl.rassokha.pro:5050/pomogilichno/backend:${VERSION}
+    container_name: backend-demo-api
+    volumes:
+      - staticfiles-demo:/app/help_personally/static
+      - uploads-demo:/app/help_personally/uploads
+      - database-demo:/app/help_personally/database
+    environment:
+      - VERSION=$VERSION
+      - GITHUB_ACTOR=$GITHUB_ACTOR
+      - GITHUB_REF_NAME=$GITHUB_REF_NAME
+      - GITHUB_COMMIT_SHA=$GITHUB_COMMIT_SHA
+    env_file:
+        - ".env.develop"
+    networks:
+      pomogilichno:
+    restart: always
+
   nginx:
     image: nginx:latest
     container_name: nginx
@@ -8,10 +26,13 @@ services:
       - uploads-dev:/var/www/develop/media:ro
       - staticfiles-prod:/var/www/prod/static:ro
       - uploads-prod:/var/www/prod/media:ro
+      - staticfiles-demo:/var/www/demo/static:ro
+      - uploads-demo:/var/www/demo/media:ro
     ports:
       - 80:80 # redirect to https
       - 443:443 # instance from main branch
       - 8000:8000 # instance from develop branch
+      - 8001:8001 # instance from develop branch
       - 3000:3000 # Frontned develop instance
     networks:
       pomogilichno:
@@ -52,7 +73,6 @@ services:
     networks:
       pomogilichno:
     restart: always
-
 
 networks:
   pomogilichno:
@@ -107,4 +127,25 @@ volumes:
     driver_opts:
       type: none
       device: "/mnt/docker_data/prod/backend/database"
+      o: bind
+
+  staticfiles-demo:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/demo/backend/staticfiles"
+      o: bind
+
+  uploads-demo:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/demo/backend/uploads"
+      o: bind
+
+  database-demo:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/demo/backend/database"
       o: bind

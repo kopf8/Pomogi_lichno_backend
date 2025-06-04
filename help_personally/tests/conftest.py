@@ -1,8 +1,9 @@
 from django.urls import reverse
 import pytest
+from PIL import Image
 
-from backend.models import Requisites, QuestionBlock
-from backend.models import __all__ as models
+from django.core.files.uploadedfile import SimpleUploadedFile
+from backend.models import Requisites, Gallery, GalleryImage, QuestionBlock
 from backend.constants import (
     INN_MAX_LENGTH,
     KPP_BIK_MAX_LENGTH,
@@ -39,20 +40,12 @@ def index_page():
 
 @pytest.fixture
 def api_page():
-    return 'api/v1'
+    return 'api/v1/'
 
 
 @pytest.fixture
 def admin_page():
     return 'admin:index'
-
-
-@pytest.fixture
-def admin_pages_name_list():
-    name_list = ['admin:index']
-    for model in models:
-        name_list.append(f'admin:backend_{model.lower()}_changelist')
-    return name_list
 
 
 @pytest.fixture
@@ -70,6 +63,32 @@ def requisites_retrieve_url(requisite_id):
     return reverse('api:requisites-detail', args=requisite_id)
 
 
+# TODO наполнить БД тестовыми данными. Пока рано.
+@pytest.fixture
+def gallery():
+    gallery = Gallery.objects.create(
+        title='Заголовок',
+        description='Текст',
+    )
+    return gallery
+
+
+@pytest.fixture
+def test_image(name='test.jpg', size=(250, 250)):
+    img = Image.new('RGB', size)
+    content = img.tobytes()
+    return SimpleUploadedFile(name, content=content, content_type='image/jpeg')
+
+
+@pytest.fixture
+def galleryimage(gallery, test_image):
+    galleryimage = GalleryImage.objects.create(
+        gallery=gallery,
+        image_file=test_image,
+    )
+    return galleryimage
+
+
 @pytest.fixture
 def question_block():
     return QuestionBlock.objects.create(label='Заголовок', content='Контент')
@@ -77,9 +96,9 @@ def question_block():
 
 @pytest.fixture
 def question_block_list_url():
-    return reverse('api:questions-list')
+    return reverse('api:question_block-list')
 
 
 @pytest.fixture
 def question_block_retrieve_url(question_block):
-    return reverse('api:questions-detail', args=(question_block.id,))
+    return reverse('api:question_block-detail', args=(question_block.id,))
