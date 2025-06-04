@@ -12,6 +12,8 @@ from backend.models import (
     Blog,
     VolunteerApplication,
     FamilyApplication,
+    BlogComment,
+    SocialLink,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -196,12 +198,29 @@ class BlogSerializer(BaseBlogSerializer):
         fields = ('id', 'title', 'image', 'created_at', 'link')
 
 
+class BlogCommentSerializer(serializers.ModelSerializer):
+    """Сериализатор для комментариев для блога."""
+
+    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M')
+
+    class Meta:
+        model = BlogComment
+        fields = (
+            'id',
+            'name',
+            'text',
+            'created_at',
+        )
+
+
 class BlogDetailSerializer(BaseBlogSerializer):
     """Детальный сериализатор для блога."""
 
+    comments = BlogCommentSerializer(many=True, read_only=True)
+
     class Meta:
         model = Blog
-        fields = ('id', 'title', 'image', 'text', 'created_at', 'link')
+        fields = ('id', 'title', 'image', 'text', 'created_at', 'link', 'comments')
 
 
 class VolunteerApplicationSerializer(serializers.ModelSerializer):
@@ -241,3 +260,9 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'situation',
             'status',
         )
+
+
+class SocialLinkSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SocialLink
+        fields = ('label', 'link', 'icon', 'slug')
