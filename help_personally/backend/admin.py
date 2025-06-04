@@ -46,7 +46,7 @@ class GalleryImageInline(admin.TabularInline):
             {
                 'fields': (
                     'image_preview',
-                    'image',
+                    'image_file',
                 )
             },
         ),
