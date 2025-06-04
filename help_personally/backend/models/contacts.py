@@ -39,7 +39,7 @@ class Contacts(models.Model):
         'link': URLValidator(),
     }
 
-    type = models.CharField(
+    contact_type = models.CharField(
         'Тип контакта',
         choices=CONTACT_TYPE_CHOICES,
         max_length=ContactsConstants.MAX_LENGTH_LABEL_CONTACT_TYPE,
@@ -75,7 +75,7 @@ class Contacts(models.Model):
         elif not self.details:
             errors['details'] = 'Поле не должно быть пустым.'
         else:
-            validator = self.CONTACT_VALIDATORS.get(self.type)
+            validator = self.CONTACT_VALIDATORS.get(self.contact_type)
             item_errors = []
             for item in self.details:
                 if not isinstance(item, str):
@@ -92,7 +92,7 @@ class Contacts(models.Model):
                 errors['details'] = item_errors
 
         # Проверка url
-        if self.type == 'link':
+        if self.contact_type == 'link':
             if not self.url:
                 errors['url'] = 'Поле обязательно для типа "Ссылка".'
             else:
