@@ -126,7 +126,7 @@ class AboutTextViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = AboutTextSerializer
 
 
-class GalleryViewSet(viewsets.ReadOnlyModelViewSet):
+class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет галереи 'Нас поддерживают' страницы 'О фонде'."""
 
     queryset = Gallery.objects.all()

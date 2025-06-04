@@ -77,9 +77,9 @@ def question_block():
 
 @pytest.fixture
 def question_block_list_url():
-    return reverse('api:questions-list')
+    return reverse('api:question_block-list')
 
 
 @pytest.fixture
 def question_block_retrieve_url(question_block):
-    return reverse('api:questions-detail', args=(question_block.id,))
+    return reverse('api:question_block-detail', args=(question_block.id,))

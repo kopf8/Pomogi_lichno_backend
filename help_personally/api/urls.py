@@ -8,7 +8,7 @@ from .views import (
     ReportsViewSet,
     DocumentViewSet,
     AboutTextViewSet,
-    GalleryViewSet,
+    SupportUsGalleryViewSet,
     TeamMemberViewSet,
     VolunteerApplicationViewSet,
     AboutImageViewSet,
@@ -20,24 +20,28 @@ from .views import (
 router_v1 = DefaultRouter()
 router_v1.register(r'requisites', RequisitesViewSet, basename='requisites')
 router_v1.register(r'contacts', ContactsViewSet, basename='contacts')
-router_v1.register(r'questions', QuestionBlockViewSet, basename='questions')
-router_v1.register(r'documents', DocumentViewSet, basename='documents')
+router_v1.register(r'question_block', QuestionBlockViewSet, basename='question_block')
+router_v1.register(r'document', DocumentViewSet, basename='document')
 router_v1.register(r'reports', ReportsViewSet, basename='reports')
-router_v1.register(r'about/support_us_gallery', GalleryViewSet, basename='gallery')
-router_v1.register(r'about', AboutTextViewSet, basename='about')
-router_v1.register(r'image', AboutImageViewSet, basename='image')
-router_v1.register(r'team_members', TeamMemberViewSet, basename='team_members')
+router_v1.register(
+    r'support_us_gallery',
+    SupportUsGalleryViewSet,
+    basename='support_us_gallery',
+)
+router_v1.register(r'about_text', AboutTextViewSet, basename='about_text')
+router_v1.register(r'about_image', AboutImageViewSet, basename='about_image')
+router_v1.register(r'team_member', TeamMemberViewSet, basename='team_member')
 router_v1.register(r'blog', BlogViewSet, basename='blog')
 router_v1.register(
     r'blog/(?P<blog_id>[\d]+)/comments', BlogCommentViewSet, basename='blog-comments'
 )
 router_v1.register(
-    r'volunteer-applications',
+    r'volunteer-application',
     VolunteerApplicationViewSet,
     basename='volunteer-application',
 )
 router_v1.register(
-    r'family-applications',
+    r'family-application',
     FamilyApplicationViewSet,
     basename='family-application',
 )
