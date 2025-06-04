@@ -151,7 +151,7 @@ class RequisitesAdmin(admin.ModelAdmin):
 class ContactsAdmin(admin.ModelAdmin):
     list_display = (
         'contact_type',
-        'label',
+        'title',
         'details',
     )
 
