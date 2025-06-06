@@ -19,7 +19,7 @@ class Requisites(models.Model):
     current_account = models.CharField('Расчётный счёт', max_length=ACCOUNT_MAX_LENGTH)
     bik = models.CharField('БИК', max_length=KPP_BIK_MAX_LENGTH)
     executive_director = models.CharField(
-        'Исполнительный директор',
+        'Директор',
         max_length=MAX_LENGTH,
     )
     email = models.EmailField(

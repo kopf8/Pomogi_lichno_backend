@@ -4,23 +4,27 @@ from django.db import models  # type:ignore
 from django.core.validators import MaxLengthValidator  # type:ignore
 from django.conf import settings
 
-from .custom_user import CustomUser
 from backend.validators import validate_username
 from backend.constants import (
     NAME_MAX_LENGTH,
     TEXT_MAX_LENGTH,
-    SHORT_TEXT_MAX_LENGTH,
+)
+from backend.models.mixins import (
+    CreatedUpdatedMixin,
+    UserFieldsMixin,
+    ConfidentialPolicyMixin,
 )
 
 
-class VolunteerApplication(CustomUser):
+class VolunteerApplication(
+    UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMixin
+):
     """Модель заявки волонтёра."""
 
     birth_date = models.DateField('Дата рождения', null=True, blank=True)
     avatar = models.ImageField(
-        verbose_name='Аватар',
-        upload_to='users/',
-        default=settings.DEFAULT_AVATAR,
+        verbose_name='Фотография',
+        upload_to=settings.VOLUNTEER_PHOTOS_FOLDER,
         blank=True,
     )
     work = models.CharField(
@@ -58,37 +62,17 @@ class VolunteerApplication(CustomUser):
             validate_username,
         ),
     )
-    is_working = models.BooleanField(
-        'Активен? - pending/null, True, False',
+    is_in_work = models.BooleanField(
+        'Заявка в работе? True, False',
         default=True,
-        null=True,
-        help_text='Отмечайте, если пользователь активен',
+        help_text='Отмечайте, если заявка в работе',
     )
-    application_date = models.DateTimeField(
-        verbose_name='Дата подачи заявки', auto_now_add=True, db_index=True
-    )
-    updated_at = models.DateTimeField(auto_now=True)
-    skills = models.CharField(
-        verbose_name='Навыки',
-        max_length=TEXT_MAX_LENGTH,
-        validators=(
-            MaxLengthValidator(
-                TEXT_MAX_LENGTH,
-                f'Длина описания не может быть больше {TEXT_MAX_LENGTH}.',
-            ),
-            validate_username,
-        ),
-        blank=True,
-    )
-    availability = models.CharField(
-        verbose_name='Время доступности',
-        max_length=SHORT_TEXT_MAX_LENGTH,
-        validators=(
-            MaxLengthValidator(
-                SHORT_TEXT_MAX_LENGTH,
-                f'Длина времени не может быть больше {SHORT_TEXT_MAX_LENGTH}.',
-            ),
-            validate_username,
-        ),
-        blank=True,
-    )
+
+    class Meta:
+        verbose_name = 'Заявка волонтёра'
+        verbose_name_plural = 'Заявки волонтёров'
+        ordering = ('last_name',)
+
+    def __str__(self):
+        """Строковое представление."""
+        return f'Заявка волонтёра {self.last_name}'

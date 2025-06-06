@@ -7,9 +7,10 @@ from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 from .settings import env_settings
 
+app_name = 'backend'
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('admin/', admin.site.urls, name='admin'),
     re_path(r'mdeditor/', include('mdeditor.urls')),
     path('api/', include(('api.urls', 'api'), namespace='api')),
 ]

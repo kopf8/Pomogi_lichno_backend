@@ -2,57 +2,41 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from django.core.validators import (
     validate_email,
-    MinValueValidator,
-    MaxValueValidator,
+    URLValidator,
 )
 from phonenumber_field.validators import validate_international_phonenumber
-from mdeditor.fields import MDTextField
 
-from backend.validators import (
-    validate_telegram_url,
-    validate_vk_url,
-    validate_youtube_url,
-    validate_ok_url,
-)
 from backend.constants import (
-    CoordinateConstants,
     ContactsConstants,
-    QuestionBlockConstants,
 )
 
 
 class Contacts(models.Model):
     """Модель для хранения контактной информации.
 
-    Поддерживает различные типы контактов (телефон, email, соцсети и адрес),
+    Поддерживает различные типы контактов (телефон, email, соцсети, адрес и текст),
     подписи к ним, список значений (деталей) и, при необходимости,
-    координаты (широту и долготу) для отображения на карте.
+    ссылку (для типа 'link').
 
     Атрибуты:
-        contact_type: str - Тип контакта, выбирается из предопределённого списка.
-        label: str - Подпись к контакту (например, 'Техническая поддержка').
-        details: list[str] - Список значений (например, номера телефонов или URL).
-        latitude: Decimal - Широта для типа 'address'.
-        longitude: Decimal - Долгота для типа 'address'.
+        type: str - Тип контакта, выбирается из предопределённого списка.
+        title: str - Заголовок к контакту (например, 'Техническая поддержка').
+        details: list[str] - Список значений (например, номера телефонов или email).
+        url: str - Ссылка, используется только при типе 'link'.
     """
 
     CONTACT_TYPE_CHOICES = [
         ('phone', 'Телефон'),
         ('email', 'Электронная почта'),
         ('address', 'Адрес'),
-        ('telegram', 'Телеграм'),
-        ('vk', 'ВКонтакте'),
-        ('youtube', 'YouTube'),
-        ('ok', 'Одноклассники'),
+        ('link', 'Ссылка'),
+        ('text', 'Текст'),
     ]
 
     CONTACT_VALIDATORS = {
         'phone': validate_international_phonenumber,
         'email': validate_email,
-        'telegram': validate_telegram_url,
-        'vk': validate_vk_url,
-        'youtube': validate_youtube_url,
-        'ok': validate_ok_url,
+        'link': URLValidator(),
     }
 
     contact_type = models.CharField(
@@ -60,91 +44,62 @@ class Contacts(models.Model):
         choices=CONTACT_TYPE_CHOICES,
         max_length=ContactsConstants.MAX_LENGTH_LABEL_CONTACT_TYPE,
     )
-    label = models.CharField('Подпись', max_length=ContactsConstants.MAX_LENGTH_LABEL)
+    title = models.CharField('Подпись', max_length=ContactsConstants.MAX_LENGTH_LABEL)
     details = models.JSONField(
-        'Детали', default=list, blank=True,
+        'Детали',
+        default=list,
+        blank=True,
         help_text=ContactsConstants.HELP_TEXT_DETAILS,
     )
-
-    latitude = models.DecimalField(
-        'Широта',
-        max_digits=CoordinateConstants.MAX_DIGITS,
-        decimal_places=CoordinateConstants.DECIMAL_PLACES,
-        null=True,
-        blank=True,
-        validators=[
-            MinValueValidator(CoordinateConstants.LATITUDE_MIN),
-            MaxValueValidator(CoordinateConstants.LATITUDE_MAX),
-        ],
-    )
-    longitude = models.DecimalField(
-        'Долгота',
-        max_digits=CoordinateConstants.MAX_DIGITS,
-        decimal_places=CoordinateConstants.DECIMAL_PLACES,
-        null=True,
-        blank=True,
-        validators=[
-            MinValueValidator(CoordinateConstants.LONGITUDE_MIN),
-            MaxValueValidator(CoordinateConstants.LONGITUDE_MAX),
-        ],
-    )
+    url = models.URLField('Ссылка', blank=True)
 
     class Meta:
         verbose_name = 'Контакт'
         verbose_name_plural = 'Контакты'
 
     def __str__(self):
-        return f'{self.get_contact_type_display()}: {self.label}'
+        return f'{self.get_contact_type_display()}: {self.title}'
 
     def clean(self):
         """Валидация полей.
 
-        - Проверяет, что 'details' является непустым списком строк.
-        - Применяет соответствующий валидатор (email, телефон, URL соцсети и т.д.)
-          к каждому элементу списка 'details'.
-        - Если тип контакта не 'address', координаты не должны быть указаны.
+        - 'details' должен быть непустым списком строк (кроме 'address').
+        - Применяет валидаторы к каждому элементу списка, если нужно.
+        - Для типа 'link' поле 'url' обязательно и должно быть валидным URL.
         """
+        errors = {}
+
+        # Проверка details
         if not isinstance(self.details, list):
-            raise ValidationError({'details': 'Поле должно быть списком строк.'})
-        if not self.details:
-            raise ValidationError({'details': 'Поле не должно быть пустым.'})
-        if self.contact_type != 'address' and (self.latitude or self.longitude):
-            raise ValidationError(
-                'Координаты (широта и долгота) можно указывать только для типа "Адрес".'
-            )
-        errors = []
-        validator = self.CONTACT_VALIDATORS.get(self.contact_type)
-        for item in self.details:
-            if not isinstance(item, str):
-                errors.append(f'Недопустимый тип элемента: {item} (ожидается строка)')
-                continue
-            if validator:
+            errors['details'] = 'Поле должно быть списком строк.'
+        elif not self.details:
+            errors['details'] = 'Поле не должно быть пустым.'
+        else:
+            validator = self.CONTACT_VALIDATORS.get(self.contact_type)
+            item_errors = []
+            for item in self.details:
+                if not isinstance(item, str):
+                    item_errors.append(
+                        f'Недопустимый тип элемента: {item} (ожидается строка)'
+                    )
+                    continue
+                if validator:
+                    try:
+                        validator(item)
+                    except ValidationError as error:
+                        item_errors.append(str(error))
+            if item_errors:
+                errors['details'] = item_errors
+
+        # Проверка url
+        if self.contact_type == 'link':
+            if not self.url:
+                errors['url'] = 'Поле обязательно для типа "Ссылка".'
+            else:
                 try:
-                    validator(item)
+                    URLValidator()(self.url)
                 except ValidationError as error:
-                    errors.append(str(error))
+                    errors['url'] = str(error)
+
         if errors:
-            raise ValidationError({'details': errors})
-
-
-class QuestionBlock(models.Model):
-    """Модель для блока с вопросом и описанием.
-
-    Используется для отображения заголовка и markdown-контента
-    в разделе 'У вас есть вопросы?' или аналогичных информационных блоках.
-    Атрибуты:
-        label: str - Заголовок блока.
-        content: str - Контент блока в формате Markdown.
-    """
-
-    label = models.CharField(
-        'Заголовок', max_length=QuestionBlockConstants.MAX_LENGTH_LABEL
-    )
-    content = MDTextField('Контент (markdown)')
-
-    class Meta:
-        verbose_name = 'Блок вопросов'
-        verbose_name_plural = 'Блоки вопросов'
-
-    def __str__(self):
-        return self.label
+            raise ValidationError(errors)

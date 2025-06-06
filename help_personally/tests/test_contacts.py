@@ -3,23 +3,34 @@ import pytest
 from backend.models import Contacts
 
 
-NON_ADDRESS_CONTACTS_FIELDS = {
+NON_LINK_CONTACTS_FIELDS = {
     'contact_type': str,
-    'label': str,
+    'title': str,
     'details': list,
 }
 
-ADDRESS_CONTACTS_FIELDS = {
-    **NON_ADDRESS_CONTACTS_FIELDS.copy(),
-    'latitude': float,
-    'longitude': float,
+LINK_CONTACTS_FIELDS = {
+    **NON_LINK_CONTACTS_FIELDS.copy(),
+    'url': str,
 }
+# Количество создаваемых Контактов в дата-миграции. Удалить после выноса данных для
+# дата-миграций в json file
+CONTACTS_DATA_MIGRATION_OBJECT_COUNT = 3
+
+
+@pytest.mark.django_db
+def test_data_migration_was_applied():
+    db_count = Contacts.objects.count()
+
+    assert db_count == CONTACTS_DATA_MIGRATION_OBJECT_COUNT, (
+        'Проверьте, что дата-миграции были применены'
+    )
 
 
 @pytest.mark.django_db
 def test_retrieve_contacts_status(client, create_contact, contact_url):
     contact = create_contact(
-        contact_type='phone', details=['81231234567'], label='Телефон'
+        contact_type='phone', details=['81231234567'], title='Телефон'
     )
 
     url = contact_url(contact.id)
@@ -35,18 +46,17 @@ def test_retrieve_contacts_status(client, create_contact, contact_url):
     [
         (
             'phone',
-            {'details': ['81231234567'], 'label': 'Телефон'},
-            NON_ADDRESS_CONTACTS_FIELDS,
+            {'details': ['81231234567'], 'title': 'Телефон'},
+            NON_LINK_CONTACTS_FIELDS,
         ),
         (
-            'address',
+            'link',
             {
-                'latitude': 12.345,
-                'longitude': 56.789,
                 'details': ['Мой классный адрес'],
-                'label': 'Адрес',
+                'title': 'Адрес',
+                'url': 'https://github.com/OksShubina/Pomogi_lichno_backend/pull/92',
             },
-            ADDRESS_CONTACTS_FIELDS,
+            LINK_CONTACTS_FIELDS,
         ),
     ],
 )

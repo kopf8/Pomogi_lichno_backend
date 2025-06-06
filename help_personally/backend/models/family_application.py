@@ -5,12 +5,17 @@ from django.db import models  # type:ignore
 from django.core.validators import (
     MaxLengthValidator,  # type:ignore
 )
-from django.conf import settings
 
-from backend.validators import validate_username
+from backend.validators import validate_address
 from backend.constants import (
     NAME_MAX_LENGTH,
     TEXT_MAX_LENGTH,
+    LONG_TEXT_MAX_LENGTH,
+)
+from backend.models.mixins import (
+    CreatedUpdatedMixin,
+    UserFieldsMixin,
+    ConfidentialPolicyMixin,
 )
 
 
@@ -29,15 +34,9 @@ def get_status_max_length():
 STATUS_MAX_LENGTH = get_status_max_length()
 
 
-class FamilyApplication(models.Model):
+class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMixin):
     """Модель заявки семьи."""
 
-    # Там есть ФИО, емайл, номер телефона, город.
-    contact_person = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name='families',
-    )
     district = models.CharField(
         verbose_name='Район',
         max_length=NAME_MAX_LENGTH,
@@ -46,7 +45,7 @@ class FamilyApplication(models.Model):
                 NAME_MAX_LENGTH,
                 f'Длина названия не может быть больше {NAME_MAX_LENGTH}.',
             ),
-            validate_username,
+            validate_address,
         ),
         blank=True,
     )
@@ -58,19 +57,18 @@ class FamilyApplication(models.Model):
                 TEXT_MAX_LENGTH,
                 f'Длина адреса не может быть больше {TEXT_MAX_LENGTH}.',
             ),
-            validate_username,
+            validate_address,
         ),
         blank=True,
     )
     situation = models.CharField(
         verbose_name='Ситуация',
-        max_length=TEXT_MAX_LENGTH,
+        max_length=LONG_TEXT_MAX_LENGTH,
         validators=(
             MaxLengthValidator(
                 TEXT_MAX_LENGTH,
                 f'Длина описания не может быть больше {TEXT_MAX_LENGTH}.',
             ),
-            validate_username,
         ),
         blank=True,
     )
@@ -79,6 +77,11 @@ class FamilyApplication(models.Model):
         choices=Status.choices,
         default=Status.NEW_IN,
     )
-    registration_date = models.DateTimeField(
-        verbose_name='Дата подачи заявки', auto_now_add=True, db_index=True
-    )
+
+    class Meta:
+        verbose_name = 'Семья – заявка'
+        verbose_name_plural = 'Семья – заявки'
+
+    def __str__(self):
+        """Строковое представление."""
+        return f'Заявка {self.last_name} от {self.created_at}'

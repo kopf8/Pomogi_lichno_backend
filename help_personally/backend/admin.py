@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
-from django.utils.html import format_html
+from django.utils.html import format_html, mark_safe
 
 
 from .models import (
@@ -12,16 +12,65 @@ from .models import (
     Requisites,
     FrequentQuestion,
     TeamMember,
-    Position,
+    TeamMemberTitle,
     FamilyApplication,
     FamilyImage,
-    FamilyProject,
+    FamilyRequest,
     AboutText,
+    AboutImage,
+    VolunteerApplication,
+    Blog,
+    Gallery,
+    GalleryImage,
+    RequestImage,
+    BlogComment,
+    SocialLink,
 )
 
 
 admin.site.empty_value_display = 'Не задано'
 User = get_user_model()
+
+
+@admin.register(GalleryImage)
+class GalleryImageAdmin(admin.ModelAdmin):
+    ordering = ('order',)
+
+
+class GalleryImageInline(admin.TabularInline):
+    model = GalleryImage
+    extra = 0
+    readonly_fields = ('image_preview',)
+
+    fieldsets = (
+        (
+            None,
+            {
+                'fields': (
+                    'image_preview',
+                    'image_file',
+                )
+            },
+        ),
+    )
+
+    def image_preview(self, obj):
+        if obj.image:
+            return mark_safe(
+                f'<img src="{obj.image_file.url}" style="max-height:200px;" />'
+            )
+        return '–'
+
+    image_preview.short_description = 'Текущее фото'
+
+
+@admin.register(Gallery)
+class GalleryAdmin(admin.ModelAdmin):
+    list_display = (
+        'title',
+        'description',
+    )
+    inlines = (GalleryImageInline,)
 
 
 @admin.register(User)
@@ -38,19 +87,21 @@ class UserAdmin(admin.ModelAdmin):
     list_display = (
         'username',
         'email',
-        'role',
         'first_name',
         'last_name',
         'phone',
     )
-    list_filter = [
-        'role',
-    ]
 
 
 @admin.register(Reports)
 class ReportsAdmin(admin.ModelAdmin):
-    list_display = ('year', 'file_size_display', 'uploaded_at', 'pdf_link')
+    list_display = (
+        'year',
+        'file_size_display',
+        'created_at',
+        'updated_at',
+        'pdf_link',
+    )
     list_filter = ('year',)
     search_fields = (
         'year',
@@ -58,7 +109,8 @@ class ReportsAdmin(admin.ModelAdmin):
     )
     readonly_fields = (
         'file_size',
-        'uploaded_at',
+        'created_at',
+        'updated_at',
     )
 
     def file_size_display(self, obj):
@@ -99,7 +151,7 @@ class RequisitesAdmin(admin.ModelAdmin):
 class ContactsAdmin(admin.ModelAdmin):
     list_display = (
         'contact_type',
-        'label',
+        'title',
         'details',
     )
 
@@ -116,24 +168,44 @@ class QuestionBlockAdmin(admin.ModelAdmin):
 class TeamMemberAdmin(admin.ModelAdmin):
     list_display = (
         'name',
-        'position',
+        'member_title',
         'photo',
     )
 
 
-@admin.register(Position)
-class PositionAdmin(admin.ModelAdmin):
-    list_display = (
-        'name',
-    )
+@admin.register(TeamMemberTitle)
+class TeamMemberTitleAdmin(admin.ModelAdmin):
+    list_display = ('name',)
 
 
-User = get_user_model()
+@admin.register(FamilyImage)
+class FamilyImageAdmin(admin.ModelAdmin):
+    ordering = ('order',)
 
 
 class FamilyImageInline(admin.TabularInline):
     model = FamilyImage
     extra = 0
+    readonly_fields = ('image_preview',)
+
+    fieldsets = (
+        (
+            None,
+            {
+                'fields': (
+                    'image_preview',
+                    'image',
+                )
+            },
+        ),
+    )
+
+    def image_preview(self, obj):
+        if obj.image:
+            return mark_safe(f'<img src="{obj.image.url}" style="max-height:200px;" />')
+        return '–'
+
+    image_preview.short_description = 'Текущее фото'
 
 
 @admin.register(FamilyCard)
@@ -163,45 +235,83 @@ class FamilyCardAdmin(admin.ModelAdmin):
 @admin.register(FamilyApplication)
 class FamilyApplicationAdmin(admin.ModelAdmin):
     list_display = (
-        'contact_person',
         'district',
         'address',
         'situation',
         'status',
-        'registration_date',
+        'created_at',
+        'updated_at',
+        'first_name',
+        'last_name',
+        'middle_name',
+        'phone',
+        'email',
+        'city',
     )
-    ordering = [
-        'contact_person',
-    ]
-    readonly_fields = [
-        'registration_date',
-    ]
+    ordering = (
+        'city',
+        'last_name',
+    )
+    readonly_fields = (
+        'created_at',
+        'updated_at',
+    )
 
 
-@admin.register(FamilyImage)
-class FamilyImageAdmin(admin.ModelAdmin):
-    ordering = ('order',)
+@admin.register(RequestImage)
+class RequestImageAdmin(admin.ModelAdmin):
+    pass
 
 
-@admin.register(FamilyProject)
-class FamilyProjectAdmin(admin.ModelAdmin):
+class RequestImageInline(admin.TabularInline):
+    model = RequestImage
+    extra = 0
+    readonly_fields = ('image_preview',)
+
+    fieldsets = (
+        (
+            None,
+            {
+                'fields': (
+                    'image_preview',
+                    'image',
+                )
+            },
+        ),
+    )
+
+    def image_preview(self, obj):
+        if obj.image:
+            return mark_safe(f'<img src="{obj.image.url}" style="max-height:200px;" />')
+        return '–'
+
+    image_preview.short_description = 'Текущее фото'
+
+
+@admin.register(FamilyRequest)
+class FamilyRequestAdmin(admin.ModelAdmin):
     list_display = (
-        'family',
+        'family__family_name',
         'total_amount',
         'current_amount',
         'header',
         'created_at',
         'updated_at',
-        'is_closed',
-        'is_successful',
+        'get_status_display',
+        'publish_request',
+        'publish_result',
+        'result_text',
     )
-    ordering = [
-        'family',
-    ]
-    readonly_fields = [
+    ordering = ('family__family_name',)
+    readonly_fields = (
         'created_at',
         'updated_at',
-    ]
+    )
+    inlines = (RequestImageInline,)
+    list_filter = (
+        'publish_request',
+        'publish_result',
+    )
 
 
 @admin.register(Document)
@@ -224,3 +334,73 @@ class FrequentQuestionAdmin(admin.ModelAdmin):
 @admin.register(AboutText)
 class AboutTextAdmin(admin.ModelAdmin):
     ordering = ('id',)
+
+
+@admin.register(AboutImage)
+class AboutImageAdmin(admin.ModelAdmin):
+    ordering = (
+        'image',
+        'created_at',
+        'image_size',
+    )
+    readonly_fields = (
+        'created_at',
+        'updated_at',
+        'image_size',
+    )
+
+
+@admin.register(VolunteerApplication)
+class VolunteerApplicationAdmin(admin.ModelAdmin):
+    list_display = (
+        'birth_date',
+        'avatar',
+        'work',
+        'previous_org',
+        'experience',
+        'is_in_work',
+        'created_at',
+        'updated_at',
+        'first_name',
+        'last_name',
+        'middle_name',
+        'phone',
+        'email',
+        'city',
+    )
+    ordering = (
+        'city',
+        'last_name',
+    )
+    readonly_fields = (
+        'created_at',
+        'updated_at',
+    )
+
+
+@admin.register(Blog)
+class BlogAdmin(admin.ModelAdmin):
+    list_display = (
+        'id',
+        'title',
+        'image',
+        'created_at',
+        'updated_at',
+    )
+    readonly_fields = ('created_at', 'link')
+
+
+@admin.register(BlogComment)
+class BlogCommentAdmin(admin.ModelAdmin):
+    list_display = ('id', 'name', 'email', 'blog', 'created_at')
+    list_filter = ('created_at',)
+    search_fields = ('name', 'email', 'created_at')
+
+
+@admin.register(SocialLink)
+class SocialLinkAdmin(admin.ModelAdmin):
+    list_display = (
+        'label',
+        'link',
+        'icon',
+    )
