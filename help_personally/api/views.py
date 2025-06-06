@@ -339,29 +339,22 @@ class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = 'slug'
 
 
-class FamilyRequestResultViewSet(viewsets.ViewSet):
+class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для отображения сборов средств.
 
     Вывод сборов (с изображениями и результатом) в галерее 'Кому помогли'.
     Возвращает только те объекты FamilyRequest, у которых publish_result == True.
     """
+
+    serializer_class = FamilyRequestResultSerializer
     pagination_class = WhomWeHelpedPagination
 
-    def list(self, request):
-        queryset = FamilyRequest.objects.filter(
+    def get_queryset(self):
+        return FamilyRequest.objects.filter(
             publish_result=True
         ).order_by('-created_at')
-        serializer = FamilyRequestResultSerializer(
-            queryset,
-            many=True,
-            context={'request': request}
-        )
-        return Response(serializer.data)
 
-    def retrieve(self, request, pk=None):
-        family_request = get_object_or_404(FamilyRequest, pk=pk)
-        serializer = FamilyRequestResultSerializer(
-            family_request,
-            context={'request': request}
-        )
+    def retrieve(self, request, *args, **kwargs):
+        instance = self.get_object()
+        serializer = self.get_serializer(instance)
         return Response(serializer.data)
