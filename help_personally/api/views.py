@@ -339,15 +339,15 @@ class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = 'slug'
 
 
-class FamilyCommentsViewSet(viewsets.ModelViewSet):
+class FamilyCommentsViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для комментариев для семьи:
+    - get_queryset : Возвращает только комментарии, относящиеся к конкретной семье.
+    """
+
     serializer_class = FamilyCommentsSerializer
 
     def get_queryset(self):
-        return FamilyApplicationComments.objects.filter(
-            family_id=self.kwargs['family_id']
-        )
-
-    def perform_create(self, serializer):
-        family_id = self.kwargs['family_id']
-        family_instance = FamilyApplication.objects.get(id=family_id)
-        serializer.save(family=family_instance)
+        family_id = self.kwargs.get('family_id')
+        if family_id is None:
+            return FamilyApplicationComments.objects.none()
+        return FamilyApplicationComments.objects.filter(family_id=family_id)

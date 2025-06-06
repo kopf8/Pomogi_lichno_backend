@@ -245,6 +245,8 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
 
 
 class FamilyCommentsSerializer(serializers.ModelSerializer):
+    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M')
+
     class Meta:
         model = FamilyApplicationComments
         fields = (
