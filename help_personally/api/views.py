@@ -318,7 +318,9 @@ class BlogCommentViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = BlogCommentSerializer
 
     def get_queryset(self):
-        blog_id = self.kwargs['blog_id']
+        blog_id = self.kwargs.get('blog_id')
+        if blog_id is None:
+            return BlogComment.objects.none()
         return BlogComment.objects.filter(blog_id=blog_id)
 
 
