@@ -14,6 +14,7 @@ from backend.models import (
     FamilyApplication,
     BlogComment,
     SocialLink,
+    FamilyApplicationComments,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -240,6 +241,17 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
             'work',
             'previous_org',
             'experience',
+        )
+
+
+class FamilyCommentsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FamilyApplicationComments
+        fields = (
+            'id',
+            'name',
+            'text',
+            'created_at',
         )
 
 

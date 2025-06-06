@@ -21,6 +21,7 @@ from .question_block import QuestionBlock
 from .comments import BaseComment
 from .blog_comments import BlogComment
 from .social_link import SocialLink
+from .family_application_comments import FamilyApplicationComments
 
 
 __all__ = (
@@ -47,4 +48,5 @@ __all__ = (
     'BaseComment',
     'BlogComment',
     'SocialLink',
+    'FamilyApplicationComments',
 )

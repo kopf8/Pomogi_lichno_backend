@@ -23,6 +23,7 @@ from backend.models import (
     FamilyApplication,
     BlogComment,
     SocialLink,
+    FamilyApplicationComments,
 )
 
 from .constants import EmailConstants
@@ -44,6 +45,7 @@ from .serializers import (
     FamilyApplicationSerializer,
     BlogCommentSerializer,
     SocialLinkSerializer,
+    FamilyCommentsSerializer,
 )
 from .pagination import GalleryImagesPagination, BlogPagination
 
@@ -331,6 +333,21 @@ class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
     - список всех социальных ссылок (list)
     - детальную информацию о конкретной социальной ссылке (retrieve)
     """
+
     queryset = SocialLink.objects.all()
     serializer_class = SocialLinkSerializer
     lookup_field = 'slug'
+
+
+class FamilyCommentsViewSet(viewsets.ModelViewSet):
+    serializer_class = FamilyCommentsSerializer
+
+    def get_queryset(self):
+        return FamilyApplicationComments.objects.filter(
+            family_id=self.kwargs['family_id']
+        )
+
+    def perform_create(self, serializer):
+        family_id = self.kwargs['family_id']
+        family_instance = FamilyApplication.objects.get(id=family_id)
+        serializer.save(family=family_instance)

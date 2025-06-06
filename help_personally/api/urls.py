@@ -16,6 +16,7 @@ from .views import (
     BlogViewSet,
     BlogCommentViewSet,
     SocialLinkViewSet,
+    FamilyCommentsViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -45,6 +46,11 @@ router_v1.register(
     r'family-application',
     FamilyApplicationViewSet,
     basename='family-application',
+)
+router_v1.register(
+    r'family-application/(?P<family_id>[\d]+)/comments',
+    FamilyCommentsViewSet,
+    basename='family-application-comments',
 )
 router_v1.register(r'social_links', SocialLinkViewSet, basename='social_links')
 
