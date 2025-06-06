@@ -4,9 +4,11 @@ from django.http import FileResponse
 from django.template.loader import render_to_string
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
+from rest_framework.mixins import CreateModelMixin
 from rest_framework.response import Response
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
+from rest_framework.viewsets import GenericViewSet
 
 from backend.models import (
     Requisites,
@@ -194,7 +196,7 @@ class BlogViewSet(viewsets.ReadOnlyModelViewSet):
         return serializer_classes.get(self.action, BlogSerializer)
 
 
-class VolunteerApplicationViewSet(viewsets.ModelViewSet):
+class VolunteerApplicationViewSet(CreateModelMixin, GenericViewSet):
     """ViewSet для обработки заявок волонтёра."""
 
     queryset = VolunteerApplication.objects.all()
@@ -249,12 +251,10 @@ class VolunteerApplicationViewSet(viewsets.ModelViewSet):
         )
 
         headers = self.get_success_headers(serializer.data)
-        return Response(
-            serializer.data, status=status.HTTP_201_CREATED, headers=headers
-        )
+        return Response(status=status.HTTP_201_CREATED, headers=headers)
 
 
-class FamilyApplicationViewSet(viewsets.ModelViewSet):
+class FamilyApplicationViewSet(CreateModelMixin, GenericViewSet):
     """ViewSet для обработки заявок на получение помощи."""
 
     queryset = FamilyApplication.objects.all()
@@ -309,9 +309,7 @@ class FamilyApplicationViewSet(viewsets.ModelViewSet):
         )
 
         headers = self.get_success_headers(serializer.data)
-        return Response(
-            serializer.data, status=status.HTTP_201_CREATED, headers=headers
-        )
+        return Response(status=status.HTTP_201_CREATED, headers=headers)
 
 
 class BlogCommentViewSet(viewsets.ReadOnlyModelViewSet):
@@ -331,6 +329,7 @@ class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
     - список всех социальных ссылок (list)
     - детальную информацию о конкретной социальной ссылке (retrieve)
     """
+
     queryset = SocialLink.objects.all()
     serializer_class = SocialLinkSerializer
     lookup_field = 'slug'
