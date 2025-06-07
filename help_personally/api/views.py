@@ -354,8 +354,3 @@ class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
         return FamilyRequest.objects.filter(
             publish_result=True
         ).order_by('-created_at')
-
-    def retrieve(self, request, *args, **kwargs):
-        instance = self.get_object()
-        serializer = self.get_serializer(instance)
-        return Response(serializer.data)
