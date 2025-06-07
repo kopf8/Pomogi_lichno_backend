@@ -241,6 +241,7 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
             'work',
             'previous_org',
             'experience',
+            'accept_confidential_policy',
         )
 
 
@@ -260,6 +261,7 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'address',
             'situation',
             'status',
+            'accept_confidential_policy',
         )
 
 
