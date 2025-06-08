@@ -182,4 +182,4 @@ def validate_coordinates(value: str):
     except ValueError:
         raise ValidationError(
             'Некорректный формат координат.'
-        )
+        ) from None
