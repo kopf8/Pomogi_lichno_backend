@@ -353,3 +353,17 @@ class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
         return FamilyRequest.objects.filter(
             publish_result=True
         ).order_by('-created_at')
+
+
+class PhotoReportViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для отображения 4 последних успешных сборов в галерее 'Фотоотчет'.
+
+    Вывод только опубликованных результатов (publish_result=True),
+    отсортированных по дате создания (новые сначала).
+    """
+    serializer_class = FamilyRequestResultSerializer
+
+    def get_queryset(self):
+        return FamilyRequest.objects.filter(
+            publish_result=True
+        ).order_by('-created_at')[:4]
