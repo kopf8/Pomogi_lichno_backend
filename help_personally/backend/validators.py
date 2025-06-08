@@ -12,6 +12,7 @@ from .constants import (
     PASSWORD_MAX_LENGTH,
     DomainNames,
     MAX_FILE_SIZE,
+    CoordinateConstants,
 )
 
 
@@ -175,7 +176,11 @@ def validate_coordinates(value: str):
         lon_str, lat_str = value.split(',')
         lon = float(lon_str.strip())
         lat = float(lat_str.strip())
-        if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+        if not (
+                CoordinateConstants.LONGITUDE_MIN <= lon
+                <= CoordinateConstants.LONGITUDE_MAX
+                and CoordinateConstants.LATITUDE_MIN <= lat
+                <= CoordinateConstants.LATITUDE_MAX):
             raise ValidationError(
                 'Координаты выходят за допустимые пределы широты и долготы.'
             )
