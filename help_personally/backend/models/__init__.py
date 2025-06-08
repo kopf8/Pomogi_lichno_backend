@@ -19,6 +19,9 @@ from .request_image import RequestImage
 from .team_member_title import TeamMemberTitle
 from .question_block import QuestionBlock
 from .comments import BaseComment
+from .blog_comments import BlogComment
+from .social_link import SocialLink
+
 
 __all__ = (
     'AboutText',
@@ -42,4 +45,6 @@ __all__ = (
     'Blog',
     'RequestImage',
     'BaseComment',
+    'BlogComment',
+    'SocialLink',
 )

@@ -4,8 +4,14 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 import pytest
 from PIL import Image
 
-from backend.models import Document, Requisites, QuestionBlock
-from backend.models import __all__ as models
+from backend.models import (
+    Document,
+    Contacts,
+    Requisites,
+    Gallery,
+    GalleryImage,
+    QuestionBlock,
+)
 from backend.constants import (
     INN_MAX_LENGTH,
     KPP_BIK_MAX_LENGTH,
@@ -42,20 +48,12 @@ def index_page():
 
 @pytest.fixture
 def api_page():
-    return 'api/v1'
+    return 'api/v1/'
 
 
 @pytest.fixture
 def admin_page():
     return 'admin:index'
-
-
-@pytest.fixture
-def admin_pages_name_list():
-    name_list = ['admin:index']
-    for model in models:
-        name_list.append(f'admin:backend_{model.lower()}_changelist')
-    return name_list
 
 
 @pytest.fixture
@@ -74,18 +72,69 @@ def requisites_retrieve_url(requisite_id):
 
 
 @pytest.fixture
+def create_contact():
+    """Фабрика для создания объектов контактов."""
+
+    def _create_contact(contact_type, **kwargs):
+        return Contacts.objects.create(contact_type=contact_type, **kwargs)
+
+    return _create_contact
+
+
+@pytest.fixture
+def contact_url():
+    """Фабрика для создания url для обращения к ручкам контактов."""
+
+    def _url(contact_id):
+        return reverse('api:contacts-detail', args=(contact_id,))
+
+    return _url
+
+
+@pytest.fixture
+def contacts_list_url():
+    return reverse('api:contacts-list')
+
+
+# TODO наполнить БД тестовыми данными. Пока рано.
+@pytest.fixture
+def gallery():
+    gallery = Gallery.objects.create(
+        title='Заголовок',
+        description='Текст',
+    )
+    return gallery
+
+
+@pytest.fixture
+def test_image(name='test.jpg', size=(250, 250)):
+    img = Image.new('RGB', size)
+    content = img.tobytes()
+    return SimpleUploadedFile(name, content=content, content_type='image/jpeg')
+
+
+@pytest.fixture
+def galleryimage(gallery, test_image):
+    galleryimage = GalleryImage.objects.create(
+        gallery=gallery,
+        image_file=test_image,
+    )
+    return galleryimage
+
+
+@pytest.fixture
 def question_block():
     return QuestionBlock.objects.create(label='Заголовок', content='Контент')
 
 
 @pytest.fixture
 def question_block_list_url():
-    return reverse('api:questions-list')
+    return reverse('api:question_block-list')
 
 
 @pytest.fixture
 def question_block_retrieve_url(question_block):
-    return reverse('api:questions-detail', args=(question_block.id,))
+    return reverse('api:question_block-detail', args=(question_block.id,))
 
 
 @pytest.fixture
@@ -106,9 +155,9 @@ def document(request):
 
 @pytest.fixture
 def document_list_url():
-    return reverse('api:documents-list')
+    return reverse('api:document-list')
 
 
 @pytest.fixture
 def document_retrieve_url(document):
-    return reverse('api:documents-detail', args=(document.id,))
+    return reverse('api:document-detail', args=(document.id,))

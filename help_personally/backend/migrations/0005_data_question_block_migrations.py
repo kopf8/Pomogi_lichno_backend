@@ -19,7 +19,7 @@ def add_initial_question_blocks(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('backend', '0004_data_contacts_migrations'),
+        ('backend', '0003_contacts_questionblock'),
     ]
 
     operations = [
