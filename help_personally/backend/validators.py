@@ -161,3 +161,25 @@ def validate_accept_confidential_policy(value):
     if not value:
         raise ValidationError('Вы должны принять политику конфиденциальности.')
     return value
+
+
+def validate_coordinates(value: str):
+    """Проверяет, что строка имеет формат 'долгота,широта' с допустимыми значениями."""
+    pattern = r'^-?\d{1,3}(?:\.\d+)?,\s*-?\d{1,3}(?:\.\d+)?$'
+    if not re.match(pattern, value):
+        raise ValidationError(
+            'Координаты должны быть в формате "долгота,широта", '
+            'например "37.044259,55.863803".'
+        )
+    try:
+        lon_str, lat_str = value.split(',')
+        lon = float(lon_str.strip())
+        lat = float(lat_str.strip())
+        if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+            raise ValidationError(
+                'Координаты выходят за допустимые пределы широты и долготы.'
+            )
+    except ValueError:
+        raise ValidationError(
+            'Некорректный формат координат.'
+        )
