@@ -1,7 +1,6 @@
 from django.core.mail import send_mail
 from django.conf import settings
 from django.http import FileResponse
-from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
