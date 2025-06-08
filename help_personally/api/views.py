@@ -65,12 +65,30 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
     Предоставляет эндпоинты:
     - `list`: список всех контактов;
     - `retrieve`: получение одного контакта по ID.
+    - `by_type` — возвращает список контактов по заданному типу
+      (например, 'coordinates').
 
     Использует сериализатор `ContactsSerializer`.
     """
 
     queryset = Contacts.objects.all()
     serializer_class = ContactsSerializer
+
+    @action(detail=False, url_path='(?P<contact_type>[^/.]+)')
+    def by_type(self, request, contact_type=None):
+        """Возвращает список контактов указанного типа.
+
+        Параметры:
+        - contact_type (str): тип контакта, например 'phone', 'email', 'coordinates'.
+        """
+        contacts = self.queryset.filter(contact_type=contact_type)
+        if not contacts.exists():
+            return Response(
+                {'detail': 'Контакты не найдены.'},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+        serializer = self.get_serializer(contacts, many=True)
+        return Response(serializer.data)
 
 
 class QuestionBlockViewSet(viewsets.ReadOnlyModelViewSet):
