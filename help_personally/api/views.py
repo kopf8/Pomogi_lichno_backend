@@ -1,6 +1,7 @@
 from django.core.mail import send_mail
 from django.conf import settings
 from django.http import FileResponse
+from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
@@ -25,6 +26,7 @@ from backend.models import (
     FamilyApplication,
     BlogComment,
     SocialLink,
+    FamilyRequest,
 )
 
 from .constants import EmailConstants
@@ -46,8 +48,9 @@ from .serializers import (
     FamilyApplicationSerializer,
     BlogCommentSerializer,
     SocialLinkSerializer,
+    FamilyRequestResultSerializer,
 )
-from .pagination import GalleryImagesPagination, BlogPagination
+from .pagination import GalleryImagesPagination, BlogPagination, WhomWeHelpedPagination
 
 
 class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
@@ -335,3 +338,19 @@ class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = SocialLink.objects.all()
     serializer_class = SocialLinkSerializer
     lookup_field = 'slug'
+
+
+class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для отображения сборов средств.
+
+    Вывод сборов (с изображениями и результатом) в галерее 'Кому помогли'.
+    Возвращает только те объекты FamilyRequest, у которых publish_result == True.
+    """
+
+    serializer_class = FamilyRequestResultSerializer
+    pagination_class = WhomWeHelpedPagination
+
+    def get_queryset(self):
+        return FamilyRequest.objects.filter(
+            publish_result=True
+        ).order_by('-created_at')
