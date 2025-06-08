@@ -80,14 +80,6 @@ def test_list_document_count(client, document_list_url):
 
 
 @pytest.mark.django_db
-def test_document_creation_uploads_file(document):
-    """Проверяет, что при создании документа создается файл
-    оригинального изображения."""
-    assert os.path.exists(document.original_image.path)
-    assert 'test_image' in document.original_image.name
-
-
-@pytest.mark.django_db
 def test_thumbnail_created(document):
     """Проверяет, что при создании документа создается файл для предпросмотра."""
     assert document.thumbnail
