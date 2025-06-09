@@ -16,7 +16,7 @@ def add_coordinates_contact(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('backend', '0023_alter_galleryimage_options_and_more'),
+        ('backend', '0024_alter_galleryimage_options_and_more'),
     ]
 
     operations = [
