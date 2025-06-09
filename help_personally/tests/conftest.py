@@ -1,9 +1,17 @@
+from io import BytesIO
 from django.urls import reverse
+from django.core.files.uploadedfile import SimpleUploadedFile
 import pytest
 from PIL import Image
 
-from django.core.files.uploadedfile import SimpleUploadedFile
-from backend.models import Contacts, Requisites, Gallery, GalleryImage, QuestionBlock
+from backend.models import (
+    Document,
+    Contacts,
+    Requisites,
+    Gallery,
+    GalleryImage,
+    QuestionBlock,
+)
 from backend.constants import (
     INN_MAX_LENGTH,
     KPP_BIK_MAX_LENGTH,
@@ -127,3 +135,29 @@ def question_block_list_url():
 @pytest.fixture
 def question_block_retrieve_url(question_block):
     return reverse('api:question_block-detail', args=(question_block.id,))
+
+
+@pytest.fixture
+def document(request):
+    image = Image.new('RGB', (1, 1), color='red')
+    image_file = BytesIO()
+    image.save(image_file, 'JPEG')
+    image_file.seek(0)
+    test_image = SimpleUploadedFile('test_image.jpg', image_file.read(), 'image/jpeg')
+
+    document = Document.objects.create(
+        name='Тестовое изображение', original_image=test_image
+    )
+    yield document
+    if Document.objects.filter(id=document.id).exists():
+        document.delete()
+
+
+@pytest.fixture
+def document_list_url():
+    return reverse('api:document-list')
+
+
+@pytest.fixture
+def document_retrieve_url(document):
+    return reverse('api:document-detail', args=(document.id,))
