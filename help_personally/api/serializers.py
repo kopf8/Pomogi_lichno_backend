@@ -15,6 +15,7 @@ from backend.models import (
     BlogComment,
     SocialLink,
     FamilyApplicationComments,
+    FamilyRequest,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -241,6 +242,7 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
             'work',
             'previous_org',
             'experience',
+            'accept_confidential_policy',
         )
 
 
@@ -275,6 +277,7 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'address',
             'situation',
             'status',
+            'accept_confidential_policy',
         )
 
 
@@ -282,3 +285,25 @@ class SocialLinkSerializer(serializers.ModelSerializer):
     class Meta:
         model = SocialLink
         fields = ('label', 'link', 'icon', 'slug')
+
+
+class FamilyRequestResultSerializer(serializers.ModelSerializer):
+    """Сериализатор для вывода сборов средств.
+
+    Сборы выводятся (с изображениями и результатом) на странице 'Кому помогли'.
+    """
+    images = serializers.SerializerMethodField()
+    text = serializers.CharField(source='result_text')
+
+    class Meta:
+        model = FamilyRequest
+        fields = ('images', 'text',)
+
+    def get_images(self, obj):
+        request = self.context.get('request')
+        images = obj.images.all()
+        return {
+            request.build_absolute_uri(image.image.url)
+            for image in images
+            if image.image and hasattr(image.image, 'url')
+        }

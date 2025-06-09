@@ -1,9 +1,17 @@
+from io import BytesIO
 from django.urls import reverse
+from django.core.files.uploadedfile import SimpleUploadedFile
 import pytest
 from PIL import Image
 
-from django.core.files.uploadedfile import SimpleUploadedFile
-from backend.models import Requisites, Gallery, GalleryImage, QuestionBlock
+from backend.models import (
+    Document,
+    Contacts,
+    Requisites,
+    Gallery,
+    GalleryImage,
+    QuestionBlock,
+)
 from backend.constants import (
     INN_MAX_LENGTH,
     KPP_BIK_MAX_LENGTH,
@@ -63,6 +71,31 @@ def requisites_retrieve_url(requisite_id):
     return reverse('api:requisites-detail', args=requisite_id)
 
 
+@pytest.fixture
+def create_contact():
+    """Фабрика для создания объектов контактов."""
+
+    def _create_contact(contact_type, **kwargs):
+        return Contacts.objects.create(contact_type=contact_type, **kwargs)
+
+    return _create_contact
+
+
+@pytest.fixture
+def contact_url():
+    """Фабрика для создания url для обращения к ручкам контактов."""
+
+    def _url(contact_id):
+        return reverse('api:contacts-detail', args=(contact_id,))
+
+    return _url
+
+
+@pytest.fixture
+def contacts_list_url():
+    return reverse('api:contacts-list')
+
+
 # TODO наполнить БД тестовыми данными. Пока рано.
 @pytest.fixture
 def gallery():
@@ -102,3 +135,29 @@ def question_block_list_url():
 @pytest.fixture
 def question_block_retrieve_url(question_block):
     return reverse('api:question_block-detail', args=(question_block.id,))
+
+
+@pytest.fixture
+def document(request):
+    image = Image.new('RGB', (1, 1), color='red')
+    image_file = BytesIO()
+    image.save(image_file, 'JPEG')
+    image_file.seek(0)
+    test_image = SimpleUploadedFile('test_image.jpg', image_file.read(), 'image/jpeg')
+
+    document = Document.objects.create(
+        name='Тестовое изображение', original_image=test_image
+    )
+    yield document
+    if Document.objects.filter(id=document.id).exists():
+        document.delete()
+
+
+@pytest.fixture
+def document_list_url():
+    return reverse('api:document-list')
+
+
+@pytest.fixture
+def document_retrieve_url(document):
+    return reverse('api:document-detail', args=(document.id,))

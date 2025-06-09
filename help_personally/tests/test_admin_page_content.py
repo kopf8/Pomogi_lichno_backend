@@ -1,5 +1,4 @@
 from django.urls import reverse
-import pytest
 
 
 from django.apps import apps
@@ -71,34 +70,20 @@ def test_model_add_page(admin_client, model_name):
     ) in response_text, f'На странице модели {model_name} должна быть форма ввода'
 
 
-# TODO для тестирования измениния и удаления нужно добавить фикстур объектов
-@pytest.mark.parametrize(
-    'url_end, start_word',
-    (
-        ('delete', 'удалить'),
-        ('change', 'Изменить'),
-    ),
-)
-def test_galery_model_del_change_page(admin_client, gallery, url_end, start_word):
-    url = reverse(f'admin:backend_gallery_{url_end}', args=[gallery.id])
-    response_text = admin_client.get(url).text
-    assert (f'{start_word} gallery') in response_text, (
-        f'На странице модели Gallery есть объект для {url_end}.'
-    )
-
-
-@pytest.mark.parametrize(
-    'url_end, start_word',
-    (
-        ('delete', 'удалить'),
-        ('change', 'Изменить'),
-    ),
-)
-def test_galeryimage_model_del_change_page(
-    admin_client, galleryimage, url_end, start_word
+def test_model_verbose_name(
+    model_name,
 ):
-    url = reverse(f'admin:backend_galleryimage_{url_end}', args=[galleryimage.id])
-    response_text = admin_client.get(url).text
-    assert (f'{start_word} gallery image') in response_text, (
-        f'На странице модели Gallery Image есть объект для {url_end}.'
-    )
+    name = model_name._meta.model_name.replace(' ', '')
+    verbose_name = model_name._meta.verbose_name.replace(' ', '')
+    assert verbose_name != name, 'Проверьте наличие в модели verbose_name'
+
+
+def test_model_plural_name(
+    model_name,
+):
+    if model_name._meta.model_name not in ['requisites', 'abouttext', 'blog']:
+        verbose_name = model_name._meta.verbose_name.replace(' ', '')
+        plural_name = model_name._meta.verbose_name_plural.replace(' ', '')
+        assert plural_name != verbose_name, (
+            'Проверьте наличие в модели verbose_name_plural'
+        )

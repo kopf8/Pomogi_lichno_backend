@@ -5,6 +5,9 @@ from dataclasses import dataclass
 GALLERY_DEFAULT_LIMIT: int = 6
 GALLERY_MAX_LIMIT: int = 6
 
+WHOM_WE_HELPED_DEFAULT_LIMIT: int = 20
+WHOM_WE_HELPED_MAX_LIMIT: int = 20
+
 
 @dataclass(frozen=True)
 class EmailConstants:
