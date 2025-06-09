@@ -25,6 +25,7 @@ from backend.models import (
     FamilyApplication,
     BlogComment,
     SocialLink,
+    FamilyApplicationComments,
     FamilyRequest,
 )
 
@@ -47,6 +48,7 @@ from .serializers import (
     FamilyApplicationSerializer,
     BlogCommentSerializer,
     SocialLinkSerializer,
+    FamilyCommentsSerializer,
     FamilyRequestResultSerializer,
 )
 from .pagination import GalleryImagesPagination, BlogPagination, WhomWeHelpedPagination
@@ -337,6 +339,20 @@ class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = SocialLink.objects.all()
     serializer_class = SocialLinkSerializer
     lookup_field = 'slug'
+
+
+class FamilyCommentsViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для комментариев для семьи:
+    - get_queryset : Возвращает только комментарии, относящиеся к конкретной семье.
+    """
+
+    serializer_class = FamilyCommentsSerializer
+
+    def get_queryset(self):
+        family_id = self.kwargs.get('family_id')
+        if family_id is None:
+            return FamilyApplicationComments.objects.none()
+        return FamilyApplicationComments.objects.filter(family_id=family_id)
 
 
 class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
