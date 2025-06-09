@@ -17,6 +17,7 @@ from .views import (
     BlogCommentViewSet,
     SocialLinkViewSet,
     FamilyRequestResultViewSet,
+    PhotoReportViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -54,6 +55,8 @@ router_v1.register(
     FamilyRequestResultViewSet,
     basename='whom_we_helped'
 )
+
+router_v1.register(r'photoreport', PhotoReportViewSet, basename='photoreport')
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),
