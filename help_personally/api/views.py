@@ -25,6 +25,7 @@ from backend.models import (
     FamilyApplication,
     BlogComment,
     SocialLink,
+    FamilyApplicationComments,
     FamilyRequest,
 )
 
@@ -47,6 +48,7 @@ from .serializers import (
     FamilyApplicationSerializer,
     BlogCommentSerializer,
     SocialLinkSerializer,
+    FamilyCommentsSerializer,
     FamilyRequestResultSerializer,
 )
 from .pagination import GalleryImagesPagination, BlogPagination, WhomWeHelpedPagination
@@ -357,6 +359,20 @@ class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = 'slug'
 
 
+class FamilyCommentsViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для комментариев для семьи:
+    - get_queryset : Возвращает только комментарии, относящиеся к конкретной семье.
+    """
+
+    serializer_class = FamilyCommentsSerializer
+
+    def get_queryset(self):
+        family_id = self.kwargs.get('family_id')
+        if family_id is None:
+            return FamilyApplicationComments.objects.none()
+        return FamilyApplicationComments.objects.filter(family_id=family_id)
+
+
 class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для отображения сборов средств.
 
@@ -371,3 +387,17 @@ class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
         return FamilyRequest.objects.filter(
             publish_result=True
         ).order_by('-created_at')
+
+
+class PhotoReportViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для отображения 4 последних успешных сборов в галерее 'Фотоотчет'.
+
+    Вывод только опубликованных результатов (publish_result=True),
+    отсортированных по дате создания (новые сначала).
+    """
+    serializer_class = FamilyRequestResultSerializer
+
+    def get_queryset(self):
+        return FamilyRequest.objects.filter(
+            publish_result=True
+        ).order_by('-created_at')[:4]

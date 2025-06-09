@@ -3,11 +3,14 @@ from django.db.utils import IntegrityError
 from django.core.exceptions import ValidationError
 
 from backend.models import Requisites
-from .conftest import VALID_REQUISITES_DATA, CRITICAL_FIELDS
+from .fixtures.requisites_fixtures import (
+    CRITICAL_REQUISITES_FIELDS,
+    VALID_REQUISITES_DATA,
+)
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('field, max_length', CRITICAL_FIELDS.items())
+@pytest.mark.parametrize('field, max_length', CRITICAL_REQUISITES_FIELDS.items())
 def test_inn_max_length_db(field, max_length):
     """Проверяет длину наиболее важных полей реквизитов."""
 

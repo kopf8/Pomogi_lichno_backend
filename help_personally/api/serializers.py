@@ -14,6 +14,7 @@ from backend.models import (
     FamilyApplication,
     BlogComment,
     SocialLink,
+    FamilyApplicationComments,
     FamilyRequest,
 )
 from rest_framework import serializers
@@ -242,6 +243,21 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
             'previous_org',
             'experience',
             'accept_confidential_policy',
+        )
+
+
+class FamilyCommentsSerializer(serializers.ModelSerializer):
+    """Сериализатор для комментариев для семьи."""
+
+    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M')
+
+    class Meta:
+        model = FamilyApplicationComments
+        fields = (
+            'id',
+            'name',
+            'text',
+            'created_at',
         )
 
 
