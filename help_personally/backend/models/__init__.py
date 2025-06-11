@@ -20,7 +20,7 @@ from .comments import BaseComment
 from .md_content import MDContent
 from .blog_comments import BlogComment
 from .social_link import SocialLink
-from .family_application_comments import FamilyApplicationComments
+from .family_card_comments import FamilyCardComments
 
 
 __all__ = (
@@ -46,5 +46,5 @@ __all__ = (
     'MDContent',
     'BlogComment',
     'SocialLink',
-    'FamilyApplicationComments',
+    'FamilyCardComments',
 )

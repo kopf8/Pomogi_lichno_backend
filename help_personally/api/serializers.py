@@ -13,7 +13,7 @@ from backend.models import (
     MDContent,
     BlogComment,
     SocialLink,
-    FamilyApplicationComments,
+    FamilyCardComments,
     FamilyRequest,
 )
 from rest_framework import serializers
@@ -224,7 +224,7 @@ class FamilyCommentsSerializer(serializers.ModelSerializer):
     created_at = serializers.DateTimeField(format='%d %B %Y %H:%M')
 
     class Meta:
-        model = FamilyApplicationComments
+        model = FamilyCardComments
         fields = (
             'id',
             'name',
@@ -273,12 +273,16 @@ class FamilyRequestResultSerializer(serializers.ModelSerializer):
 
     Сборы выводятся (с изображениями и результатом) на странице 'Кому помогли'.
     """
+
     images = serializers.SerializerMethodField()
     text = serializers.CharField(source='result_text')
 
     class Meta:
         model = FamilyRequest
-        fields = ('images', 'text',)
+        fields = (
+            'images',
+            'text',
+        )
 
     def get_images(self, obj):
         request = self.context.get('request')

@@ -24,7 +24,7 @@ from .models import (
     MDContent,
     BlogComment,
     SocialLink,
-    FamilyApplicationComments,
+    FamilyCardComments,
 )
 
 
@@ -405,8 +405,8 @@ class SocialLinkAdmin(admin.ModelAdmin):
     )
 
 
-@admin.register(FamilyApplicationComments)
-class FamilyApplicationCommentsAdmin(admin.ModelAdmin):
+@admin.register(FamilyCardComments)
+class FamilyCardCommentsAdmin(admin.ModelAdmin):
     list_display = ('id', 'name', 'email', 'family', 'created_at')
     list_filter = ('created_at',)
     search_fields = ('name', 'email', 'created_at')

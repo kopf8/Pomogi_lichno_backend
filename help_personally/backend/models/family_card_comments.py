@@ -1,10 +1,10 @@
 from django.db import models
-from backend.models import FamilyApplication, BaseComment
+from backend.models import FamilyCard, BaseComment
 
 
-class FamilyApplicationComments(BaseComment):
+class FamilyCardComments(BaseComment):
     family = models.ForeignKey(
-        FamilyApplication, related_name='comments', on_delete=models.CASCADE
+        FamilyCard, related_name='comments', on_delete=models.CASCADE
     )
     created_at = models.DateTimeField(auto_now_add=True)
 
