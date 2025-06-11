@@ -106,44 +106,6 @@ class AboutImageViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = AboutImageSerializer
 
 
-class GalleryViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет галереи 'Нас поддерживают' страницы 'О фонде'."""
-
-    queryset = Gallery.objects.all()
-    serializer_class = GallerySerializer
-
-    @swagger_auto_schema(
-        operation_description='Получить из галереи (пагинация через offset/limit)',
-        manual_parameters=[
-            openapi.Parameter(
-                name='limit',
-                in_=openapi.IN_QUERY,
-                description='Количество картинок на страницу (макс и по умолчанию = 6)',
-                type=openapi.TYPE_INTEGER,
-                default=6,
-            ),
-            openapi.Parameter(
-                name='offset',
-                in_=openapi.IN_QUERY,
-                description='Смещение (skip) для пагинации',
-                type=openapi.TYPE_INTEGER,
-                default=0,
-            ),
-        ],
-    )
-    @action(detail=True, methods=['get'])
-    def images(self, request, pk=None):
-        gallery = self.get_object()
-        images_qs = gallery.images.all()
-        paginator = GalleryImagesPagination()
-        page = paginator.paginate_queryset(images_qs, request)
-        serializer = GalleryImageSerializer(
-            page,
-            many=True,
-            context={'request': request},
-        )
-        return paginator.get_paginated_response(serializer.data)
-
 
 class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для получения членов команды (только чтение).

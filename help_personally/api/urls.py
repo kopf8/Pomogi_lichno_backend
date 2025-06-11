@@ -6,7 +6,6 @@ from .views import (
     ContactsViewSet,
     ReportsViewSet,
     DocumentViewSet,
-    GalleryViewSet,
     SupportUsGalleryViewSet,
     TeamMemberViewSet,
     VolunteerApplicationViewSet,
