@@ -82,16 +82,6 @@ class ContactsConstants:
 
 
 @dataclass(frozen=True)
-class QuestionBlockConstants:
-    """Константы для модели QuestionBlock.
-
-    MAX_LENGTH_LABEL: int - Максимальная длина значений поля label.
-    """
-
-    MAX_LENGTH_LABEL: int = 200
-
-
-@dataclass(frozen=True)
 class AboutConstants:
     """Константы для модели About.
 
@@ -113,6 +103,22 @@ class TeamMemberConstants:
 
     MAX_LENGTH_NAME: int = 100
     MAX_LENGTH_POSITION: int = 100
+
+
+@dataclass(frozen=True)
+class ContentConstants:
+    """Константы для модели MDContent
+
+    MAX_LENGTH_TEXT: int - Максимальная длина значений поля text.
+    MAX_LENGTH_SLUG: int - Максимальная длина значений поля slug (по нему будем\
+    получать контент через api).
+    MAX_LENGTH_TITLE: int - Максимальная длина значений поля title - заголовок для \
+    контенкта странички и название блока в админке одновременно.
+    """
+
+    MAX_LENGTH_TEXT: int = 5000
+    MAX_LENGTH_SLUG: int = 100
+    MAX_LENGTH_TITLE: int = 255
 
 
 class SocialLinkConstants:

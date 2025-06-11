@@ -6,7 +6,6 @@ from django.utils.html import format_html, mark_safe
 from .models import (
     Contacts,
     Document,
-    QuestionBlock,
     FamilyCard,
     Reports,
     Requisites,
@@ -16,13 +15,13 @@ from .models import (
     FamilyApplication,
     FamilyImage,
     FamilyRequest,
-    AboutText,
     AboutImage,
     VolunteerApplication,
     Blog,
     Gallery,
     GalleryImage,
     RequestImage,
+    MDContent,
     BlogComment,
     SocialLink,
     FamilyApplicationComments,
@@ -154,14 +153,6 @@ class ContactsAdmin(admin.ModelAdmin):
         'contact_type',
         'title',
         'details',
-    )
-
-
-@admin.register(QuestionBlock)
-class QuestionBlockAdmin(admin.ModelAdmin):
-    list_display = (
-        'label',
-        'content',
     )
 
 
@@ -332,11 +323,6 @@ class FrequentQuestionAdmin(admin.ModelAdmin):
     list_display = ('question', 'answer')
 
 
-@admin.register(AboutText)
-class AboutTextAdmin(admin.ModelAdmin):
-    ordering = ('id',)
-
-
 @admin.register(AboutImage)
 class AboutImageAdmin(admin.ModelAdmin):
     ordering = (
@@ -389,6 +375,18 @@ class BlogAdmin(admin.ModelAdmin):
         'updated_at',
     )
     readonly_fields = ('created_at', 'link')
+
+
+@admin.register(MDContent)
+class MDContentAdmin(admin.ModelAdmin):
+    ordering = ('title',)
+    list_display = (
+        'title',
+        'slug',
+        'created_at',
+        'updated_at',
+    )
+    readonly_fields = ('created_at', 'updated_at')
 
 
 @admin.register(BlogComment)

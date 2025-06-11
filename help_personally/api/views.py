@@ -13,11 +13,9 @@ from rest_framework.viewsets import GenericViewSet
 from backend.models import (
     Requisites,
     Contacts,
-    QuestionBlock,
     Reports,
     Document,
     AboutImage,
-    AboutText,
     Gallery,
     TeamMember,
     Blog,
@@ -27,18 +25,17 @@ from backend.models import (
     SocialLink,
     FamilyApplicationComments,
     FamilyRequest,
+    MDContent,
 )
 
-from .constants import EmailConstants
+from .constants import EmailConstants, SupportUsGalleryConstants
 
 from .serializers import (
     RequisitesSerializer,
     ContactsSerializer,
-    QuestionBlockSerializer,
     ReportsSerializer,
     DocumentSerializer,
     AboutImageSerializer,
-    AboutTextSerializer,
     GalleryImageSerializer,
     GallerySerializer,
     TeamMemberSerializer,
@@ -46,6 +43,7 @@ from .serializers import (
     BlogDetailSerializer,
     VolunteerApplicationSerializer,
     FamilyApplicationSerializer,
+    MDContentSerializer,
     BlogCommentSerializer,
     SocialLinkSerializer,
     FamilyCommentsSerializer,
@@ -73,20 +71,6 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = Contacts.objects.all()
     serializer_class = ContactsSerializer
-
-
-class QuestionBlockViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для получения блока с вопросами (только чтение).
-
-    Предоставляет эндпоинты:
-    - `list`: список всех блоков;
-    - `retrieve`: получение одного блока по ID.
-
-    Использует сериализатор `QuestionBlockSerializer`.
-    """
-
-    queryset = QuestionBlock.objects.all()
-    serializer_class = QuestionBlockSerializer
 
 
 class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
@@ -122,19 +106,7 @@ class AboutImageViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = AboutImageSerializer
 
 
-class AboutTextViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для чтения информации о фонде.
-
-    Предоставляет эндпоинты:
-    - `list`: список всех блоков;
-    - `retrieve`: получение одного блока по ID.
-    Использует сериализатор `AboutTextSerializer`."""
-
-    queryset = AboutText.objects.all()
-    serializer_class = AboutTextSerializer
-
-
-class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
+class GalleryViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет галереи 'Нас поддерживают' страницы 'О фонде'."""
 
     queryset = Gallery.objects.all()
@@ -383,3 +355,55 @@ class PhotoReportViewSet(viewsets.ReadOnlyModelViewSet):
         return FamilyRequest.objects.filter(
             publish_result=True
         ).order_by('-created_at')[:4]
+
+class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет галереи 'Нас поддерживают' страницы 'О фонде'."""
+
+    queryset = Gallery.objects.all()
+    serializer_class = GallerySerializer
+
+    @swagger_auto_schema(
+        operation_description='Получить из галереи (пагинация через offset/limit)',
+        manual_parameters=[
+            openapi.Parameter(
+                name='limit',
+                in_=openapi.IN_QUERY,
+                description='Количество картинок на страницу (макс и по умолчанию = 6)',
+                type=openapi.TYPE_INTEGER,
+                default=SupportUsGalleryConstants.IMAGES_ON_PAGE,
+            ),
+            openapi.Parameter(
+                name='offset',
+                in_=openapi.IN_QUERY,
+                description='Смещение (skip) для пагинации',
+                type=openapi.TYPE_INTEGER,
+                default=SupportUsGalleryConstants.PAGINATION_OFFSET,
+            ),
+        ],
+    )
+    @action(detail=True, methods=['get'])
+    def images(self, request, pk=None):
+        gallery = self.get_object()
+        images_qs = gallery.images.all()
+        paginator = GalleryImagesPagination()
+        page = paginator.paginate_queryset(images_qs, request)
+        serializer = GalleryImageSerializer(
+            page,
+            many=True,
+            context={'request': request},
+        )
+        return paginator.get_paginated_response(serializer.data)
+
+
+
+class MDContentViewSet(viewsets.ReadOnlyModelViewSet):
+    """Получаем Markdown текст для страничек
+
+    Предоставляет эндпоинты:
+    - `list`: список всего контента для страниц
+    - `retrieve`: получаем заголовок и сам текст
+    """
+
+    lookup_field = 'slug'
+    queryset = MDContent.objects.all()
+    serializer_class = MDContentSerializer
