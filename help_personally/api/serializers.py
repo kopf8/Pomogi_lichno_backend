@@ -15,6 +15,7 @@ from backend.models import (
     BlogComment,
     SocialLink,
 )
+from backend.models.question_send import Question
 from rest_framework import serializers
 from django.urls import reverse
 
@@ -266,3 +267,17 @@ class SocialLinkSerializer(serializers.ModelSerializer):
     class Meta:
         model = SocialLink
         fields = ('label', 'link', 'icon', 'slug')
+
+
+class QuestionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Question
+        fields = (
+            'first_name',
+            'last_name',
+            'middle_name',
+            'phone',
+            'email',
+            'city',
+            'question',
+        )

@@ -1,1 +1,1 @@
-from .test_runner import PytestTestRunner # NOQA
+from .test_runner import PytestTestRunner  # NOQA

@@ -24,6 +24,7 @@ from backend.models import (
     BlogComment,
     SocialLink,
 )
+from backend.models.question_send import Question
 
 from .constants import EmailConstants
 
@@ -44,6 +45,7 @@ from .serializers import (
     FamilyApplicationSerializer,
     BlogCommentSerializer,
     SocialLinkSerializer,
+    QuestionSerializer,
 )
 from .pagination import GalleryImagesPagination, BlogPagination
 
@@ -331,6 +333,15 @@ class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
     - список всех социальных ссылок (list)
     - детальную информацию о конкретной социальной ссылке (retrieve)
     """
+
     queryset = SocialLink.objects.all()
     serializer_class = SocialLinkSerializer
     lookup_field = 'slug'
+
+
+class QuestionViewSet(viewsets.ModelViewSet):
+    """ViewSet для того чтобы пользователь мог задавать свои вопросы."""
+
+    queryset = Question.objects.all()
+    serializer_class = QuestionSerializer
+    http_method_names = ['post']

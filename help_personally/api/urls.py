@@ -16,9 +16,13 @@ from .views import (
     BlogViewSet,
     BlogCommentViewSet,
     SocialLinkViewSet,
+    QuestionViewSet,
 )
 
 router_v1 = DefaultRouter()
+router_v1.register(
+    r'question-application', QuestionViewSet, basename='question-application'
+)
 router_v1.register(r'requisites', RequisitesViewSet, basename='requisites')
 router_v1.register(r'contacts', ContactsViewSet, basename='contacts')
 router_v1.register(r'question_block', QuestionBlockViewSet, basename='question_block')

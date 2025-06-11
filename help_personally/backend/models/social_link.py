@@ -21,12 +21,15 @@ class SocialLink(models.Model):
     label = models.CharField('Подпись', max_length=SocialLinkConstants.MAX_LENGTH_LABEL)
     link = models.URLField('Ссылка')
     icon = models.CharField(
-        'Иконка', max_length=SocialLinkConstants.MAX_LENGTH_ICON,
+        'Иконка',
+        max_length=SocialLinkConstants.MAX_LENGTH_ICON,
         choices=ICON_CHOICES,
     )
     slug = models.SlugField(
-        'Слаг', max_length=50, unique=True,
-        help_text='Уникальный слаг, например: vk, telegram'
+        'Слаг',
+        max_length=50,
+        unique=True,
+        help_text='Уникальный слаг, например: vk, telegram',
     )
 
     class Meta:
