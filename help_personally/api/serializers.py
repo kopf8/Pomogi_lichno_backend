@@ -280,4 +280,5 @@ class QuestionSerializer(serializers.ModelSerializer):
             'email',
             'city',
             'question',
+            'accept_confidential_policy',
         )

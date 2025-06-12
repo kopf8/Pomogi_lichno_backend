@@ -1,8 +1,8 @@
 from django.db import models
-from backend.models.mixins import UserFieldsMixin
+from backend.models.mixins import UserFieldsMixin, ConfidentialPolicyMixin
 
 
-class Question(UserFieldsMixin):
+class Question(UserFieldsMixin, ConfidentialPolicyMixin):
     first_name = models.CharField(blank=False)
     last_name = models.CharField(blank=False)
     phone = models.CharField(unique=False, blank=False)

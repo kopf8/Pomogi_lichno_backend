@@ -21,7 +21,7 @@ from .views import (
 
 router_v1 = DefaultRouter()
 router_v1.register(
-    r'question-application', QuestionViewSet, basename='question-application'
+    r'question_application', QuestionViewSet, basename='question_application'
 )
 router_v1.register(r'requisites', RequisitesViewSet, basename='requisites')
 router_v1.register(r'contacts', ContactsViewSet, basename='contacts')
