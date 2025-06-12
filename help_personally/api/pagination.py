@@ -1,5 +1,7 @@
 """Пагинация."""
+
 from rest_framework.pagination import LimitOffsetPagination, PageNumberPagination
+from rest_framework.response import Response
 
 from .constants import (
     GALLERY_DEFAULT_LIMIT,
@@ -21,6 +23,17 @@ class BlogPagination(PageNumberPagination):
 
     page_size = 8
     page_query_param = 'page'
+
+    def get_paginated_response(self, data):
+        return Response(
+            {
+                'current': self.page.number,
+                'count': self.page.paginator.count,
+                'next': self.get_next_link(),
+                'previos': self.get_previous_link(),
+                'result': data,
+            }
+        )
 
 
 class WhomWeHelpedPagination(LimitOffsetPagination):
