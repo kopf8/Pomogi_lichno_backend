@@ -32,6 +32,7 @@ class RequisitesSerializer(serializers.ModelSerializer):
             'ogrn',
             'current_account',
             'bik',
+            'bank',
             'executive_director',
             'email',
             'correspondent_account',
