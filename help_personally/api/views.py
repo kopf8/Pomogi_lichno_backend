@@ -123,7 +123,7 @@ class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
 class BlogViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для получения блога (только чтение)."""
 
-    queryset = Blog.objects.all().order_by('-created_at')
+    queryset = Blog.objects.all()
     pagination_class = BlogPagination
 
     def get_serializer_class(self):
@@ -258,7 +258,7 @@ class BlogCommentViewSet(viewsets.ReadOnlyModelViewSet):
         blog_id = self.kwargs.get('blog_id')
         if blog_id is None:
             return BlogComment.objects.none()
-        return BlogComment.objects.filter(blog_id=blog_id)
+        return BlogComment.objects.filter(blog_id=blog_id).order_by('created_at')
 
 
 class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
