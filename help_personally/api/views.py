@@ -106,7 +106,6 @@ class AboutImageViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = AboutImageSerializer
 
 
-
 class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для получения членов команды (только чтение).
 
@@ -124,7 +123,7 @@ class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
 class BlogViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для получения блога (только чтение)."""
 
-    queryset = Blog.objects.all()
+    queryset = Blog.objects.all().order_by('-created_at')
     pagination_class = BlogPagination
 
     def get_serializer_class(self):
@@ -300,9 +299,7 @@ class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
     pagination_class = WhomWeHelpedPagination
 
     def get_queryset(self):
-        return FamilyRequest.objects.filter(
-            publish_result=True
-        ).order_by('-created_at')
+        return FamilyRequest.objects.filter(publish_result=True).order_by('-created_at')
 
 
 class PhotoReportViewSet(viewsets.ReadOnlyModelViewSet):
@@ -311,12 +308,14 @@ class PhotoReportViewSet(viewsets.ReadOnlyModelViewSet):
     Вывод только опубликованных результатов (publish_result=True),
     отсортированных по дате создания (новые сначала).
     """
+
     serializer_class = FamilyRequestResultSerializer
 
     def get_queryset(self):
-        return FamilyRequest.objects.filter(
-            publish_result=True
-        ).order_by('-created_at')[:4]
+        return FamilyRequest.objects.filter(publish_result=True).order_by(
+            '-created_at'
+        )[:4]
+
 
 class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет галереи 'Нас поддерживают' страницы 'О фонде'."""
@@ -355,7 +354,6 @@ class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
             context={'request': request},
         )
         return paginator.get_paginated_response(serializer.data)
-
 
 
 class MDContentViewSet(viewsets.ReadOnlyModelViewSet):
