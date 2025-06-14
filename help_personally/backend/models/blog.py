@@ -8,8 +8,8 @@ from backend.models.mixins import CreatedUpdatedMixin
 
 
 class Blog(CreatedUpdatedMixin):
-    title = models.CharField(max_length=BLOG_TITLE_MAX_LENGTH)
-    image = models.ImageField(upload_to=settings.BLOG_IMAGES_FOLDER)
+    title = models.CharField('Заголовок', max_length=BLOG_TITLE_MAX_LENGTH)
+    image = models.ImageField('Изображение', upload_to=settings.BLOG_IMAGES_FOLDER)
     text = MDTextField('Статья')
     link = models.URLField('Ссылка на статью')
 

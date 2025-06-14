@@ -5,7 +5,12 @@ from backend.models import BaseComment, Blog
 class BlogComment(BaseComment):
     """Модель комментариев для блога."""
 
-    blog = models.ForeignKey(Blog, related_name='comments', on_delete=models.CASCADE)
+    blog = models.ForeignKey(
+        Blog,
+        verbose_name=Blog._meta.verbose_name,
+        related_name='comments',
+        on_delete=models.CASCADE,
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

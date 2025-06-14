@@ -11,10 +11,12 @@ class RequestImage(models.Model):
 
     request = models.ForeignKey(
         FamilyRequest,
+        verbose_name=FamilyRequest._meta.verbose_name,
         related_name='images',
         on_delete=models.CASCADE,
     )
     image = models.ImageField(
+        verbose_name='Изображение',
         upload_to=settings.REQUESTS_REPORTS_PHOTOS_FOLDER,
     )
 
