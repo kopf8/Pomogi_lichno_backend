@@ -10,6 +10,7 @@ REQUISITES_FIELDS = {
     'ogrn': str,
     'current_account': str,
     'bik': str,
+    'bank': str,
     'executive_director': str,
     'email': str,
     'correspondent_account': str,

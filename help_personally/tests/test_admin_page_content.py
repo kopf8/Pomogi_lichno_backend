@@ -81,7 +81,7 @@ def test_model_verbose_name(
 def test_model_plural_name(
     model_name,
 ):
-    if model_name._meta.model_name not in ['requisites', 'abouttext', 'blog']:
+    if model_name._meta.model_name not in ['requisites', 'mdcontent', 'blog']:
         verbose_name = model_name._meta.verbose_name.replace(' ', '')
         plural_name = model_name._meta.verbose_name_plural.replace(' ', '')
         assert plural_name != verbose_name, (

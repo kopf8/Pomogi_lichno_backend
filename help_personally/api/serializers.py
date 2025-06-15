@@ -1,17 +1,16 @@
 from backend.models import (
     Contacts,
-    QuestionBlock,
     Reports,
     Document,
     AboutImage,
     Requisites,
     TeamMember,
-    AboutText,
     Gallery,
     GalleryImage,
     Blog,
     VolunteerApplication,
     FamilyApplication,
+    MDContent,
     BlogComment,
     SocialLink,
     FamilyApplicationComments,
@@ -33,6 +32,7 @@ class RequisitesSerializer(serializers.ModelSerializer):
             'ogrn',
             'current_account',
             'bik',
+            'bank',
             'executive_director',
             'email',
             'correspondent_account',
@@ -72,21 +72,6 @@ class ContactsSerializer(serializers.ModelSerializer):
         return data
 
 
-class QuestionBlockSerializer(serializers.ModelSerializer):
-    """
-    Сериализатор для модели QuestionBlock.
-
-    Сериализует поля `label` (заголовок) и `content` (markdown-содержимое).
-    """
-
-    class Meta:
-        model = QuestionBlock
-        fields = (
-            'label',
-            'content',
-        )
-
-
 class DocumentSerializer(serializers.ModelSerializer):
     """Сериализатор для модели Document."""
 
@@ -122,18 +107,6 @@ class AboutImageSerializer(serializers.ModelSerializer):
             'created_at',
             'image_size',
         )
-
-
-class AboutTextSerializer(serializers.ModelSerializer):
-    """Сериализатор для модели AboutText."""
-
-    @staticmethod
-    def to_representation(instance):
-        return instance.text
-
-    class Meta:
-        model = AboutText
-        fields = ('text',)
 
 
 class GalleryImageSerializer(serializers.ModelSerializer):
@@ -277,7 +250,16 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'address',
             'situation',
             'status',
-            'accept_confidential_policy',
+        )
+
+
+class MDContentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MDContent
+        fields = (
+            'title',
+            'slug',
+            'text',
         )
 
 

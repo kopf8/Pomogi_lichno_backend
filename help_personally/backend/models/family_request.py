@@ -28,15 +28,18 @@ class FamilyRequest(CreatedUpdatedMixin):
 
     family = models.ForeignKey(
         FamilyCard,
+        verbose_name=FamilyCard._meta.verbose_name,
         related_name='requests',
         on_delete=models.CASCADE,
     )
     total_amount = models.DecimalField(
+        verbose_name='Всего нужно собрать',
         max_digits=MONEY_MAX_DIGITS,
         decimal_places=MONEY_DECIMAL_DIGITS,
         validators=(MinValueValidator(0),),
     )
     current_amount = models.DecimalField(
+        verbose_name='Всего собрано',
         max_digits=MONEY_MAX_DIGITS,
         decimal_places=MONEY_DECIMAL_DIGITS,
         validators=(MinValueValidator(0),),

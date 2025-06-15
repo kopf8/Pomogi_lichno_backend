@@ -2,7 +2,6 @@ pytest_plugins = [
     'tests.fixtures.document_fixtures',
     'tests.fixtures.requisites_fixtures',
     'tests.fixtures.contacts_fixtures',
-    'tests.fixtures.question_block_fixtures',
     'tests.fixtures.gallery_fixtures',
     'tests.fixtures.api_fixtures',
 ]

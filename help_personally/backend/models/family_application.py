@@ -73,6 +73,7 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
         blank=True,
     )
     status = models.CharField(
+        verbose_name='Статус',
         max_length=STATUS_MAX_LENGTH,
         choices=Status.choices,
         default=Status.NEW_IN,
