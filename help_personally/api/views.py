@@ -324,7 +324,9 @@ class FamilyCommentsViewSet(viewsets.ReadOnlyModelViewSet):
         family_id = self.kwargs.get('family_id')
         if family_id is None:
             return FamilyCardComments.objects.none()
-        return FamilyCardComments.objects.filter(family_id=family_id)
+        return FamilyCardComments.objects.filter(family_id=family_id).order_by(
+            '-created_at'
+        )
 
 
 class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
