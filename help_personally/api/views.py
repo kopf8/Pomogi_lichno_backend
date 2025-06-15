@@ -258,7 +258,7 @@ class BlogCommentViewSet(viewsets.ReadOnlyModelViewSet):
         blog_id = self.kwargs.get('blog_id')
         if blog_id is None:
             return BlogComment.objects.none()
-        return BlogComment.objects.filter(blog_id=blog_id).order_by('created_at')
+        return BlogComment.objects.filter(blog_id=blog_id).order_by('-created_at')
 
 
 class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
