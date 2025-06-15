@@ -23,7 +23,7 @@ from backend.models import (
     FamilyApplication,
     BlogComment,
     SocialLink,
-    FamilyApplicationComments,
+    FamilyCardComments,
     FamilyRequest,
     MDContent,
 )
@@ -284,8 +284,10 @@ class FamilyCommentsViewSet(viewsets.ReadOnlyModelViewSet):
     def get_queryset(self):
         family_id = self.kwargs.get('family_id')
         if family_id is None:
-            return FamilyApplicationComments.objects.none()
-        return FamilyApplicationComments.objects.filter(family_id=family_id)
+            return FamilyCardComments.objects.none()
+        return FamilyCardComments.objects.filter(family_id=family_id).order_by(
+            '-created_at'
+        )
 
 
 class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):

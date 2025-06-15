@@ -1,21 +1,29 @@
+import os
+import json
 from django.db import migrations
 
 
 def create_requisites_data(apps, schema_editor):
     Requisites = apps.get_model('backend', 'Requisites')
+    project_dir = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+    file_path = os.path.join(project_dir, 'data', 'requisites.json')
+
+    with open(file_path, 'r', encoding='utf-8') as file:
+        requisites = json.load(file)
+
     Requisites.objects.get_or_create(
-        inn='5017128030',
+        inn=requisites['inn'],
         defaults={
-            'name': 'БФ "ПОМОГИ ЛИЧНО"',
-            'kpp': '501701001',
-            'ogrn': '1225000027120',
-            'current_account': '40701810938000010416',
-            'bik': '044525225',
-            'executive_director': 'Басакина Наталья Витальевна',
-            'email': 'pomogi28@gmail.com',
-            'correspondent_account': '30101810400000000225',
-            'address': '143591, Московская область, с Рождествено, Сиреневый б-р, д. 4, помещ. 28',
-        },
+            'name': requisites['name'],
+            'kpp': requisites['kpp'],
+            'ogrn': requisites['ogrn'],
+            'current_account': requisites['current_account'],
+            'bik': requisites['bik'],
+            'executive_director': requisites['executive_director'],
+            'email': requisites['email'],
+            'correspondent_account': requisites['correspondent_account'],
+            'address': requisites['address'],
+        }
     )
 
 
