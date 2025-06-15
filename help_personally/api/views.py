@@ -23,7 +23,7 @@ from backend.models import (
     FamilyApplication,
     BlogComment,
     SocialLink,
-    FamilyApplicationComments,
+    FamilyCardComments,
     FamilyRequest,
     MDContent,
 )
@@ -122,7 +122,6 @@ class AboutImageViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = AboutImage.objects.all()
     serializer_class = AboutImageSerializer
-
 
 
 class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
@@ -277,7 +276,7 @@ class BlogCommentViewSet(viewsets.ReadOnlyModelViewSet):
         blog_id = self.kwargs.get('blog_id')
         if blog_id is None:
             return BlogComment.objects.none()
-        return BlogComment.objects.filter(blog_id=blog_id)
+        return BlogComment.objects.filter(blog_id=blog_id).order_by('-created_at')
 
 
 class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
@@ -303,8 +302,10 @@ class FamilyCommentsViewSet(viewsets.ReadOnlyModelViewSet):
     def get_queryset(self):
         family_id = self.kwargs.get('family_id')
         if family_id is None:
-            return FamilyApplicationComments.objects.none()
-        return FamilyApplicationComments.objects.filter(family_id=family_id)
+            return FamilyCardComments.objects.none()
+        return FamilyCardComments.objects.filter(family_id=family_id).order_by(
+            '-created_at'
+        )
 
 
 class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
@@ -318,9 +319,7 @@ class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
     pagination_class = WhomWeHelpedPagination
 
     def get_queryset(self):
-        return FamilyRequest.objects.filter(
-            publish_result=True
-        ).order_by('-created_at')
+        return FamilyRequest.objects.filter(publish_result=True).order_by('-created_at')
 
 
 class PhotoReportViewSet(viewsets.ReadOnlyModelViewSet):
@@ -329,12 +328,14 @@ class PhotoReportViewSet(viewsets.ReadOnlyModelViewSet):
     Вывод только опубликованных результатов (publish_result=True),
     отсортированных по дате создания (новые сначала).
     """
+
     serializer_class = FamilyRequestResultSerializer
 
     def get_queryset(self):
-        return FamilyRequest.objects.filter(
-            publish_result=True
-        ).order_by('-created_at')[:4]
+        return FamilyRequest.objects.filter(publish_result=True).order_by(
+            '-created_at'
+        )[:4]
+
 
 class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет галереи 'Нас поддерживают' страницы 'О фонде'."""
@@ -373,7 +374,6 @@ class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
             context={'request': request},
         )
         return paginator.get_paginated_response(serializer.data)
-
 
 
 class MDContentViewSet(viewsets.ReadOnlyModelViewSet):

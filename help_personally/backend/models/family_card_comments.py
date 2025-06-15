@@ -1,11 +1,11 @@
 from django.db import models
-from backend.models import FamilyApplication, BaseComment
+from backend.models import FamilyCard, BaseComment
 
 
-class FamilyApplicationComments(BaseComment):
+class FamilyCardComments(BaseComment):
     family = models.ForeignKey(
-        FamilyApplication,
-        verbose_name=FamilyApplication._meta.verbose_name,
+        FamilyCard,
+        verbose_name=FamilyCard._meta.verbose_name,
         related_name='comments',
         on_delete=models.CASCADE,
     )
