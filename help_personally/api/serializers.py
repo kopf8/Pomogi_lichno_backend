@@ -15,6 +15,7 @@ from backend.models import (
     SocialLink,
     FamilyCardComments,
     FamilyRequest,
+    HelpedOffline,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -293,3 +294,19 @@ class FamilyRequestResultSerializer(serializers.ModelSerializer):
             for image in images
             if image.image and hasattr(image.image, 'url')
         }
+
+
+class HelpedOfflineSerializer(serializers.ModelSerializer):
+    """Сериализатор для вывода информации в блоке "Помогли офлайн"."""
+    tons_text = serializers.SerializerMethodField()
+    families_text = serializers.SerializerMethodField()
+
+    class Meta:
+        model = HelpedOffline
+        fields = ['tons_text', 'families_text']
+
+    def get_tons_text(self, obj):
+        return obj.get_tons_text()
+
+    def get_families_text(self, obj):
+        return obj.get_families_text()

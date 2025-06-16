@@ -2,7 +2,7 @@ from django.core.mail import send_mail
 from django.conf import settings
 from django.http import FileResponse
 from django.template.loader import render_to_string
-from rest_framework import viewsets, status
+from rest_framework import viewsets, response, status
 from rest_framework.decorators import action
 from rest_framework.mixins import CreateModelMixin
 from rest_framework.response import Response
@@ -26,6 +26,7 @@ from backend.models import (
     FamilyCardComments,
     FamilyRequest,
     MDContent,
+    HelpedOffline,
 )
 
 from .constants import EmailConstants, SupportUsGalleryConstants
@@ -48,6 +49,7 @@ from .serializers import (
     SocialLinkSerializer,
     FamilyCommentsSerializer,
     FamilyRequestResultSerializer,
+    HelpedOfflineSerializer,
 )
 from .pagination import GalleryImagesPagination, BlogPagination, WhomWeHelpedPagination
 
@@ -387,3 +389,13 @@ class MDContentViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = 'slug'
     queryset = MDContent.objects.all()
     serializer_class = MDContentSerializer
+
+
+class HelpedOfflineViewSet(viewsets.ViewSet):
+    """Вьюсет для блока "Помогли офлайн".
+
+    Выводит только последний объект (с актуальной информацией)."""
+    def list(self, request):
+        queryset = HelpedOffline.objects.all().order_by('-updated_at').first()
+        serializer = HelpedOfflineSerializer(queryset)
+        return response.Response(serializer.data)
