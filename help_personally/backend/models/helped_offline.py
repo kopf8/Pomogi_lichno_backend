@@ -20,7 +20,10 @@ class HelpedOffline(models.Model):
         verbose_name_plural = 'Статистика пожертвований'
 
     def __str__(self):
-        return f'{self.tons_donated} {self.get_tons_text()}, {self.families_helped} {self.get_families_text()}'
+        return (
+            f'{self.tons_donated} {self.get_tons_text()}, '
+            f'{self.families_helped} {self.get_families_text()}'
+        )
 
     # Методы для получения правильного склонения числительных в текстовом представлении
     def get_tons_text(self):
