@@ -27,7 +27,7 @@ class SocialLink(models.Model):
 
     slug = models.CharField(
         'Слаг',
-        max_length=50,
+        max_length=SocialLinkConstants.MAX_LENGTH_SLUG,
         choices=SLUG_CHOICES,
         unique=True,
         help_text='Выберите из поддерживаемых slug (telegram, vk, youtube, ok)',

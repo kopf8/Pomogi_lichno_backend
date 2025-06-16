@@ -127,7 +127,9 @@ class SocialLinkConstants:
 
     MAX_LENGTH_LABEL: int - Максимальная длина значений поля label.
     MAX_LENGTH_ICON: int - Максимальная длина значений поля icon.
+    MAX_LENGTH_SLUG: int - Максимальная длина значений поля slug.
     """
 
     MAX_LENGTH_LABEL: int = 255
     MAX_LENGTH_ICON: int = 100
+    MAX_LENGTH_SLUG: int = 50
