@@ -122,6 +122,7 @@ class ContentConstants:
     MAX_LENGTH_TITLE: int = 255
 
 
+@dataclass(frozen=True)
 class SocialLinkConstants:
     """Константы для модели SocialLink.
 
