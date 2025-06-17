@@ -1,8 +1,14 @@
 """Пагинация."""
 
 from rest_framework.pagination import LimitOffsetPagination, PageNumberPagination
+from rest_framework.response import Response
 
-from .constants import GALLERY_DEFAULT_LIMIT, GALLERY_MAX_LIMIT
+from .constants import (
+    GALLERY_DEFAULT_LIMIT,
+    GALLERY_MAX_LIMIT,
+    WHOM_WE_HELPED_DEFAULT_LIMIT,
+    WHOM_WE_HELPED_MAX_LIMIT,
+)
 
 
 class GalleryImagesPagination(LimitOffsetPagination):
@@ -17,3 +23,21 @@ class BlogPagination(PageNumberPagination):
 
     page_size = 8
     page_query_param = 'page'
+
+    def get_paginated_response(self, data):
+        return Response(
+            {
+                'current': self.page.number,
+                'count': self.page.paginator.count,
+                'next': self.get_next_link(),
+                'previous': self.get_previous_link(),
+                'result': data,
+            }
+        )
+
+
+class WhomWeHelpedPagination(LimitOffsetPagination):
+    """Пагинация картинок галереи 'Кому помогли'"""
+
+    default_limit = WHOM_WE_HELPED_DEFAULT_LIMIT
+    max_limit = WHOM_WE_HELPED_MAX_LIMIT

@@ -10,22 +10,22 @@ from .frequent_question import FrequentQuestion
 from .document import Document
 from .contacts import Contacts
 from .about_image import AboutImage
-from .about_text import AboutText
 from .gallery import Gallery
 from .gallery_image import GalleryImage
 from .team_member import TeamMember
 from .blog import Blog
 from .request_image import RequestImage
 from .team_member_title import TeamMemberTitle
-from .question_block import QuestionBlock
 from .comments import BaseComment
+from .md_content import MDContent
 from .blog_comments import BlogComment
 from .social_link import SocialLink
 from .question import Question
+from .family_card_comments import FamilyCardComments
+from .helped_offline import HelpedOffline
 
 
 __all__ = (
-    'AboutText',
     'CustomUser',
     'VolunteerApplication',
     'FamilyApplication',
@@ -37,7 +37,6 @@ __all__ = (
     'Document',
     'FrequentQuestion',
     'Contacts',
-    'QuestionBlock',
     'AboutImage',
     'Gallery',
     'GalleryImage',
@@ -46,7 +45,10 @@ __all__ = (
     'Blog',
     'RequestImage',
     'BaseComment',
+    'MDContent',
     'BlogComment',
     'SocialLink',
     'Question',
+    'FamilyCardComments',
+    'HelpedOffline',
 )

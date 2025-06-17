@@ -6,6 +6,7 @@ from backend.constants import (
     ACCOUNT_MAX_LENGTH,
     INN_MAX_LENGTH,
     OGRN_MAX_LENGTH,
+    BANK_MAX_LENGTH,
 )
 
 
@@ -18,6 +19,7 @@ class Requisites(models.Model):
     ogrn = models.CharField('ОГРН/ОГРНИП', max_length=OGRN_MAX_LENGTH)
     current_account = models.CharField('Расчётный счёт', max_length=ACCOUNT_MAX_LENGTH)
     bik = models.CharField('БИК', max_length=KPP_BIK_MAX_LENGTH)
+    bank = models.CharField('Банк', max_length=BANK_MAX_LENGTH)
     executive_director = models.CharField(
         'Директор',
         max_length=MAX_LENGTH,

@@ -6,7 +6,6 @@ from django.utils.html import format_html, mark_safe
 from .models import (
     Contacts,
     Document,
-    QuestionBlock,
     FamilyCard,
     Reports,
     Requisites,
@@ -16,16 +15,18 @@ from .models import (
     FamilyApplication,
     FamilyImage,
     FamilyRequest,
-    AboutText,
     AboutImage,
     VolunteerApplication,
     Blog,
     Gallery,
     GalleryImage,
     RequestImage,
+    MDContent,
     BlogComment,
     SocialLink,
     Question,
+    FamilyCardComments,
+    HelpedOffline,
 )
 
 
@@ -140,12 +141,19 @@ class RequisitesAdmin(admin.ModelAdmin):
         'ogrn',
         'current_account',
         'bik',
+        'bank',
         'executive_director',
         'email',
         'correspondent_account',
         'address',
     )
-    list_editable = ('current_account', 'bik', 'correspondent_account', 'address')
+    list_editable = (
+        'current_account',
+        'bik',
+        'bank',
+        'correspondent_account',
+        'address',
+    )
 
 
 @admin.register(Contacts)
@@ -154,14 +162,6 @@ class ContactsAdmin(admin.ModelAdmin):
         'contact_type',
         'title',
         'details',
-    )
-
-
-@admin.register(QuestionBlock)
-class QuestionBlockAdmin(admin.ModelAdmin):
-    list_display = (
-        'label',
-        'content',
     )
 
 
@@ -332,11 +332,6 @@ class FrequentQuestionAdmin(admin.ModelAdmin):
     list_display = ('question', 'answer')
 
 
-@admin.register(AboutText)
-class AboutTextAdmin(admin.ModelAdmin):
-    ordering = ('id',)
-
-
 @admin.register(AboutImage)
 class AboutImageAdmin(admin.ModelAdmin):
     ordering = (
@@ -391,6 +386,18 @@ class BlogAdmin(admin.ModelAdmin):
     readonly_fields = ('created_at', 'link')
 
 
+@admin.register(MDContent)
+class MDContentAdmin(admin.ModelAdmin):
+    ordering = ('title',)
+    list_display = (
+        'title',
+        'slug',
+        'created_at',
+        'updated_at',
+    )
+    readonly_fields = ('created_at', 'updated_at')
+
+
 @admin.register(BlogComment)
 class BlogCommentAdmin(admin.ModelAdmin):
     list_display = ('id', 'name', 'email', 'blog', 'created_at')
@@ -418,3 +425,17 @@ class QuestionAdmin(admin.ModelAdmin):
         'question',
         'accept_confidential_policy',
     )
+
+
+@admin.register(FamilyCardComments)
+class FamilyCardCommentsAdmin(admin.ModelAdmin):
+    list_display = ('id', 'name', 'email', 'family', 'created_at')
+    list_filter = ('created_at',)
+    search_fields = ('name', 'email', 'created_at')
+
+
+@admin.register(HelpedOffline)
+class HelpedOfflineAdmin(admin.ModelAdmin):
+    list_display = ('tons_donated', 'families_helped', 'updated_at')
+    fields = ('tons_donated', 'families_helped')
+    ordering = ('-updated_at',)

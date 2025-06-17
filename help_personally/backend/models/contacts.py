@@ -9,6 +9,9 @@ from phonenumber_field.validators import validate_international_phonenumber
 from backend.constants import (
     ContactsConstants,
 )
+from backend.validators import (
+    validate_coordinates,
+)
 
 
 class Contacts(models.Model):
@@ -33,12 +36,14 @@ class Contacts(models.Model):
         ('address', 'Адрес'),
         ('link', 'Ссылка'),
         ('text', 'Текст'),
+        ('coordinates', 'Координаты'),
     ]
 
     CONTACT_VALIDATORS = {
         'phone': validate_international_phonenumber,
         'email': validate_email,
         'link': URLValidator(),
+        'coordinates': validate_coordinates,
     }
 
     contact_type = models.CharField(

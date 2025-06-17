@@ -18,6 +18,21 @@ class SocialLink(models.Model):
         ('OkIcon', 'ok'),
     ]
 
+    SLUG_CHOICES = [
+        ('telegram', 'Telegram'),
+        ('youtube', 'YouTube'),
+        ('vk', 'ВКонтакте'),
+        ('ok', 'Одноклассники'),
+    ]
+
+    slug = models.CharField(
+        'Слаг',
+        max_length=SocialLinkConstants.MAX_LENGTH_SLUG,
+        choices=SLUG_CHOICES,
+        unique=True,
+        help_text='Выберите из поддерживаемых slug (telegram, vk, youtube, ok)',
+    )
+
     label = models.CharField('Подпись', max_length=SocialLinkConstants.MAX_LENGTH_LABEL)
     link = models.URLField('Ссылка')
     icon = models.CharField(
@@ -25,6 +40,7 @@ class SocialLink(models.Model):
         max_length=SocialLinkConstants.MAX_LENGTH_ICON,
         choices=ICON_CHOICES,
     )
+
     slug = models.SlugField(
         'Слаг',
         max_length=50,

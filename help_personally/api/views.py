@@ -4,18 +4,18 @@ from django.http import FileResponse
 from django.template.loader import render_to_string
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
+from rest_framework.mixins import CreateModelMixin
 from rest_framework.response import Response
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
+from rest_framework.viewsets import GenericViewSet
 
 from backend.models import (
     Requisites,
     Contacts,
-    QuestionBlock,
     Reports,
     Document,
     AboutImage,
-    AboutText,
     Gallery,
     TeamMember,
     Blog,
@@ -24,18 +24,20 @@ from backend.models import (
     BlogComment,
     SocialLink,
     Question,
+    FamilyCardComments,
+    FamilyRequest,
+    MDContent,
+    HelpedOffline,
 )
 
-from .constants import EmailConstants
+from .constants import EmailConstants, SupportUsGalleryConstants
 
 from .serializers import (
     RequisitesSerializer,
     ContactsSerializer,
-    QuestionBlockSerializer,
     ReportsSerializer,
     DocumentSerializer,
     AboutImageSerializer,
-    AboutTextSerializer,
     GalleryImageSerializer,
     GallerySerializer,
     TeamMemberSerializer,
@@ -43,11 +45,15 @@ from .serializers import (
     BlogDetailSerializer,
     VolunteerApplicationSerializer,
     FamilyApplicationSerializer,
+    MDContentSerializer,
     BlogCommentSerializer,
     SocialLinkSerializer,
     QuestionSerializer,
+    FamilyCommentsSerializer,
+    FamilyRequestResultSerializer,
+    HelpedOfflineSerializer,
 )
-from .pagination import GalleryImagesPagination, BlogPagination
+from .pagination import GalleryImagesPagination, BlogPagination, WhomWeHelpedPagination
 
 
 class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
@@ -63,6 +69,8 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
     Предоставляет эндпоинты:
     - `list`: список всех контактов;
     - `retrieve`: получение одного контакта по ID.
+    - `by_type` — возвращает список контактов по заданному типу
+      (например, 'coordinates').
 
     Использует сериализатор `ContactsSerializer`.
     """
@@ -70,19 +78,21 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Contacts.objects.all()
     serializer_class = ContactsSerializer
 
+    @action(detail=False, url_path='(?P<contact_type>[^/.]+)')
+    def by_type(self, request, contact_type=None):
+        """Возвращает список контактов указанного типа.
 
-class QuestionBlockViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для получения блока с вопросами (только чтение).
-
-    Предоставляет эндпоинты:
-    - `list`: список всех блоков;
-    - `retrieve`: получение одного блока по ID.
-
-    Использует сериализатор `QuestionBlockSerializer`.
-    """
-
-    queryset = QuestionBlock.objects.all()
-    serializer_class = QuestionBlockSerializer
+        Параметры:
+        - contact_type (str): тип контакта, например 'phone', 'email', 'coordinates'.
+        """
+        contacts = self.queryset.filter(contact_type=contact_type)
+        if not contacts.exists():
+            return Response(
+                {'detail': 'Контакты не найдены.'},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+        serializer = self.get_serializer(contacts, many=True)
+        return Response(serializer.data)
 
 
 class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
@@ -118,57 +128,6 @@ class AboutImageViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = AboutImageSerializer
 
 
-class AboutTextViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для чтения информации о фонде.
-
-    Предоставляет эндпоинты:
-    - `list`: список всех блоков;
-    - `retrieve`: получение одного блока по ID.
-    Использует сериализатор `AboutTextSerializer`."""
-
-    queryset = AboutText.objects.all()
-    serializer_class = AboutTextSerializer
-
-
-class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет галереи 'Нас поддерживают' страницы 'О фонде'."""
-
-    queryset = Gallery.objects.all()
-    serializer_class = GallerySerializer
-
-    @swagger_auto_schema(
-        operation_description='Получить из галереи (пагинация через offset/limit)',
-        manual_parameters=[
-            openapi.Parameter(
-                name='limit',
-                in_=openapi.IN_QUERY,
-                description='Количество картинок на страницу (макс и по умолчанию = 6)',
-                type=openapi.TYPE_INTEGER,
-                default=6,
-            ),
-            openapi.Parameter(
-                name='offset',
-                in_=openapi.IN_QUERY,
-                description='Смещение (skip) для пагинации',
-                type=openapi.TYPE_INTEGER,
-                default=0,
-            ),
-        ],
-    )
-    @action(detail=True, methods=['get'])
-    def images(self, request, pk=None):
-        gallery = self.get_object()
-        images_qs = gallery.images.all()
-        paginator = GalleryImagesPagination()
-        page = paginator.paginate_queryset(images_qs, request)
-        serializer = GalleryImageSerializer(
-            page,
-            many=True,
-            context={'request': request},
-        )
-        return paginator.get_paginated_response(serializer.data)
-
-
 class TeamMemberViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для получения членов команды (только чтение).
 
@@ -196,7 +155,7 @@ class BlogViewSet(viewsets.ReadOnlyModelViewSet):
         return serializer_classes.get(self.action, BlogSerializer)
 
 
-class VolunteerApplicationViewSet(viewsets.ModelViewSet):
+class VolunteerApplicationViewSet(CreateModelMixin, GenericViewSet):
     """ViewSet для обработки заявок волонтёра."""
 
     queryset = VolunteerApplication.objects.all()
@@ -251,12 +210,10 @@ class VolunteerApplicationViewSet(viewsets.ModelViewSet):
         )
 
         headers = self.get_success_headers(serializer.data)
-        return Response(
-            serializer.data, status=status.HTTP_201_CREATED, headers=headers
-        )
+        return Response(status=status.HTTP_201_CREATED, headers=headers)
 
 
-class FamilyApplicationViewSet(viewsets.ModelViewSet):
+class FamilyApplicationViewSet(CreateModelMixin, GenericViewSet):
     """ViewSet для обработки заявок на получение помощи."""
 
     queryset = FamilyApplication.objects.all()
@@ -311,9 +268,7 @@ class FamilyApplicationViewSet(viewsets.ModelViewSet):
         )
 
         headers = self.get_success_headers(serializer.data)
-        return Response(
-            serializer.data, status=status.HTTP_201_CREATED, headers=headers
-        )
+        return Response(status=status.HTTP_201_CREATED, headers=headers)
 
 
 class BlogCommentViewSet(viewsets.ReadOnlyModelViewSet):
@@ -322,8 +277,10 @@ class BlogCommentViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = BlogCommentSerializer
 
     def get_queryset(self):
-        blog_id = self.kwargs['blog_id']
-        return BlogComment.objects.filter(blog_id=blog_id)
+        blog_id = self.kwargs.get('blog_id')
+        if blog_id is None:
+            return BlogComment.objects.none()
+        return BlogComment.objects.filter(blog_id=blog_id).order_by('-created_at')
 
 
 class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
@@ -345,3 +302,112 @@ class QuestionViewSet(viewsets.ModelViewSet):
     queryset = Question.objects.all()
     serializer_class = QuestionSerializer
     http_method_names = ['post']
+
+
+class FamilyCommentsViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для комментариев для семьи:
+    - get_queryset : Возвращает только комментарии, относящиеся к конкретной семье.
+    """
+
+    serializer_class = FamilyCommentsSerializer
+
+    def get_queryset(self):
+        family_id = self.kwargs.get('family_id')
+        if family_id is None:
+            return FamilyCardComments.objects.none()
+        return FamilyCardComments.objects.filter(family_id=family_id).order_by(
+            '-created_at'
+        )
+
+
+class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для отображения сборов средств.
+
+    Вывод сборов (с изображениями и результатом) в галерее 'Кому помогли'.
+    Возвращает только те объекты FamilyRequest, у которых publish_result == True.
+    """
+
+    serializer_class = FamilyRequestResultSerializer
+    pagination_class = WhomWeHelpedPagination
+
+    def get_queryset(self):
+        return FamilyRequest.objects.filter(publish_result=True).order_by('-created_at')
+
+
+class PhotoReportViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для отображения 4 последних успешных сборов в галерее 'Фотоотчет'.
+
+    Вывод только опубликованных результатов (publish_result=True),
+    отсортированных по дате создания (новые сначала).
+    """
+
+    serializer_class = FamilyRequestResultSerializer
+
+    def get_queryset(self):
+        return FamilyRequest.objects.filter(publish_result=True).order_by(
+            '-created_at'
+        )[:4]
+
+
+class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет галереи 'Нас поддерживают' страницы 'О фонде'."""
+
+    queryset = Gallery.objects.all()
+    serializer_class = GallerySerializer
+
+    @swagger_auto_schema(
+        operation_description='Получить из галереи (пагинация через offset/limit)',
+        manual_parameters=[
+            openapi.Parameter(
+                name='limit',
+                in_=openapi.IN_QUERY,
+                description='Количество картинок на страницу (макс и по умолчанию = 6)',
+                type=openapi.TYPE_INTEGER,
+                default=SupportUsGalleryConstants.IMAGES_ON_PAGE,
+            ),
+            openapi.Parameter(
+                name='offset',
+                in_=openapi.IN_QUERY,
+                description='Смещение (skip) для пагинации',
+                type=openapi.TYPE_INTEGER,
+                default=SupportUsGalleryConstants.PAGINATION_OFFSET,
+            ),
+        ],
+    )
+    @action(detail=True, methods=['get'])
+    def images(self, request, pk=None):
+        gallery = self.get_object()
+        images_qs = gallery.images.all()
+        paginator = GalleryImagesPagination()
+        page = paginator.paginate_queryset(images_qs, request)
+        serializer = GalleryImageSerializer(
+            page,
+            many=True,
+            context={'request': request},
+        )
+        return paginator.get_paginated_response(serializer.data)
+
+
+class MDContentViewSet(viewsets.ReadOnlyModelViewSet):
+    """Получаем Markdown текст для страничек
+
+    Предоставляет эндпоинты:
+    - `list`: список всего контента для страниц
+    - `retrieve`: получаем заголовок и сам текст
+    """
+
+    lookup_field = 'slug'
+    queryset = MDContent.objects.all()
+    serializer_class = MDContentSerializer
+
+
+class HelpedOfflineViewSet(viewsets.ViewSet):
+    """Вьюсет для блока "Помогли офлайн".
+
+    Предусмотрен только метод GET.
+    Выводит только последний объект (с актуальной информацией)."""
+
+    def list(self, request):
+        queryset = HelpedOffline.objects.all().order_by('-updated_at').first()
+        serializer = HelpedOfflineSerializer(queryset)
+        return Response(serializer.data['stats'])

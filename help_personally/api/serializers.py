@@ -1,20 +1,22 @@
 from backend.models import (
     Contacts,
-    QuestionBlock,
     Reports,
     Document,
     AboutImage,
     Requisites,
     TeamMember,
-    AboutText,
     Gallery,
     GalleryImage,
     Blog,
     VolunteerApplication,
     FamilyApplication,
+    MDContent,
     BlogComment,
     SocialLink,
     Question,
+    FamilyCardComments,
+    FamilyRequest,
+    HelpedOffline,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -32,6 +34,7 @@ class RequisitesSerializer(serializers.ModelSerializer):
             'ogrn',
             'current_account',
             'bik',
+            'bank',
             'executive_director',
             'email',
             'correspondent_account',
@@ -71,21 +74,6 @@ class ContactsSerializer(serializers.ModelSerializer):
         return data
 
 
-class QuestionBlockSerializer(serializers.ModelSerializer):
-    """
-    Сериализатор для модели QuestionBlock.
-
-    Сериализует поля `label` (заголовок) и `content` (markdown-содержимое).
-    """
-
-    class Meta:
-        model = QuestionBlock
-        fields = (
-            'label',
-            'content',
-        )
-
-
 class DocumentSerializer(serializers.ModelSerializer):
     """Сериализатор для модели Document."""
 
@@ -121,18 +109,6 @@ class AboutImageSerializer(serializers.ModelSerializer):
             'created_at',
             'image_size',
         )
-
-
-class AboutTextSerializer(serializers.ModelSerializer):
-    """Сериализатор для модели AboutText."""
-
-    @staticmethod
-    def to_representation(instance):
-        return instance.text
-
-    class Meta:
-        model = AboutText
-        fields = ('text',)
 
 
 class GalleryImageSerializer(serializers.ModelSerializer):
@@ -241,6 +217,22 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
             'work',
             'previous_org',
             'experience',
+            'accept_confidential_policy',
+        )
+
+
+class FamilyCommentsSerializer(serializers.ModelSerializer):
+    """Сериализатор для комментариев для семьи."""
+
+    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M')
+
+    class Meta:
+        model = FamilyCardComments
+        fields = (
+            'id',
+            'name',
+            'text',
+            'created_at',
         )
 
 
@@ -263,6 +255,16 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
         )
 
 
+class MDContentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MDContent
+        fields = (
+            'title',
+            'slug',
+            'text',
+        )
+
+
 class SocialLinkSerializer(serializers.ModelSerializer):
     class Meta:
         model = SocialLink
@@ -270,6 +272,10 @@ class SocialLinkSerializer(serializers.ModelSerializer):
 
 
 class QuestionSerializer(serializers.ModelSerializer):
+    """
+    Сериализатор для вопросов пользователей.
+    """
+
     class Meta:
         model = Question
         fields = (
@@ -282,3 +288,45 @@ class QuestionSerializer(serializers.ModelSerializer):
             'question',
             'accept_confidential_policy',
         )
+
+
+class FamilyRequestResultSerializer(serializers.ModelSerializer):
+    """Сериализатор для вывода сборов средств.
+
+    Сборы выводятся (с изображениями и результатом) на странице 'Кому помогли'.
+    """
+
+    images = serializers.SerializerMethodField()
+    text = serializers.CharField(source='result_text')
+
+    class Meta:
+        model = FamilyRequest
+        fields = (
+            'images',
+            'text',
+        )
+
+    def get_images(self, obj):
+        request = self.context.get('request')
+        images = obj.images.all()
+        return {
+            request.build_absolute_uri(image.image.url)
+            for image in images
+            if image.image and hasattr(image.image, 'url')
+        }
+
+
+class HelpedOfflineSerializer(serializers.ModelSerializer):
+    """Сериализатор для вывода информации в блоке "Помогли офлайн"."""
+
+    stats = serializers.SerializerMethodField()
+
+    class Meta:
+        model = HelpedOffline
+        fields = ('stats',)
+
+    def get_stats(self, obj):
+        return [
+            {'count': obj.tons_donated, 'description': obj.get_tons_text()},
+            {'count': obj.families_helped, 'description': obj.get_families_text()},
+        ]

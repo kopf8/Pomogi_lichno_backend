@@ -11,13 +11,16 @@ class FamilyImage(models.Model):
 
     family = models.ForeignKey(
         FamilyCard,
+        verbose_name=FamilyCard._meta.verbose_name,
         related_name='images',
         on_delete=models.CASCADE,
     )
     image = models.ImageField(
+        verbose_name='Изображение',
         upload_to=settings.FAMILY_IMAGES_FOLDER,
     )
     order = models.PositiveBigIntegerField(
+        verbose_name='Позиция',
         default=0,
         help_text='Позиция изображения в списке',
     )

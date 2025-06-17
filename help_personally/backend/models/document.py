@@ -23,9 +23,9 @@ class Document(models.Model):
     """Учредительные документы."""
 
     name = models.CharField('Название документа', max_length=DOCUMENT_NAME_MAX_LENGTH)
-    original_image = models.ImageField(upload_to=upload_to)
+    original_image = models.ImageField('Изображение', upload_to=upload_to)
     thumbnail = models.ImageField(
-        upload_to=settings.DOCUMENT_THUMBNAILS_FOLDER, blank=True
+        'Превью', upload_to=settings.DOCUMENT_THUMBNAILS_FOLDER, blank=True
     )
 
     class Meta:
