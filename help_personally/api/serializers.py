@@ -307,11 +307,11 @@ class HelpedOfflineSerializer(serializers.ModelSerializer):
     def get_stats(self, obj):
         return [
             {
-                "count": obj.tons_donated,
-                "description": obj.get_tons_text()
+                'count': obj.tons_donated,
+                'description': obj.get_tons_text()
             },
             {
-                "count": obj.families_helped,
-                "description": obj.get_families_text()
+                'count': obj.families_helped,
+                'description': obj.get_families_text()
             }
         ]
