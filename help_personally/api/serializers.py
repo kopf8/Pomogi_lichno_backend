@@ -14,8 +14,8 @@ from backend.models import (
     FamilyApplication,
     BlogComment,
     SocialLink,
+    Question,
 )
-from backend.models.question_send import Question
 from rest_framework import serializers
 from django.urls import reverse
 

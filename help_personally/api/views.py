@@ -23,8 +23,8 @@ from backend.models import (
     FamilyApplication,
     BlogComment,
     SocialLink,
+    Question,
 )
-from backend.models.question_send import Question
 
 from .constants import EmailConstants
 

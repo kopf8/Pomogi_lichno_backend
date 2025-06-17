@@ -3,6 +3,10 @@ from backend.models.mixins import UserFieldsMixin, ConfidentialPolicyMixin
 
 
 class Question(UserFieldsMixin, ConfidentialPolicyMixin):
+    """
+    Модель для хранения вопросов пользователей.
+    """
+
     first_name = models.CharField(blank=False)
     last_name = models.CharField(blank=False)
     phone = models.CharField(unique=False, blank=False)

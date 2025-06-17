@@ -25,6 +25,7 @@ from .models import (
     RequestImage,
     BlogComment,
     SocialLink,
+    Question,
 )
 
 
@@ -403,4 +404,17 @@ class SocialLinkAdmin(admin.ModelAdmin):
         'label',
         'link',
         'icon',
+    )
+
+
+@admin.register(Question)
+class QuestionAdmin(admin.ModelAdmin):
+    list_display = (
+        'first_name',
+        'last_name',
+        'phone',
+        'email',
+        'city',
+        'question',
+        'accept_confidential_policy',
     )
