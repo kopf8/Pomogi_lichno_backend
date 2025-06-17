@@ -17,7 +17,7 @@ class HelpedOffline(models.Model):
 
     class Meta:
         verbose_name = 'Статистика пожертвований для блока "Помогли офлайн"'
-        verbose_name_plural = 'Статистика пожертвований для блока "Помогли офлайн"'
+        verbose_name_plural = 'Статистики пожертвований для блока "Помогли офлайн"'
 
     def __str__(self):
         return (
