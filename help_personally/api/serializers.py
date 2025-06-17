@@ -298,15 +298,20 @@ class FamilyRequestResultSerializer(serializers.ModelSerializer):
 
 class HelpedOfflineSerializer(serializers.ModelSerializer):
     """Сериализатор для вывода информации в блоке "Помогли офлайн"."""
-    tons_text = serializers.SerializerMethodField()
-    families_text = serializers.SerializerMethodField()
+    stats = serializers.SerializerMethodField()
 
     class Meta:
         model = HelpedOffline
-        fields = ['tons_text', 'families_text']
+        fields = ('stats',)
 
-    def get_tons_text(self, obj):
-        return obj.get_tons_text()
-
-    def get_families_text(self, obj):
-        return obj.get_families_text()
+    def get_stats(self, obj):
+        return [
+            {
+                "count": obj.tons_donated,
+                "description": obj.get_tons_text()
+            },
+            {
+                "count": obj.families_helped,
+                "description": obj.get_families_text()
+            }
+        ]
