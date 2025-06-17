@@ -20,7 +20,7 @@ class Migration(migrations.Migration):
             ],
             options={
                 'verbose_name': 'Статистика пожертвований для блока "Помогли офлайн"',
-                'verbose_name_plural': 'Статистика пожертвований для блока "Помогли офлайн"',
+                'verbose_name_plural': 'Статистики пожертвований для блока "Помогли офлайн"',
             },
         ),
     ]
