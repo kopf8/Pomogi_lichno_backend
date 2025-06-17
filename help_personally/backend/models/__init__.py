@@ -21,6 +21,7 @@ from .md_content import MDContent
 from .blog_comments import BlogComment
 from .social_link import SocialLink
 from .family_card_comments import FamilyCardComments
+from .helped_offline import HelpedOffline
 
 
 __all__ = (
@@ -47,4 +48,5 @@ __all__ = (
     'BlogComment',
     'SocialLink',
     'FamilyCardComments',
+    'HelpedOffline',
 )

@@ -25,6 +25,7 @@ from .models import (
     BlogComment,
     SocialLink,
     FamilyCardComments,
+    HelpedOffline,
 )
 
 
@@ -417,3 +418,10 @@ class FamilyCardCommentsAdmin(admin.ModelAdmin):
     list_display = ('id', 'name', 'email', 'family', 'created_at')
     list_filter = ('created_at',)
     search_fields = ('name', 'email', 'created_at')
+
+
+@admin.register(HelpedOffline)
+class HelpedOfflineAdmin(admin.ModelAdmin):
+    list_display = ('tons_donated', 'families_helped', 'updated_at')
+    fields = ('tons_donated', 'families_helped')
+    ordering = ('-updated_at',)

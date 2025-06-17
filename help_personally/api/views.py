@@ -26,6 +26,7 @@ from backend.models import (
     FamilyCardComments,
     FamilyRequest,
     MDContent,
+    HelpedOffline,
 )
 
 from .constants import EmailConstants, SupportUsGalleryConstants
@@ -48,6 +49,7 @@ from .serializers import (
     SocialLinkSerializer,
     FamilyCommentsSerializer,
     FamilyRequestResultSerializer,
+    HelpedOfflineSerializer,
 )
 from .pagination import GalleryImagesPagination, BlogPagination, WhomWeHelpedPagination
 
@@ -387,3 +389,14 @@ class MDContentViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = 'slug'
     queryset = MDContent.objects.all()
     serializer_class = MDContentSerializer
+
+
+class HelpedOfflineViewSet(viewsets.ViewSet):
+    """Вьюсет для блока "Помогли офлайн".
+
+    Предусмотрен только метод GET.
+    Выводит только последний объект (с актуальной информацией)."""
+    def list(self, request):
+        queryset = HelpedOffline.objects.all().order_by('-updated_at').first()
+        serializer = HelpedOfflineSerializer(queryset)
+        return Response(serializer.data['stats'])
