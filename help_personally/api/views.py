@@ -2,7 +2,7 @@ from django.core.mail import send_mail
 from django.conf import settings
 from django.http import FileResponse
 from django.template.loader import render_to_string
-from rest_framework import mixins, viewsets, status
+from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.mixins import CreateModelMixin
 from rest_framework.response import Response
