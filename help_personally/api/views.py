@@ -72,11 +72,13 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
 
     Использует сериализатор `ContactsSerializer`.
     """
-
     queryset = Contacts.objects.all()
     serializer_class = ContactsSerializer
 
-    @action(detail=False, url_path='(?P<contact_type>[^/.]+)')
+    def retrieve(self, request, *args, **kwargs):
+        return super().retrieve(request, *args, **kwargs)
+
+    @action(detail=False, url_path='type/(?P<contact_type>[^/.]+)')
     def by_type(self, request, contact_type=None):
         """Возвращает список контактов указанного типа.
 

@@ -15,7 +15,7 @@ LINK_CONTACTS_FIELDS = {
 }
 # Количество создаваемых Контактов в дата-миграции. Удалить после выноса данных для
 # дата-миграций в json file
-CONTACTS_DATA_MIGRATION_OBJECT_COUNT = 3
+CONTACTS_DATA_MIGRATION_OBJECT_COUNT = 4
 
 
 @pytest.mark.django_db
@@ -32,7 +32,6 @@ def test_retrieve_contacts_status(client, create_contact, contact_url):
     contact = create_contact(
         contact_type='phone', details=['81231234567'], title='Телефон'
     )
-
     url = contact_url(contact.id)
     response = client.get(url)
     assert response.status_code == 200, (
