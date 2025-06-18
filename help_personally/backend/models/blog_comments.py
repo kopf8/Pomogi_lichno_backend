@@ -1,8 +1,8 @@
 from django.db import models
-from backend.models import BaseComment, Blog
+from backend.models import AbstractComment, Blog
 
 
-class BlogComment(BaseComment):
+class BlogComment(AbstractComment):
     """Модель комментариев для блога."""
 
     blog = models.ForeignKey(

@@ -1,8 +1,8 @@
 from django.db import models
-from backend.models import FamilyCard, BaseComment
+from backend.models import FamilyCard, AbstractComment
 
 
-class FamilyCardComments(BaseComment):
+class FamilyCardComments(AbstractComment):
     family = models.ForeignKey(
         FamilyCard,
         verbose_name=FamilyCard._meta.verbose_name,

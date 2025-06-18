@@ -16,7 +16,7 @@ from .team_member import TeamMember
 from .blog import Blog
 from .request_image import RequestImage
 from .team_member_title import TeamMemberTitle
-from .comments import BaseComment
+from .abstracts.comments import AbstractComment
 from .md_content import MDContent
 from .blog_comments import BlogComment
 from .social_link import SocialLink
@@ -43,7 +43,7 @@ __all__ = (
     'TeamMemberTitle',
     'Blog',
     'RequestImage',
-    'BaseComment',
+    'AbstractComment',
     'MDContent',
     'BlogComment',
     'SocialLink',
