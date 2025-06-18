@@ -7,7 +7,6 @@ from .constants import (
     GALLERY_DEFAULT_LIMIT,
     GALLERY_MAX_LIMIT,
     WHOM_WE_HELPED_DEFAULT_LIMIT,
-    WHOM_WE_HELPED_MAX_LIMIT,
 )
 
 
@@ -36,8 +35,19 @@ class BlogPagination(PageNumberPagination):
         )
 
 
-class WhomWeHelpedPagination(LimitOffsetPagination):
+class WhomWeHelpedPagination(PageNumberPagination):
     """Пагинация картинок галереи 'Кому помогли'"""
 
-    default_limit = WHOM_WE_HELPED_DEFAULT_LIMIT
-    max_limit = WHOM_WE_HELPED_MAX_LIMIT
+    page_size = WHOM_WE_HELPED_DEFAULT_LIMIT
+    page_query_param = 'page'
+
+    def get_paginated_response(self, data):
+        return Response(
+            {
+                'current_page': self.page.number,
+                'total_pages': self.page.paginator.count,
+                'next_page': self.get_next_link(),
+                'previous_page': self.get_previous_link(),
+                'result': data,
+            }
+        )
