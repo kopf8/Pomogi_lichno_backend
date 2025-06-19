@@ -43,7 +43,7 @@ def test_retrieve_requisites_structure(client, requisites_retrieve_url):
 
 @pytest.mark.django_db
 def test_retrieve_nonexistent_requisite(client):
-    response = client.get('/api/v1/requisites/0/')  # Несуществующий ID
+    response = client.get('/api/v1/org_requisites/0/')  # Несуществующий ID
     assert response.status_code == 404, (
         'Запрос несуществующих реквизитов должен возвращать статус 404 (Not Found)'
     )
