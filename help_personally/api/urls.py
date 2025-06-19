@@ -18,6 +18,7 @@ from .views import (
     FamilyRequestResultViewSet,
     PhotoReportViewSet,
     HelpedOfflineViewSet,
+    FamilyApplicationsListViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -58,6 +59,12 @@ router_v1.register(
 router_v1.register(r'photoreport', PhotoReportViewSet, basename='photoreport')
 
 router_v1.register(r'helped_offline', HelpedOfflineViewSet, basename='helped_offline')
+
+router_v1.register(
+    r'family_applications_list',
+    FamilyApplicationsListViewSet,
+    basename='family_applications_list',
+)
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),

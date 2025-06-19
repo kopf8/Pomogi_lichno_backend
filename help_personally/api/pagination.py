@@ -7,6 +7,7 @@ from .constants import (
     GALLERY_DEFAULT_LIMIT,
     GALLERY_MAX_LIMIT,
     WHOM_WE_HELPED_DEFAULT_LIMIT,
+    FamilyApplicationsListConstants,
 )
 
 
@@ -51,3 +52,10 @@ class WhomWeHelpedPagination(PageNumberPagination):
                 'result': data,
             }
         )
+
+
+class FamilyApplicationsListPagination(LimitOffsetPagination):
+    """Пагинация списка заявок."""
+
+    default_limit = FamilyApplicationsListConstants.DEFAULT_LIMIT
+    max_limit = FamilyApplicationsListConstants.MAX_LIMIT

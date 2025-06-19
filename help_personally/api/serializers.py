@@ -298,6 +298,7 @@ class FamilyRequestResultSerializer(serializers.ModelSerializer):
 
 class HelpedOfflineSerializer(serializers.ModelSerializer):
     """Сериализатор для вывода информации в блоке "Помогли офлайн"."""
+
     stats = serializers.SerializerMethodField()
 
     class Meta:
@@ -306,12 +307,25 @@ class HelpedOfflineSerializer(serializers.ModelSerializer):
 
     def get_stats(self, obj):
         return [
-            {
-                'count': obj.tons_donated,
-                'description': obj.get_tons_text()
-            },
-            {
-                'count': obj.families_helped,
-                'description': obj.get_families_text()
-            }
+            {'count': obj.tons_donated, 'description': obj.get_tons_text()},
+            {'count': obj.families_helped, 'description': obj.get_families_text()},
         ]
+
+
+class FamilyApplicationInListSerializer(serializers.ModelSerializer):
+    """Сериализатор для списка заявок."""
+
+    full_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FamilyApplication
+        fields = (
+            'id',
+            'city',
+            'full_name',
+            'status',
+        )
+
+    def get_full_name(self, obj):
+        middle_initial = f'{obj.middle_name[0]}.' if obj.middle_name else ''
+        return f'{obj.first_name} {obj.last_name} {middle_initial}'.strip()

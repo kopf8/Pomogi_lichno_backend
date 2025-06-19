@@ -9,6 +9,7 @@ from rest_framework.response import Response
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
 from rest_framework.viewsets import GenericViewSet
+from django_filters.rest_framework import DjangoFilterBackend
 
 from backend.models import (
     Requisites,
@@ -50,8 +51,14 @@ from .serializers import (
     FamilyCommentsSerializer,
     FamilyRequestResultSerializer,
     HelpedOfflineSerializer,
+    FamilyApplicationInListSerializer,
 )
-from .pagination import GalleryImagesPagination, BlogPagination, WhomWeHelpedPagination
+from .pagination import (
+    GalleryImagesPagination,
+    BlogPagination,
+    WhomWeHelpedPagination,
+    FamilyApplicationsListPagination,
+)
 
 
 class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
@@ -72,6 +79,7 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
 
     Использует сериализатор `ContactsSerializer`.
     """
+
     queryset = Contacts.objects.all()
     serializer_class = ContactsSerializer
 
@@ -398,7 +406,18 @@ class HelpedOfflineViewSet(viewsets.ViewSet):
 
     Предусмотрен только метод GET.
     Выводит только последний объект (с актуальной информацией)."""
+
     def list(self, request):
         queryset = HelpedOffline.objects.all().order_by('-updated_at').first()
         serializer = HelpedOfflineSerializer(queryset)
         return Response(serializer.data['stats'])
+
+
+class FamilyApplicationsListViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для списка заявок."""
+
+    queryset = FamilyApplication.objects.all()
+    serializerclass = FamilyApplicationInListSerializer
+    filterbackends = (DjangoFilterBackend,)
+    filtersetfields = ('status', 'city')
+    pagination_class = FamilyApplicationsListPagination

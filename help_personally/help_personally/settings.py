@@ -77,6 +77,7 @@ INSTALLED_APPS = [
     'backend.apps.BackendConfig',
     'mdeditor',
     'phonenumber_field',
+    'django_filters',
 ]
 
 MIDDLEWARE = [

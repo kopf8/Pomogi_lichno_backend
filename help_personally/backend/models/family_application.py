@@ -20,10 +20,8 @@ from backend.models.mixins import (
 
 
 class Status(models.TextChoices):
-    NEW_IN = 'new', 'Новая заявка'
-    IN_PROGRESS = 'in_work', 'В работе'
-    HELP_COMPLETED = 'done', 'Обработана'
-    REJECTED = 'rejected', 'Отказано'
+    NEW_IN = 'new_in', 'Получено'
+    COMPLETED = 'completed', 'Выполнено'
 
 
 def get_status_max_length():
