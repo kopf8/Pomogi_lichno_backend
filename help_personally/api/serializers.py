@@ -104,9 +104,9 @@ class AboutImageSerializer(serializers.ModelSerializer):
     class Meta:
         model = AboutImage
         fields = (
+            'id',
             'image',
-            'created_at',
-            'image_size',
+            'title',
         )
 
 

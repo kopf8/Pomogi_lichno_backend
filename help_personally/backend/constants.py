@@ -134,3 +134,10 @@ class SocialLinkConstants:
     MAX_LENGTH_LABEL: int = 255
     MAX_LENGTH_ICON: int = 100
     MAX_LENGTH_SLUG: int = 50
+
+
+@dataclass(frozen=True)
+class AboutImageConst:
+    """Константы для модели AboutImage"""
+
+    MAX_LENGTH_TITLE: int = 25
