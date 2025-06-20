@@ -26,6 +26,7 @@ from .models import (
     SocialLink,
     FamilyCardComments,
     HelpedOffline,
+    VkVideoLink,
 )
 
 
@@ -425,3 +426,23 @@ class HelpedOfflineAdmin(admin.ModelAdmin):
     list_display = ('tons_donated', 'families_helped', 'updated_at')
     fields = ('tons_donated', 'families_helped')
     ordering = ('-updated_at',)
+
+
+@admin.register(VkVideoLink)
+class VkVideoLinkAdmin(admin.ModelAdmin):
+    list_display = ('title', 'link', 'order', 'count', 'uploaded_at')
+    fields = (
+        'title',
+        'link',
+        'order',
+        'uploaded_at',
+        'thumbnail_preview',
+        'count',
+        'created_at',
+        'updated_at',
+    )
+    readonly_fields = ('created_at', 'updated_at', 'count')
+    ordering = (
+        'order',
+        '-updated_at',
+    )

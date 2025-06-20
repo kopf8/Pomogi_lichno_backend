@@ -186,6 +186,7 @@ FAMILY_IMAGES_FOLDER = 'family/'
 DOCUMENT_IMAGES_FOLDER = 'document_images/'
 DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
 REPORTS_FOLDER = 'reports/'
+VK_VIDEO_THUMBNAILS_FOLDER = 'vk_video_thumbnails/'
 
 TEST_RUNNER = '.tests.PytestTestRunner'
 ABOUT_LARGE_IMAGE_FOLDER = 'about_image/'
