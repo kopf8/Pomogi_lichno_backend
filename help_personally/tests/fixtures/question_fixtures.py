@@ -1,6 +1,6 @@
 import pytest
 from django.urls import reverse
-# from backend.models import Question
+from backend.models import Question
 
 
 @pytest.fixture
@@ -36,15 +36,13 @@ def empty_field_data():
     }
 
 
-# @pytest.fixture
-# def str_question():
-#     return Question.objects.create(
-#         first_name='Тест',
-#         last_name='Тестович',
-#         question='Тестовый вопрос?'
-#     )
-#
-#
-# @pytest.fixture
-# def create_question(question_data):
-#     return Question.objects.create(**question_data)
+@pytest.fixture
+def str_question():
+    return Question.objects.create(
+        first_name='Тест', last_name='Тестович', question='Тестовый вопрос?'
+    )
+
+
+@pytest.fixture
+def create_question(question_data):
+    return Question.objects.create(**question_data)
