@@ -118,7 +118,8 @@ class GalleryImageSerializer(serializers.ModelSerializer):
         fields = (
             'id',
             'image_file',
-            'order',
+            'link',
+            'title',
         )
 
 

@@ -36,7 +36,7 @@ User = get_user_model()
 
 @admin.register(GalleryImage)
 class GalleryImageAdmin(admin.ModelAdmin):
-    ordering = ('order',)
+    ordering = ('id',)
 
 
 class GalleryImageInline(admin.TabularInline):

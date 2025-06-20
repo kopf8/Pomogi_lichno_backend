@@ -4,6 +4,7 @@ from django.db import models
 from django.conf import settings
 
 from backend.models import Gallery
+from backend.constants import NAME_MAX_LENGTH, URL_MAX_LENGTH
 
 
 class GalleryImage(models.Model):
@@ -19,15 +20,21 @@ class GalleryImage(models.Model):
         verbose_name='Изображение',
         upload_to=settings.GALLERY_IMAGES_FOLDER,
     )
-    order = models.PositiveIntegerField(
-        verbose_name='Позиция',
-        default=0,
+    link = models.URLField(
+        max_length=URL_MAX_LENGTH,
+        verbose_name='Ссылка на сайт',
+        blank=True,
+    )
+    title = models.CharField(
+        verbose_name='Название организации',
+        max_length=NAME_MAX_LENGTH,
+        blank=True,
     )
 
     class Meta:
-        ordering = ('order',)
+        ordering = ('id',)
         verbose_name = 'Изображение в галерее "Нас поддерживают"'
         verbose_name_plural = 'Изображения в галерее "Нас поддерживают"'
 
     def __str__(self):
-        return f'{self.gallery.title} — image {self.order}'
+        return f'{self.title}'
