@@ -417,7 +417,7 @@ class FamilyApplicationsListViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для списка заявок."""
 
     queryset = FamilyApplication.objects.all()
-    serializerclass = FamilyApplicationInListSerializer
-    filterbackends = (DjangoFilterBackend,)
-    filtersetfields = ('status', 'city')
+    serializer_class = FamilyApplicationInListSerializer
+    filter_backends = (DjangoFilterBackend,)
+    filterset_fields = ('status', 'city')
     pagination_class = FamilyApplicationsListPagination
