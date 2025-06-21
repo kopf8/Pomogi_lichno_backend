@@ -7,11 +7,11 @@ class Question(UserFieldsMixin, ConfidentialPolicyMixin):
     Модель для хранения вопросов пользователей.
     """
 
-    first_name = models.CharField(blank=False)
-    last_name = models.CharField(blank=False)
-    phone = models.CharField(unique=False, blank=False)
-    email = models.EmailField(blank=False, unique=False)
-    city = models.CharField(blank=False)
+    first_name = models.CharField('Имя', max_length=255, blank=False)
+    last_name = models.CharField('Фамилия', max_length=255, blank=False)
+    phone = models.CharField('Телефон', max_length=20, unique=False, blank=False)
+    email = models.EmailField('Email', blank=False, unique=False)
+    city = models.CharField('Город', max_length=255, blank=False)
 
     question = models.TextField(verbose_name='Ваш вопрос')
 
