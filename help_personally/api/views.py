@@ -29,6 +29,7 @@ from backend.models import (
     FamilyRequest,
     MDContent,
     HelpedOffline,
+    VkVideoLink,
 )
 
 from .constants import EmailConstants, SupportUsGalleryConstants
@@ -54,6 +55,7 @@ from .serializers import (
     FamilyRequestResultSerializer,
     HelpedOfflineSerializer,
     FamilyApplicationInListSerializer,
+    VkVideoLinkSerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -431,3 +433,8 @@ class FamilyApplicationsListViewSet(viewsets.ReadOnlyModelViewSet):
     filter_backends = (DjangoFilterBackend,)
     filterset_fields = ('status', 'city')
     pagination_class = FamilyApplicationsListPagination
+
+
+class VkVideoLinkViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = VkVideoLink.objects.all()
+    serializer_class = VkVideoLinkSerializer
