@@ -15,7 +15,7 @@ LINK_CONTACTS_FIELDS = {
 }
 # Количество создаваемых Контактов в дата-миграции. Удалить после выноса данных для
 # дата-миграций в json file
-CONTACTS_DATA_MIGRATION_OBJECT_COUNT = 3
+CONTACTS_DATA_MIGRATION_OBJECT_COUNT = 4
 
 
 @pytest.mark.django_db
