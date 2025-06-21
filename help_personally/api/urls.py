@@ -19,6 +19,7 @@ from .views import (
     FamilyRequestResultViewSet,
     PhotoReportViewSet,
     HelpedOfflineViewSet,
+    FamilyApplicationsListViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -26,11 +27,10 @@ router_v1.register(
     r'question_application', QuestionViewSet, basename='question_application'
 )
 router_v1.register(r'requisites', RequisitesViewSet, basename='requisites')
+router_v1.register(r'org_requisites', RequisitesViewSet, basename='org_requisites')
 router_v1.register(r'contacts', ContactsViewSet, basename='contacts')
 router_v1.register(r'document', DocumentViewSet, basename='document')
-router_v1.register(r'reports', ReportsViewSet, basename='reports')
-router_v1.register(r'image', AboutImageViewSet, basename='image')
-router_v1.register(r'team_members', TeamMemberViewSet, basename='team_members')
+router_v1.register(r'org_reports_yearly', ReportsViewSet, basename='org_reports_yearly')
 router_v1.register(
     r'support_us_gallery',
     SupportUsGalleryViewSet,
@@ -44,14 +44,14 @@ router_v1.register(
     r'blog/(?P<blog_id>[\d]+)/comments', BlogCommentViewSet, basename='blog-comments'
 )
 router_v1.register(
-    r'volunteer-application',
+    r'application_volunteer',
     VolunteerApplicationViewSet,
-    basename='volunteer-application',
+    basename='application_volunteer',
 )
 router_v1.register(
-    r'family-application',
+    r'application_family',
     FamilyApplicationViewSet,
-    basename='family-application',
+    basename='application_family',
 )
 router_v1.register(r'social_links', SocialLinkViewSet, basename='social_links')
 
@@ -62,6 +62,12 @@ router_v1.register(
 router_v1.register(r'photoreport', PhotoReportViewSet, basename='photoreport')
 
 router_v1.register(r'helped_offline', HelpedOfflineViewSet, basename='helped_offline')
+
+router_v1.register(
+    r'family_applications_list',
+    FamilyApplicationsListViewSet,
+    basename='family_applications_list',
+)
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),

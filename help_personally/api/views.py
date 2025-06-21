@@ -9,6 +9,7 @@ from rest_framework.response import Response
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
 from rest_framework.viewsets import GenericViewSet
+from django_filters.rest_framework import DjangoFilterBackend
 
 from backend.models import (
     Requisites,
@@ -52,8 +53,14 @@ from .serializers import (
     FamilyCommentsSerializer,
     FamilyRequestResultSerializer,
     HelpedOfflineSerializer,
+    FamilyApplicationInListSerializer,
 )
-from .pagination import GalleryImagesPagination, BlogPagination, WhomWeHelpedPagination
+from .pagination import (
+    GalleryImagesPagination,
+    BlogPagination,
+    WhomWeHelpedPagination,
+    FamilyApplicationsListPagination,
+)
 
 
 class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
@@ -78,7 +85,10 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Contacts.objects.all()
     serializer_class = ContactsSerializer
 
-    @action(detail=False, url_path='(?P<contact_type>[^/.]+)')
+    def retrieve(self, request, *args, **kwargs):
+        return super().retrieve(request, *args, **kwargs)
+
+    @action(detail=False, url_path='type/(?P<contact_type>[^/.]+)')
     def by_type(self, request, contact_type=None):
         """Возвращает список контактов указанного типа.
 
@@ -411,3 +421,13 @@ class HelpedOfflineViewSet(viewsets.ViewSet):
         queryset = HelpedOffline.objects.all().order_by('-updated_at').first()
         serializer = HelpedOfflineSerializer(queryset)
         return Response(serializer.data['stats'])
+
+
+class FamilyApplicationsListViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для списка заявок."""
+
+    queryset = FamilyApplication.objects.all()
+    serializer_class = FamilyApplicationInListSerializer
+    filter_backends = (DjangoFilterBackend,)
+    filterset_fields = ('status', 'city')
+    pagination_class = FamilyApplicationsListPagination

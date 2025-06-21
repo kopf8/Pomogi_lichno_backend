@@ -5,7 +5,7 @@ from backend.models.mixins import (
 )
 
 
-class BaseComment(CreatedUpdatedMixin, ConfidentialPolicyMixin):
+class AbstractComment(CreatedUpdatedMixin, ConfidentialPolicyMixin):
     """
     Абстрактная модель комментариев.
     """

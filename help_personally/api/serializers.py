@@ -105,9 +105,9 @@ class AboutImageSerializer(serializers.ModelSerializer):
     class Meta:
         model = AboutImage
         fields = (
+            'id',
             'image',
-            'created_at',
-            'image_size',
+            'title',
         )
 
 
@@ -119,7 +119,8 @@ class GalleryImageSerializer(serializers.ModelSerializer):
         fields = (
             'id',
             'image_file',
-            'order',
+            'link',
+            'title',
         )
 
 
@@ -330,3 +331,22 @@ class HelpedOfflineSerializer(serializers.ModelSerializer):
             {'count': obj.tons_donated, 'description': obj.get_tons_text()},
             {'count': obj.families_helped, 'description': obj.get_families_text()},
         ]
+
+
+class FamilyApplicationInListSerializer(serializers.ModelSerializer):
+    """Сериализатор для списка заявок."""
+
+    full_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FamilyApplication
+        fields = (
+            'id',
+            'city',
+            'full_name',
+            'status',
+        )
+
+    def get_full_name(self, obj):
+        middle_initial = f'{obj.middle_name[0]}.' if obj.middle_name else ''
+        return f'{obj.first_name} {obj.last_name} {middle_initial}'.strip()

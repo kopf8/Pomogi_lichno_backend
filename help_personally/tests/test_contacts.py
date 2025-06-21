@@ -32,7 +32,6 @@ def test_retrieve_contacts_status(client, create_contact, contact_url):
     contact = create_contact(
         contact_type='phone', details=['81231234567'], title='Телефон'
     )
-
     url = contact_url(contact.id)
     response = client.get(url)
     assert response.status_code == 200, (

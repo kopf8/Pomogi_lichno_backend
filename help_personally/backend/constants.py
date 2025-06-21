@@ -10,6 +10,7 @@ SHORT_TEXT_MAX_LENGTH: int = 350
 MONEY_MAX_DIGITS: int = 12
 MONEY_DECIMAL_DIGITS: int = 2
 LONG_TEXT_MAX_LENGTH: int = 3_000
+URL_MAX_LENGTH: int = 300
 
 KPP_BIK_MAX_LENGTH: int = 9
 MAX_LENGTH: int = 100
@@ -134,3 +135,10 @@ class SocialLinkConstants:
     MAX_LENGTH_LABEL: int = 255
     MAX_LENGTH_ICON: int = 100
     MAX_LENGTH_SLUG: int = 50
+
+
+@dataclass(frozen=True)
+class AboutImageConst:
+    """Константы для модели AboutImage"""
+
+    MAX_LENGTH_TITLE: int = 25

@@ -19,7 +19,6 @@ class UserFieldsMixin(models.Model):
             ),
             validate_username,
         ),
-        blank=True,
     )
     last_name = models.CharField(
         verbose_name='Фамилия',
@@ -31,7 +30,6 @@ class UserFieldsMixin(models.Model):
             ),
             validate_username,
         ),
-        blank=True,
     )
     middle_name = models.CharField(
         verbose_name='Отчество',
@@ -50,7 +48,6 @@ class UserFieldsMixin(models.Model):
         validators=(validate_international_phonenumber,),
         max_length=16,  # + и до 15 цифр
         unique=True,
-        blank=True,
     )
     email = models.EmailField(
         verbose_name='Емайл',
@@ -67,7 +64,6 @@ class UserFieldsMixin(models.Model):
             ),
             validate_username,
         ),
-        blank=True,
     )
 
     class Meta:

@@ -77,6 +77,7 @@ INSTALLED_APPS = [
     'backend.apps.BackendConfig',
     'mdeditor',
     'phonenumber_field',
+    'django_filters',
 ]
 
 MIDDLEWARE = [
@@ -185,6 +186,7 @@ FAMILY_IMAGES_FOLDER = 'family/'
 DOCUMENT_IMAGES_FOLDER = 'document_images/'
 DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
 REPORTS_FOLDER = 'reports/'
+VK_VIDEO_THUMBNAILS_FOLDER = 'vk_video_thumbnails/'
 
 TEST_RUNNER = '.tests.PytestTestRunner'
 ABOUT_LARGE_IMAGE_FOLDER = 'about_image/'
@@ -239,3 +241,7 @@ DEFAULT_FROM_EMAIL = env_settings.default_from_email
 ADMIN_EMAIL = env_settings.admin_email
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+REST_FRAMEWORK = {
+    'DEFAULT_FILTER_BACKENDS': ('django_filters.rest_framework.DjangoFilterBackend',),
+}
