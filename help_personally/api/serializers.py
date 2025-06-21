@@ -13,6 +13,7 @@ from backend.models import (
     MDContent,
     BlogComment,
     SocialLink,
+    Question,
     FamilyCardComments,
     FamilyRequest,
     HelpedOffline,
@@ -269,6 +270,25 @@ class SocialLinkSerializer(serializers.ModelSerializer):
     class Meta:
         model = SocialLink
         fields = ('label', 'link', 'icon', 'slug')
+
+
+class QuestionSerializer(serializers.ModelSerializer):
+    """
+    Сериализатор для вопросов пользователей.
+    """
+
+    class Meta:
+        model = Question
+        fields = (
+            'first_name',
+            'last_name',
+            'middle_name',
+            'phone',
+            'email',
+            'city',
+            'question',
+            'accept_confidential_policy',
+        )
 
 
 class FamilyRequestResultSerializer(serializers.ModelSerializer):

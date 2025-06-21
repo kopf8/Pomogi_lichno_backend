@@ -20,6 +20,7 @@ from .abstracts.comments import AbstractComment
 from .md_content import MDContent
 from .blog_comments import BlogComment
 from .social_link import SocialLink
+from .question import Question
 from .family_card_comments import FamilyCardComments
 from .helped_offline import HelpedOffline
 from .vk_video_link import VkVideoLink
@@ -48,6 +49,7 @@ __all__ = (
     'MDContent',
     'BlogComment',
     'SocialLink',
+    'Question',
     'FamilyCardComments',
     'HelpedOffline',
     'VkVideoLink',

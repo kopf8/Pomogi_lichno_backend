@@ -24,6 +24,7 @@ from backend.models import (
     FamilyApplication,
     BlogComment,
     SocialLink,
+    Question,
     FamilyCardComments,
     FamilyRequest,
     MDContent,
@@ -48,6 +49,7 @@ from .serializers import (
     MDContentSerializer,
     BlogCommentSerializer,
     SocialLinkSerializer,
+    QuestionSerializer,
     FamilyCommentsSerializer,
     FamilyRequestResultSerializer,
     HelpedOfflineSerializer,
@@ -302,6 +304,14 @@ class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = SocialLink.objects.all()
     serializer_class = SocialLinkSerializer
     lookup_field = 'slug'
+
+
+class QuestionViewSet(viewsets.ModelViewSet):
+    """ViewSet для того чтобы пользователь мог задавать свои вопросы."""
+
+    queryset = Question.objects.all()
+    serializer_class = QuestionSerializer
+    http_method_names = ['post']
 
 
 class FamilyCommentsViewSet(viewsets.ReadOnlyModelViewSet):

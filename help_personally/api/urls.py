@@ -15,6 +15,7 @@ from .views import (
     MDContentViewSet,
     BlogCommentViewSet,
     SocialLinkViewSet,
+    QuestionViewSet,
     FamilyRequestResultViewSet,
     PhotoReportViewSet,
     HelpedOfflineViewSet,
@@ -22,6 +23,10 @@ from .views import (
 )
 
 router_v1 = DefaultRouter()
+router_v1.register(
+    r'question_application', QuestionViewSet, basename='question_application'
+)
+router_v1.register(r'requisites', RequisitesViewSet, basename='requisites')
 router_v1.register(r'org_requisites', RequisitesViewSet, basename='org_requisites')
 router_v1.register(r'contacts', ContactsViewSet, basename='contacts')
 router_v1.register(r'document', DocumentViewSet, basename='document')

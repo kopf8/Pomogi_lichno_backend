@@ -24,6 +24,7 @@ from .models import (
     MDContent,
     BlogComment,
     SocialLink,
+    Question,
     FamilyCardComments,
     HelpedOffline,
     VkVideoLink,
@@ -411,6 +412,19 @@ class SocialLinkAdmin(admin.ModelAdmin):
         'label',
         'link',
         'icon',
+    )
+
+
+@admin.register(Question)
+class QuestionAdmin(admin.ModelAdmin):
+    list_display = (
+        'first_name',
+        'last_name',
+        'phone',
+        'email',
+        'city',
+        'question',
+        'accept_confidential_policy',
     )
 
 
