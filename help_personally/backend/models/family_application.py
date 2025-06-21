@@ -1,9 +1,9 @@
 """Модель заявки семьи."""
 
-from django.db import models  # type:ignore
+from django.db import models
 
 from django.core.validators import (
-    MaxLengthValidator,  # type:ignore
+    MaxLengthValidator,
 )
 
 from backend.validators import validate_address

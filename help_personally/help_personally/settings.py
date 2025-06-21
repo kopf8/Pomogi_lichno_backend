@@ -15,18 +15,17 @@ import os
 from pathlib import Path
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from django.core.management.utils import get_random_secret_key
 
 from .mdeditor_conf import MDEDITOR_SETTINGS
 
 
 class EnvSettings(BaseSettings):
-    secret_key: SecretStr = (
-        'django-insecure-qdec!a_u**@0h*59#a7!h++@dmu@(wy3s-m^+46laoy8%e-079'
-    )
+    secret_key: SecretStr | None = get_random_secret_key()
     db_host: str | None = '127.0.0.1'
     db_user: str | None = 'my_user'
-    db_pass: SecretStr = 'super_secret_password'
-    debug: bool = 'True'
+    db_pass: SecretStr | None = get_random_secret_key()
+    debug: bool | None = True
     allowed_hosts: list[str] = ['127.0.0.1', 'localhost']
     csrf_trusted_origins: list[str] = []
 
@@ -56,7 +55,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 # from django.core.management.utils import get_random_secret_key
 # print(get_random_secret_key())
-SECRET_KEY = env_settings.secret_key.get_secret_value()
+if env_settings.secret_key:
+    SECRET_KEY = env_settings.secret_key.get_secret_value()
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = bool(env_settings.debug)

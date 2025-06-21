@@ -1,9 +1,9 @@
 """Валидаторы."""
 
-import re  # type:ignore
+import re
 from urllib.parse import urlparse
 
-from django.core.exceptions import ValidationError  # type:ignore
+from django.core.exceptions import ValidationError
 from django.core.validators import URLValidator
 
 from .constants import (
@@ -177,14 +177,15 @@ def validate_coordinates(value: str):
         lon = float(lon_str.strip())
         lat = float(lat_str.strip())
         if not (
-                CoordinateConstants.LONGITUDE_MIN <= lon
-                <= CoordinateConstants.LONGITUDE_MAX
-                and CoordinateConstants.LATITUDE_MIN <= lat
-                <= CoordinateConstants.LATITUDE_MAX):
+            CoordinateConstants.LONGITUDE_MIN
+            <= lon
+            <= CoordinateConstants.LONGITUDE_MAX
+            and CoordinateConstants.LATITUDE_MIN
+            <= lat
+            <= CoordinateConstants.LATITUDE_MAX
+        ):
             raise ValidationError(
                 'Координаты выходят за допустимые пределы широты и долготы.'
             )
     except ValueError:
-        raise ValidationError(
-            'Некорректный формат координат.'
-        ) from None
+        raise ValidationError('Некорректный формат координат.') from None

@@ -1,7 +1,7 @@
 """Модель для заявки волонтёра."""
 
-from django.db import models  # type:ignore
-from django.core.validators import MaxLengthValidator  # type:ignore
+from django.db import models
+from django.core.validators import MaxLengthValidator
 from django.conf import settings
 
 from backend.validators import validate_username

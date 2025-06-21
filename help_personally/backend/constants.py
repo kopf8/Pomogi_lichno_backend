@@ -39,10 +39,10 @@ FAMILY_NEWS_MAX_LENGTH: int = 2_500
 class DomainNames:
     """Доменные имена."""
 
-    TELEGRAM: tuple[str] = ('t.me', 'telegram')
-    VK: tuple[str] = ('vk.com', 'ВКонтакте')
-    YOUTUBE: tuple[str] = ('youtube.com', 'YouTube')
-    OK: tuple[str] = ('ok.ru', 'Одноклассники')
+    TELEGRAM: tuple[str, str] = ('t.me', 'telegram')
+    VK: tuple[str, str] = ('vk.com', 'ВКонтакте')
+    YOUTUBE: tuple[str, str] = ('youtube.com', 'YouTube')
+    OK: tuple[str, str] = ('ok.ru', 'Одноклассники')
 
 
 @dataclass(frozen=True)

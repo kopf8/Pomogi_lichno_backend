@@ -1,7 +1,7 @@
 """Миксин с полями пользователей."""
 
-from django.db import models  # type:ignore
-from django.core.validators import MaxLengthValidator  # type:ignore
+from django.db import models
+from django.core.validators import MaxLengthValidator
 from phonenumber_field.validators import validate_international_phonenumber
 
 from backend.constants import NAME_MAX_LENGTH

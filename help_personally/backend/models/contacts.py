@@ -96,7 +96,7 @@ class Contacts(models.Model):
                     except ValidationError as error:
                         item_errors.append(str(error))
             if item_errors:
-                errors['details'] = item_errors
+                errors['details'] = str(item_errors)
 
         # Проверка url
         if self.contact_type == 'link':

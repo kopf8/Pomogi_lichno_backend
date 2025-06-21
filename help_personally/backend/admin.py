@@ -64,7 +64,7 @@ class GalleryImageInline(admin.TabularInline):
             )
         return '–'
 
-    image_preview.short_description = 'Текущее фото'
+    image_preview.short_description = 'Текущее фото'  # type:ignore
 
 
 @admin.register(Gallery)
@@ -121,7 +121,7 @@ class ReportsAdmin(admin.ModelAdmin):
             return f'{obj.file_size // 1024} KB'
         return '-'
 
-    file_size_display.short_description = 'Размер файла'
+    file_size_display.short_description = 'Размер файла'  # type:ignore
 
     def pdf_link(self, obj):
         if obj.pdf_file:
@@ -130,7 +130,7 @@ class ReportsAdmin(admin.ModelAdmin):
             )
         return '-'
 
-    pdf_link.short_description = 'Ссылка на файл'
+    pdf_link.short_description = 'Ссылка на файл'  # type:ignore
 
 
 @admin.register(Requisites)
@@ -207,7 +207,7 @@ class FamilyImageInline(admin.TabularInline):
             return mark_safe(f'<img src="{obj.image.url}" style="max-height:200px;" />')
         return '–'
 
-    image_preview.short_description = 'Текущее фото'
+    image_preview.short_description = 'Текущее фото'  # type:ignore
 
 
 @admin.register(FamilyCard)
@@ -287,7 +287,7 @@ class RequestImageInline(admin.TabularInline):
             return mark_safe(f'<img src="{obj.image.url}" style="max-height:200px;" />')
         return '–'
 
-    image_preview.short_description = 'Текущее фото'
+    image_preview.short_description = 'Текущее фото'  # type:ignore
 
 
 @admin.register(FamilyRequest)

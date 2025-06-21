@@ -1,6 +1,6 @@
 """Модель для фотографий завершения сбора средств."""
 
-from django.db import models  # type:ignore
+from django.db import models
 from django.conf import settings
 
 from .family_request import FamilyRequest

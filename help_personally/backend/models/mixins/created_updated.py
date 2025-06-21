@@ -1,6 +1,6 @@
 """Миксин с полями времени создания и изменения."""
 
-from django.db import models  # type:ignore
+from django.db import models
 
 
 class CreatedUpdatedMixin(models.Model):

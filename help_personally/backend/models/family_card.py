@@ -1,8 +1,8 @@
 """Модель карточки семьи."""
 
-from django.db import models  # type:ignore
+from django.db import models
 from django.core.validators import (
-    MaxLengthValidator,  # type:ignore
+    MaxLengthValidator,
 )
 from mdeditor.fields import MDTextField
 

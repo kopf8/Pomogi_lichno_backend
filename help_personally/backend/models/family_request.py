@@ -1,9 +1,9 @@
 """Модель проекта сбора средств для семьи."""
 
-from django.db import models  # type:ignore
-from django.core.validators import MinValueValidator  # type: ignore
+from django.db import models
+from django.core.validators import MinValueValidator
 from django.core.validators import (
-    MaxLengthValidator,  # type:ignore
+    MaxLengthValidator,
 )
 from mdeditor.fields import MDTextField
 

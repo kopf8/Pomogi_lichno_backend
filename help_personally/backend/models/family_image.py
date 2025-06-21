@@ -1,6 +1,6 @@
 """Модель для фотографий семьи."""
 
-from django.db import models  # type:ignore
+from django.db import models
 from django.conf import settings
 
 from .family_card import FamilyCard
