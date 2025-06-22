@@ -4,4 +4,5 @@ pytest_plugins = [
     'tests.fixtures.contacts_fixtures',
     'tests.fixtures.gallery_fixtures',
     'tests.fixtures.api_fixtures',
+    'tests.fixtures.question_fixtures',
 ]
