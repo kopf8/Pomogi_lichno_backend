@@ -17,6 +17,7 @@ from backend.models import (
     FamilyCardComments,
     FamilyRequest,
     HelpedOffline,
+    VkVideoLink,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -350,3 +351,11 @@ class FamilyApplicationInListSerializer(serializers.ModelSerializer):
     def get_full_name(self, obj):
         middle_initial = f'{obj.middle_name[0]}.' if obj.middle_name else ''
         return f'{obj.first_name} {obj.last_name} {middle_initial}'.strip()
+
+
+class VkVideoLinkSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели VkVideoLink."""
+
+    class Meta:
+        model = VkVideoLink
+        fields = ('title', 'link', 'order', 'uploaded_at', 'count', 'thumbnail_preview')
