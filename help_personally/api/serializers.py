@@ -354,6 +354,8 @@ class FamilyApplicationInListSerializer(serializers.ModelSerializer):
 
 
 class VkVideoLinkSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели VkVideoLink."""
+
     class Meta:
         model = VkVideoLink
         fields = ('title', 'link', 'order', 'uploaded_at', 'count', 'thumbnail_preview')

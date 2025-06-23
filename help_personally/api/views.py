@@ -436,5 +436,7 @@ class FamilyApplicationsListViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class VkVideoLinkViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для модели VkVideoLink."""
+
     queryset = VkVideoLink.objects.all()
     serializer_class = VkVideoLinkSerializer
