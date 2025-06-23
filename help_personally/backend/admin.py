@@ -444,19 +444,23 @@ class HelpedOfflineAdmin(admin.ModelAdmin):
 
 @admin.register(VkVideoLink)
 class VkVideoLinkAdmin(admin.ModelAdmin):
-    list_display = ('title', 'link', 'order', 'count', 'uploaded_at')
-    fields = (
-        'title',
-        'link',
-        'order',
-        'uploaded_at',
-        'thumbnail_preview',
-        'count',
+    list_display = ('title', 'link', 'order', 'count', 'uploaded_at', 'get_image')
+    readonly_fields = (
+        'get_image',
         'created_at',
         'updated_at',
+        'count',
     )
-    readonly_fields = ('created_at', 'updated_at', 'count')
     ordering = (
         'order',
         '-updated_at',
     )
+
+    def get_image(self, obj):
+        if obj.thumbnail_preview:
+            return mark_safe(
+                f'<img src="{obj.thumbnail_preview.url}" style="max-height:100px;" />'
+            )
+        return '–'
+
+    get_image.short_description = 'Первый кадр(превью)'  # type:ignore
