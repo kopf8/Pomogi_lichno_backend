@@ -18,6 +18,7 @@ from backend.models import (
     FamilyRequest,
     HelpedOffline,
     VkVideoLink,
+    FrequentQuestion,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -359,3 +360,10 @@ class VkVideoLinkSerializer(serializers.ModelSerializer):
     class Meta:
         model = VkVideoLink
         fields = ('title', 'link', 'order', 'uploaded_at', 'count', 'thumbnail_preview')
+
+class FaqSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели FrequentQuestion."""
+
+    class Meta:
+        model = FrequentQuestion
+        fields = ('id', 'question', 'answer',)

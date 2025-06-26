@@ -30,6 +30,7 @@ from backend.models import (
     MDContent,
     HelpedOffline,
     VkVideoLink,
+    FrequentQuestion,
 )
 
 from .constants import EmailConstants, SupportUsGalleryConstants
@@ -56,6 +57,7 @@ from .serializers import (
     HelpedOfflineSerializer,
     FamilyApplicationInListSerializer,
     VkVideoLinkSerializer,
+    FaqSerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -447,3 +449,10 @@ class VkVideoLinkViewSet(viewsets.ReadOnlyModelViewSet):
         queryset = self.get_queryset()[:4]
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
+
+
+class FaqViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для блока "Часто задаваемые вопросы" (только чтение)."""
+
+    queryset = FrequentQuestion.objects.all()
+    serializer_class = FaqSerializer
