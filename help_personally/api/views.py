@@ -440,3 +440,10 @@ class VkVideoLinkViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = VkVideoLink.objects.all()
     serializer_class = VkVideoLinkSerializer
+
+    @action(detail=False, methods=['get'], url_path='latest')
+    def get_all_videos(self, request):
+        """video_report/latest возвращает все видео."""
+        queryset = self.get_queryset()[:4]
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
