@@ -12,10 +12,18 @@ class Command(BaseCommand):
         parser.add_argument(
             '--amount', type=int, help='The number of string that should be created.'
         )
+        parser.add_argument(
+            '--drop',
+            action='store_true',
+            help='Delete all objects in table before upload new.',
+        )
 
     def handle(self, *args, **kwargs):
         count = 0
         amount = kwargs['amount'] if kwargs['amount'] else 0
+        if kwargs['drop']:
+            rows = VkVideoLink.objects.all().delete()
+            print('Удалено', rows[0], 'записей')
         with open(
             f'{BASE_DIR}/data/vk_videos.csv',
         ) as file1:
