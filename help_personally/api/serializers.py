@@ -366,4 +366,4 @@ class FaqSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = FrequentQuestion
-        fields = ('id', 'question', 'answer',)
+        fields = ('id', 'slug', 'question', 'answer',)

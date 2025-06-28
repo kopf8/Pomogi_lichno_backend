@@ -456,3 +456,5 @@ class FaqViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = FrequentQuestion.objects.all()
     serializer_class = FaqSerializer
+    filter_backends = (DjangoFilterBackend,)
+    filterset_fields = ('slug',)
