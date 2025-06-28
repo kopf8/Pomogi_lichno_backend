@@ -1,5 +1,6 @@
 """Константы."""
 
+from drf_yasg import openapi
 from dataclasses import dataclass
 
 GALLERY_DEFAULT_LIMIT: int = 6
@@ -42,3 +43,31 @@ class FamilyApplicationsListConstants:
 
     DEFAULT_LIMIT: int = 10
     MAX_LIMIT: int = 100
+
+
+header_schema = openapi.Schema(
+    type=openapi.TYPE_OBJECT,
+    properties={
+        'Vary': openapi.Schema(
+            type=openapi.TYPE_STRING, description='string', default='Accept, Cookie'
+        ),
+        'Allow': openapi.Schema(
+            type=openapi.TYPE_STRING, description='string', default='POST, OPTIONS'
+        ),
+        'X-Frame-Options': openapi.Schema(
+            type=openapi.TYPE_STRING, description='string', default='SAMEORIGIN'
+        ),
+        'Content-Length': openapi.Schema(
+            type=openapi.TYPE_STRING, description='string', default='0'
+        ),
+        'X-Content-Type-Options': openapi.Schema(
+            type=openapi.TYPE_STRING, description='string', default='nosniff'
+        ),
+        'Referrer-Policy': openapi.Schema(
+            type=openapi.TYPE_STRING, description='string', default='same-origin'
+        ),
+        'Cross-Origin-Opener-Policy': openapi.Schema(
+            type=openapi.TYPE_STRING, description='string', default='same-origin'
+        ),
+    },
+)

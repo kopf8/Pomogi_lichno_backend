@@ -33,7 +33,7 @@ from backend.models import (
     FrequentQuestion,
 )
 
-from .constants import EmailConstants, SupportUsGalleryConstants
+from .constants import EmailConstants, SupportUsGalleryConstants, header_schema
 
 from .serializers import (
     RequisitesSerializer,
@@ -175,6 +175,14 @@ class VolunteerApplicationViewSet(CreateModelMixin, GenericViewSet):
     queryset = VolunteerApplication.objects.all()
     serializer_class = VolunteerApplicationSerializer
 
+    @swagger_auto_schema(
+        operation_description=(
+            'Создаёт новую заявку волонтёра. '
+            'Отправляет письма-уведомления пользователю и администратору. '
+            'Возвращает код 201 и headers.'
+        ),
+        responses={201: header_schema},
+    )
     def create(self, request, *args, **kwargs):
         """
         Создаёт новую заявку волонтёра.
@@ -186,7 +194,7 @@ class VolunteerApplicationViewSet(CreateModelMixin, GenericViewSet):
             **kwargs: Дополнительные именованные аргументы.
 
         Returns:
-            Response: Ответ с данными созданной заявки.
+            Response: {201: headers}.
         """
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -233,6 +241,14 @@ class FamilyApplicationViewSet(CreateModelMixin, GenericViewSet):
     queryset = FamilyApplication.objects.all()
     serializer_class = FamilyApplicationSerializer
 
+    @swagger_auto_schema(
+        operation_description=(
+            'Создаёт новую заявку на получение помощи. '
+            'Отправляет письма-уведомления пользователю и администратору. '
+            'Возвращает код 201 и headers.'
+        ),
+        responses={201: header_schema},
+    )
     def create(self, request, *args, **kwargs):
         """
         Создаёт новую заявку на получение помощи.
@@ -244,7 +260,7 @@ class FamilyApplicationViewSet(CreateModelMixin, GenericViewSet):
             **kwargs: Дополнительные именованные аргументы.
 
         Returns:
-            Response: Ответ с данными созданной заявки.
+            Response: {201: headers}.
         """
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
