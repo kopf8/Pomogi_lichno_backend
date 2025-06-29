@@ -73,7 +73,6 @@ router_v1.register(
 router_v1.register(r'video_report', VkVideoLinkViewSet, basename='video_report')
 
 router_v1.register(r'faq', FaqViewSet, basename='faq')
-# router_v1.register(r'help_personally',..., basename='help_personally')
 router_v1.register(r'need_help_too', NeedHelpTooViewSet, basename='need_help_too')
 
 urlpatterns = [
