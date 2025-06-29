@@ -22,6 +22,7 @@ from .views import (
     FamilyApplicationsListViewSet,
     VkVideoLinkViewSet,
     FaqViewSet,
+    PersonallyHelpViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -70,7 +71,9 @@ router_v1.register(
     basename='family_applications_list',
 )
 router_v1.register(r'video_report', VkVideoLinkViewSet, basename='video_report')
-
+router_v1.register(
+    r'help_personally', PersonallyHelpViewSet, basename='help_personally'
+)
 router_v1.register(r'faq', FaqViewSet, basename='faq')
 
 urlpatterns = [

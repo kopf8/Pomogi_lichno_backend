@@ -19,6 +19,7 @@ from backend.models import (
     HelpedOffline,
     VkVideoLink,
     FrequentQuestion,
+    HelpPersonally,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -361,9 +362,33 @@ class VkVideoLinkSerializer(serializers.ModelSerializer):
         model = VkVideoLink
         fields = ('title', 'link', 'order', 'uploaded_at', 'count', 'thumbnail_preview')
 
+
 class FaqSerializer(serializers.ModelSerializer):
     """Сериализатор для модели FrequentQuestion."""
 
     class Meta:
         model = FrequentQuestion
-        fields = ('id', 'slug', 'question', 'answer',)
+        fields = (
+            'id',
+            'slug',
+            'question',
+            'answer',
+        )
+
+
+class HelpPersonallySerializer(serializers.ModelSerializer):
+    """Сериализатор заявки персональной помощи."""
+
+    class Meta:
+        model = HelpPersonally
+        fields = (
+            'id',
+            'first_name',
+            'middle_name',
+            'last_name',
+            'phone',
+            'email',
+            'city',
+            'family',
+            'description_help',
+        )

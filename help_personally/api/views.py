@@ -31,6 +31,7 @@ from backend.models import (
     HelpedOffline,
     VkVideoLink,
     FrequentQuestion,
+    HelpPersonally,
 )
 
 from .constants import EmailConstants, SupportUsGalleryConstants, header_schema
@@ -58,6 +59,7 @@ from .serializers import (
     FamilyApplicationInListSerializer,
     VkVideoLinkSerializer,
     FaqSerializer,
+    HelpPersonallySerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -474,3 +476,9 @@ class FaqViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = FaqSerializer
     filter_backends = (DjangoFilterBackend,)
     filterset_fields = ('slug',)
+
+
+class PersonallyHelpViewSet(viewsets.ModelViewSet):
+    queryset = HelpPersonally.objects.all()
+    serializer_class = HelpPersonallySerializer
+    http_method_names = ['post']

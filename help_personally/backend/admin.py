@@ -28,6 +28,7 @@ from .models import (
     FamilyCardComments,
     HelpedOffline,
     VkVideoLink,
+    HelpPersonally,
 )
 
 
@@ -464,3 +465,23 @@ class VkVideoLinkAdmin(admin.ModelAdmin):
         return '–'
 
     get_image.short_description = 'Первый кадр(превью)'  # type:ignore
+
+
+@admin.register(HelpPersonally)
+class HelpPersonallyAdmin(admin.ModelAdmin):
+    list_display = (
+        'first_name',
+        'last_name',
+        'phone',
+        'email',
+        'city',
+        'family',
+        'description_help',
+        'accept_confidential_policy',
+        'created_at',
+    )
+    readonly_fields = (
+        'created_at',
+        'updated_at',
+    )
+    ordering = ('-created_at',)
