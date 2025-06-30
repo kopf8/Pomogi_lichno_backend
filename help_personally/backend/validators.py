@@ -22,7 +22,7 @@ def validate_username(username):
         raise ValidationError(
             f'Длина имени не должна превышать {NAME_MAX_LENGTH} символов.'
         )
-    if not re.fullmatch(r'^[\w.-—–\s]+$', username):
+    if not re.fullmatch(r'^[\w.\-\u2013\u2014\s]+$', username):
         raise ValidationError('Имя содержит недопустимые символы.')
     return username
 

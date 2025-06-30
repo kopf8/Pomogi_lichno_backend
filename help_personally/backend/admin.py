@@ -70,6 +70,7 @@ class GalleryImageInline(admin.TabularInline):
 @admin.register(Gallery)
 class GalleryAdmin(admin.ModelAdmin):
     list_display = (
+        'id',
         'title',
         'description',
     )
