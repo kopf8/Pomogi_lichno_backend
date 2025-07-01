@@ -31,9 +31,15 @@ from backend.models import (
     HelpedOffline,
     VkVideoLink,
     FrequentQuestion,
+    FamilyCard,
 )
 
-from .constants import EmailConstants, SupportUsGalleryConstants, header_schema
+from .constants import (
+    EmailConstants,
+    SupportUsGalleryConstants,
+    header_schema,
+    NEED_HELP_TOO_SLICE,
+)
 
 from .serializers import (
     RequisitesSerializer,
@@ -58,6 +64,7 @@ from .serializers import (
     FamilyApplicationInListSerializer,
     VkVideoLinkSerializer,
     FaqSerializer,
+    NeedHelpTooSerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -474,3 +481,22 @@ class FaqViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = FaqSerializer
     filter_backends = (DjangoFilterBackend,)
     filterset_fields = ('slug',)
+
+
+class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для блока 'Им тоже нужна помощь'.
+
+    Показывает 10 семей, сортируя по статусу сборов:
+    - сборы только начались.
+    - сборы в процессе.
+    """
+
+    serializer_class = NeedHelpTooSerializer
+
+    def get_queryset(self):
+        return FamilyCard.objects.filter(
+            requests__status__in=[
+                FamilyRequest.Status.NEW,
+                FamilyRequest.Status.PROCESSING,
+            ],
+        )[:NEED_HELP_TOO_SLICE]

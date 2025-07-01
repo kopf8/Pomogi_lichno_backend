@@ -19,6 +19,7 @@ from backend.models import (
     HelpedOffline,
     VkVideoLink,
     FrequentQuestion,
+    FamilyCard,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -374,3 +375,19 @@ class FaqSerializer(serializers.ModelSerializer):
             'question',
             'answer',
         )
+
+
+class NeedHelpTooSerializer(serializers.ModelSerializer):
+    """Сериализатор для блока 'Им тоже нужна помощь'."""
+
+    image = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FamilyCard
+        fields = ('id', 'family_name', 'image')
+
+    def get_image(self, obj):
+        """Достаем изображение семьи."""
+        family_image = obj.images.order_by('order').first()
+        request = self.context.get('request')
+        return request.build_absolute_uri(family_image.image.url)
