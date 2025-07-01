@@ -484,6 +484,13 @@ class FaqViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для блока 'Им тоже нужна помощь'.
+
+    Показывает 10 семей, сортируя по статусу сборов:
+    - сборы только начались.
+    - сборы в процессе.
+    """
+
     serializer_class = NeedHelpTooSerializer
 
     def get_queryset(self):
