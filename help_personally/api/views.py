@@ -479,5 +479,12 @@ class FaqViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = FamilyCard.objects.all()[:10]
     serializer_class = NeedHelpTooSerializer
+
+    def get_queryset(self):
+        return FamilyCard.objects.filter(
+            requests__status__in=[
+                FamilyRequest.Status.NEW,
+                FamilyRequest.Status.PROCESSING,
+            ],
+        )
