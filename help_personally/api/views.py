@@ -34,7 +34,12 @@ from backend.models import (
     FamilyCard,
 )
 
-from .constants import EmailConstants, SupportUsGalleryConstants, header_schema
+from .constants import (
+    EmailConstants,
+    SupportUsGalleryConstants,
+    header_schema,
+    NEED_HELP_TOO_SLICE,
+)
 
 from .serializers import (
     RequisitesSerializer,
@@ -487,4 +492,4 @@ class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
                 FamilyRequest.Status.NEW,
                 FamilyRequest.Status.PROCESSING,
             ],
-        )
+        )[:NEED_HELP_TOO_SLICE]
