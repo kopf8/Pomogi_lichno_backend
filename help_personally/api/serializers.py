@@ -256,6 +256,7 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'address',
             'situation',
             'status',
+            'accept_confidential_policy',
         )
 
 

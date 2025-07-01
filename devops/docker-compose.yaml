@@ -1,18 +1,18 @@
 services:
-  backend-demo-api:
+  backend-test:
     image: pl.rassokha.pro:5050/pomogilichno/backend:${VERSION}
-    container_name: backend-demo-api
+    container_name: backend-test
     volumes:
-      - staticfiles-demo:/app/help_personally/static
-      - uploads-demo:/app/help_personally/uploads
-      - database-demo:/app/help_personally/database
+      - staticfiles-test:/app/help_personally/static
+      - uploads-test:/app/help_personally/uploads
+      - database-test:/app/help_personally/database
     environment:
       - VERSION=$VERSION
       - GITHUB_ACTOR=$GITHUB_ACTOR
       - GITHUB_REF_NAME=$GITHUB_REF_NAME
       - GITHUB_COMMIT_SHA=$GITHUB_COMMIT_SHA
     env_file:
-        - ".env.develop"
+        - ".env.test"
     networks:
       pomogilichno:
     restart: always
@@ -26,14 +26,15 @@ services:
       - uploads-dev:/var/www/develop/media:ro
       - staticfiles-prod:/var/www/prod/static:ro
       - uploads-prod:/var/www/prod/media:ro
-      - staticfiles-demo:/var/www/demo/static:ro
-      - uploads-demo:/var/www/demo/media:ro
+      - staticfiles-test:/var/www/test/static:ro
+      - uploads-test:/var/www/test/media:ro
     ports:
       - 80:80 # redirect to https
-      - 443:443 # instance from main branch
-      - 8000:8000 # instance from develop branch
-      - 8001:8001 # instance from develop branch
-      - 3000:3000 # Frontned develop instance
+      - 443:443 # frontend instance from main branch
+      - 3000:3000 # frontend instance from develop branch
+      - 3001:3001 # frontend instance from test branch
+      - 8000:8000 # backend instance from develop branch
+      - 8001:8001 # backend instance from test branch
     networks:
       pomogilichno:
     restart: always
@@ -129,23 +130,23 @@ volumes:
       device: "/mnt/docker_data/prod/backend/database"
       o: bind
 
-  staticfiles-demo:
+  staticfiles-test:
     driver: local
     driver_opts:
       type: none
-      device: "/mnt/docker_data/demo/backend/staticfiles"
+      device: "/mnt/docker_data/test/backend/staticfiles"
       o: bind
 
-  uploads-demo:
+  uploads-test:
     driver: local
     driver_opts:
       type: none
-      device: "/mnt/docker_data/demo/backend/uploads"
+      device: "/mnt/docker_data/test/backend/uploads"
       o: bind
 
-  database-demo:
+  database-test:
     driver: local
     driver_opts:
       type: none
-      device: "/mnt/docker_data/demo/backend/database"
+      device: "/mnt/docker_data/test/backend/database"
       o: bind
