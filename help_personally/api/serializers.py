@@ -255,6 +255,7 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'address',
             'situation',
             'status',
+            'accept_confidential_policy',
         )
 
 
@@ -361,9 +362,15 @@ class VkVideoLinkSerializer(serializers.ModelSerializer):
         model = VkVideoLink
         fields = ('title', 'link', 'order', 'uploaded_at', 'count', 'thumbnail_preview')
 
+
 class FaqSerializer(serializers.ModelSerializer):
     """Сериализатор для модели FrequentQuestion."""
 
     class Meta:
         model = FrequentQuestion
-        fields = ('id', 'slug', 'question', 'answer',)
+        fields = (
+            'id',
+            'slug',
+            'question',
+            'answer',
+        )
