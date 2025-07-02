@@ -71,6 +71,8 @@ router_v1.register(
 )
 router_v1.register(r'video_report', VkVideoLinkViewSet, basename='video_report')
 
+router_v1.register(r'helped_online', HelpedOfflineViewSet, basename='helped-online')
+
 urlpatterns = [
     path('v1/', include(router_v1.urls)),
 ]
