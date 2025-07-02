@@ -23,6 +23,7 @@ from .views import (
     VkVideoLinkViewSet,
     FaqViewSet,
     PersonallyHelpViewSet,
+    NeedHelpTooViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -75,6 +76,9 @@ router_v1.register(
     r'help_personally', PersonallyHelpViewSet, basename='help_personally'
 )
 router_v1.register(r'faq', FaqViewSet, basename='faq')
+router_v1.register(
+    r'they_need_help_too', NeedHelpTooViewSet, basename='they_need_help_too'
+)
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),

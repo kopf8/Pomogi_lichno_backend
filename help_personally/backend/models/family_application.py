@@ -57,18 +57,15 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
             ),
             validate_address,
         ),
-        blank=True,
     )
-    situation = models.CharField(
+    situation = models.TextField(
         verbose_name='Ситуация',
-        max_length=LONG_TEXT_MAX_LENGTH,
         validators=(
             MaxLengthValidator(
-                TEXT_MAX_LENGTH,
-                f'Длина описания не может быть больше {TEXT_MAX_LENGTH}.',
+                LONG_TEXT_MAX_LENGTH,
+                f'Длина описания не может быть больше {LONG_TEXT_MAX_LENGTH}.',
             ),
         ),
-        blank=True,
     )
     status = models.CharField(
         verbose_name='Статус',

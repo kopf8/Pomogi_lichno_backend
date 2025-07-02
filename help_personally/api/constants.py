@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 GALLERY_DEFAULT_LIMIT: int = 6
 GALLERY_MAX_LIMIT: int = 6
-
+NEED_HELP_TOO_SLICE: int = 10
 WHOM_WE_HELPED_DEFAULT_LIMIT: int = 20
 
 

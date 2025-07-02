@@ -32,9 +32,15 @@ from backend.models import (
     VkVideoLink,
     FrequentQuestion,
     HelpPersonally,
+    FamilyCard,
 )
 
-from .constants import EmailConstants, SupportUsGalleryConstants, header_schema
+from .constants import (
+    EmailConstants,
+    SupportUsGalleryConstants,
+    header_schema,
+    NEED_HELP_TOO_SLICE,
+)
 
 from .serializers import (
     RequisitesSerializer,
@@ -60,6 +66,7 @@ from .serializers import (
     VkVideoLinkSerializer,
     FaqSerializer,
     HelpPersonallySerializer,
+    NeedHelpTooSerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -437,11 +444,17 @@ class HelpedOfflineViewSet(viewsets.ViewSet):
     """Вьюсет для блока "Помогли офлайн".
 
     Предусмотрен только метод GET.
-    Выводит только последний объект (с актуальной информацией)."""
+    Выводит только последний объект (с актуальной информацией).
+    Если объект не найден, то выдает словарь с нулевыми значениями."""
 
     def list(self, request):
         queryset = HelpedOffline.objects.all().order_by('-updated_at').first()
         serializer = HelpedOfflineSerializer(queryset)
+        if queryset is None:
+            return Response([
+                {'count': 0, 'description': 'тонн продуктов передано'},
+                {'count': 0, 'description': 'семей получило помощь'},
+            ])
         return Response(serializer.data['stats'])
 
 
@@ -482,3 +495,22 @@ class PersonallyHelpViewSet(viewsets.ModelViewSet):
     queryset = HelpPersonally.objects.all()
     serializer_class = HelpPersonallySerializer
     http_method_names = ['post']
+
+
+class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для блока 'Им тоже нужна помощь'.
+
+    Показывает 10 семей, сортируя по статусу сборов:
+    - сборы только начались.
+    - сборы в процессе.
+    """
+
+    serializer_class = NeedHelpTooSerializer
+
+    def get_queryset(self):
+        return FamilyCard.objects.filter(
+            requests__status__in=[
+                FamilyRequest.Status.NEW,
+                FamilyRequest.Status.PROCESSING,
+            ],
+        )[:NEED_HELP_TOO_SLICE]

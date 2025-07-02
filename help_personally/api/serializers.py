@@ -20,6 +20,7 @@ from backend.models import (
     VkVideoLink,
     FrequentQuestion,
     HelpPersonally,
+    FamilyCard,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -256,6 +257,7 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'address',
             'situation',
             'status',
+            'accept_confidential_policy',
         )
 
 
@@ -392,3 +394,19 @@ class HelpPersonallySerializer(serializers.ModelSerializer):
             'family',
             'description_help',
         )
+
+
+class NeedHelpTooSerializer(serializers.ModelSerializer):
+    """Сериализатор для блока 'Им тоже нужна помощь'."""
+
+    image = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FamilyCard
+        fields = ('id', 'family_name', 'image')
+
+    def get_image(self, obj):
+        """Достаем изображение семьи."""
+        family_image = obj.images.order_by('order').first()
+        request = self.context.get('request')
+        return request.build_absolute_uri(family_image.image.url)
