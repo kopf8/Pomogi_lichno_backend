@@ -18,9 +18,13 @@ from backend.models import (
     FamilyRequest,
     HelpedOffline,
     VkVideoLink,
+    HelpedOnline,
+    Status,
 )
 from rest_framework import serializers
 from django.urls import reverse
+
+from backend.utils import HelpedOnlineHelper
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
@@ -359,3 +363,41 @@ class VkVideoLinkSerializer(serializers.ModelSerializer):
     class Meta:
         model = VkVideoLink
         fields = ('title', 'link', 'order', 'uploaded_at', 'count', 'thumbnail_preview')
+
+
+class HelpedOnlineSerialize(serializers.Serializer):
+    """Сериализатор для вывода информации в блоке "Помогли офлайн"."""
+
+    def to_representation(self, instance):
+        new_in_count = (
+            FamilyApplication.objects.filter(status=Status.NEW_IN).count()
+            if FamilyApplication.objects.exists()
+            else 0
+        )
+        completed_count = FamilyApplication.objects.filter(
+            status=Status.COMPLETED
+        ).count()
+        tons_donated = (
+            HelpedOnline.objects.first().tons_donated
+            if HelpedOnline.objects.exists()
+            else 0
+        )
+
+        return [
+            {
+                'count': new_in_count,
+                'description': HelpedOnlineHelper.get_applications_received(
+                    new_in_count
+                ),
+            },
+            {
+                'count': completed_count,
+                'description': HelpedOnlineHelper.get_applications_processed(
+                    completed_count
+                ),
+            },
+            {
+                'count': tons_donated,
+                'description': HelpedOnlineHelper.get_tons_text(tons_donated),
+            },
+        ]
