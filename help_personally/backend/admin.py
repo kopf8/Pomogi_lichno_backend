@@ -28,6 +28,7 @@ from .models import (
     FamilyCardComments,
     HelpedOffline,
     VkVideoLink,
+    HelpedOnline,
 )
 
 
@@ -464,3 +465,10 @@ class VkVideoLinkAdmin(admin.ModelAdmin):
         return '–'
 
     get_image.short_description = 'Первый кадр(превью)'  # type:ignore
+
+
+@admin.register(HelpedOnline)
+class HelpedOnlineAdmin(admin.ModelAdmin):
+    list_display = ('tons_donated',)
+    fields = ('tons_donated',)
+    ordering = ('-updated_at',)
