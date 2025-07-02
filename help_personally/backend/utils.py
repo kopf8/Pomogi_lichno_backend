@@ -1,11 +1,13 @@
 """Для хранения вспомогательных классов и функций проекта."""
 
+from backend.models import FamilyApplication
+
 
 class HelpedOnlineHelper:
     """Класс-помощник для модели HelpedOnline и блока "Помогли онлайн"."""
 
     @staticmethod
-    def _get_plural_text(number, form1, form2, form3):
+    def get_plural_text(number, form1, form2, form3):
         n = abs(number) % 100
         n1 = n % 10
         if 10 < n < 20:
@@ -19,18 +21,48 @@ class HelpedOnlineHelper:
     @classmethod
     def get_tons_text(cls, tons_count):
         return (
-            cls._get_plural_text(tons_count, 'тонна', 'тонны', 'тонн')
+            cls.get_plural_text(tons_count, 'тонна', 'тонны', 'тонн')
             + ' продуктов передано'
         )
 
     @classmethod
     def get_applications_received(cls, count):
-        return cls._get_plural_text(
+        return cls.get_plural_text(
             count, 'заявка получена', 'заявки получены', 'заявок получено'
         )
 
     @classmethod
     def get_applications_processed(cls, count):
-        return cls._get_plural_text(
+        return cls.get_plural_text(
             count, 'заявка обработана', 'заявки обработаны', 'заявок обработано'
         )
+
+    @classmethod
+    def get_statistics(cls):
+        from backend.models import Status, HelpedOnline
+
+        new_in_count = (
+            FamilyApplication.objects.filter(status=Status.NEW_IN).count()
+            if FamilyApplication.objects.exists()
+            else 0
+        )
+        completed_count = FamilyApplication.objects.filter(
+            status=Status.COMPLETED
+        ).count()
+        tons_donated = (
+            HelpedOnline.objects.first().tons_donated
+            if HelpedOnline.objects.exists()
+            else 0
+        )
+
+        return [
+            {
+                'count': new_in_count,
+                'description': cls.get_applications_received(new_in_count),
+            },
+            {
+                'count': completed_count,
+                'description': cls.get_applications_processed(completed_count),
+            },
+            {'count': tons_donated, 'description': cls.get_tons_text(tons_donated)},
+        ]
