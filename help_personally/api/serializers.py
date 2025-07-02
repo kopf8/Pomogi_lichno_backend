@@ -19,6 +19,7 @@ from backend.models import (
     HelpedOffline,
     VkVideoLink,
     FrequentQuestion,
+    HelpPersonally,
     FamilyCard,
 )
 from rest_framework import serializers
@@ -374,6 +375,24 @@ class FaqSerializer(serializers.ModelSerializer):
             'slug',
             'question',
             'answer',
+        )
+
+
+class HelpPersonallySerializer(serializers.ModelSerializer):
+    """Сериализатор заявки персональной помощи."""
+
+    class Meta:
+        model = HelpPersonally
+        fields = (
+            'id',
+            'first_name',
+            'middle_name',
+            'last_name',
+            'phone',
+            'email',
+            'city',
+            'family',
+            'description_help',
         )
 
 
