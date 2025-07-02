@@ -22,7 +22,7 @@ class HelpPersonally(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMix
 
     class Meta:
         verbose_name = 'Помочь лично'
-        verbose_name_plural = 'Помочь лично'
+        verbose_name_plural = 'Помочь - лично'
 
     def __str__(self):
         return self.family
