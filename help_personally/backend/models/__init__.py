@@ -25,6 +25,7 @@ from .family_card_comments import FamilyCardComments
 from .helped_offline import HelpedOffline
 from .vk_video_link import VkVideoLink
 from .helped_online import HelpedOnline
+from .family_application import Status
 
 
 __all__ = (
@@ -55,4 +56,5 @@ __all__ = (
     'HelpedOffline',
     'VkVideoLink',
     'HelpedOnline',
+    'Status',
 )
