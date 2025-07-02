@@ -56,6 +56,7 @@ from .serializers import (
     HelpedOfflineSerializer,
     FamilyApplicationInListSerializer,
     VkVideoLinkSerializer,
+    HelpedOnlineSerialize,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -440,3 +441,11 @@ class VkVideoLinkViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = VkVideoLink.objects.all()
     serializer_class = VkVideoLinkSerializer
+
+
+class HelpedOnlineViewSet(viewsets.ViewSet):
+    """ViewSet для получения статистики 'Помогли онлайн'."""
+
+    def list(self, request):
+        serializer = HelpedOnlineSerialize(instance={})
+        return Response(serializer.data)
