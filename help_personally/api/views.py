@@ -442,11 +442,17 @@ class HelpedOfflineViewSet(viewsets.ViewSet):
     """Вьюсет для блока "Помогли офлайн".
 
     Предусмотрен только метод GET.
-    Выводит только последний объект (с актуальной информацией)."""
+    Выводит только последний объект (с актуальной информацией).
+    Если объект не найден, то выдает словарь с нулевыми значениями."""
 
     def list(self, request):
         queryset = HelpedOffline.objects.all().order_by('-updated_at').first()
         serializer = HelpedOfflineSerializer(queryset)
+        if queryset is None:
+            return Response([
+                {'count': 0, 'description': 'тонн продуктов передано'},
+                {'count': 0, 'description': 'семей получило помощь'},
+            ])
         return Response(serializer.data['stats'])
 
 
