@@ -189,3 +189,9 @@ def validate_coordinates(value: str):
             )
     except ValueError:
         raise ValidationError('Некорректный формат координат.') from None
+
+
+def validate_gap_in_value(value: str):
+    """Проверка пробелов в номере телефона."""
+    if ' ' in value:
+        raise ValidationError('Value cannot contain spaces')
