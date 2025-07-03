@@ -194,7 +194,7 @@ def validate_coordinates(value: str):
 
 def validate_birthday(value: str):
     """Проверка совершеннолетие."""
-    tdiff = datetime.now() - datetime.combine(value, datetime.min.time())
+    tdiff = datetime.now() - datetime.combine(datetime.strptime(value, '%Y-%m-%d').date(), datetime.min.time())
     years = tdiff.days // 365
     if years < 18:
         raise ValidationError('Недопустимое количество полных лет')
