@@ -1,6 +1,5 @@
 """Модель для заявки волонтёра."""
 
-from datetime import datetime
 from django.db import models
 from django.core.validators import MaxLengthValidator
 from django.conf import settings
@@ -26,7 +25,6 @@ class VolunteerApplication(
         verbose_name='Дата рождения',
         null=False,
         blank=False,
-        default=datetime.now,
         validators=(validate_birthday,),
     )
     avatar = models.ImageField(
