@@ -452,10 +452,12 @@ class HelpedOfflineViewSet(viewsets.ViewSet):
         queryset = HelpedOffline.objects.all().order_by('-updated_at').first()
         serializer = HelpedOfflineSerializer(queryset)
         if queryset is None:
-            return Response([
-                {'count': 0, 'description': 'тонн продуктов передано'},
-                {'count': 0, 'description': 'семей получило помощь'},
-            ])
+            return Response(
+                [
+                    {'count': 0, 'description': 'тонн продуктов передано'},
+                    {'count': 0, 'description': 'семей получило помощь'},
+                ]
+            )
         return Response(serializer.data['stats'])
 
 
@@ -501,6 +503,8 @@ class FaqViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class PersonallyHelpViewSet(viewsets.ModelViewSet):
+    """Вьюсет блока персональной помощи."""
+
     queryset = HelpPersonally.objects.all()
     serializer_class = HelpPersonallySerializer
     http_method_names = ['post']
