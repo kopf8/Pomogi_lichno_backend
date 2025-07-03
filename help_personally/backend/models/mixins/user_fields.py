@@ -48,11 +48,13 @@ class UserFieldsMixin(models.Model):
         validators=(validate_international_phonenumber,),
         max_length=16,  # + и до 15 цифр
         unique=True,
+        help_text='Формат ввода номера: <+79104366339>',
     )
     email = models.EmailField(
         verbose_name='Емайл',
         unique=True,
         default='default@mail.ru',
+        help_text='Формат ввода email: <user@maildomain.org>',
     )
     city = models.CharField(
         verbose_name='Город',
