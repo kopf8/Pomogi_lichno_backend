@@ -1,6 +1,7 @@
 """Валидаторы."""
 
 import re
+from datetime import datetime,date
 from urllib.parse import urlparse
 
 from django.core.exceptions import ValidationError
@@ -22,7 +23,7 @@ def validate_username(username):
         raise ValidationError(
             f'Длина имени не должна превышать {NAME_MAX_LENGTH} символов.'
         )
-    if not re.fullmatch(r'^[\w.-—–\s]+$', username):
+    if not re.fullmatch(r'^[\w.\-\u2013\u2014\s]+$', username):
         raise ValidationError('Имя содержит недопустимые символы.')
     return username
 
@@ -189,3 +190,17 @@ def validate_coordinates(value: str):
             )
     except ValueError:
         raise ValidationError('Некорректный формат координат.') from None
+
+
+def validate_birthday(value: date):
+    """Проверка совершеннолетие."""
+    tdiff = datetime.now() - datetime.combine(value, datetime.min.time())
+    years = tdiff.days // 365
+    if years < 18:
+        raise ValidationError('Недопустимое количество полных лет')
+
+
+def validate_gap_in_value(value: str):
+    """Проверка пробелов в номере телефона."""
+    if ' ' in value:
+        raise ValidationError('Value cannot contain spaces')

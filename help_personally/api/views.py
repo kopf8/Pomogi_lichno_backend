@@ -30,9 +30,17 @@ from backend.models import (
     MDContent,
     HelpedOffline,
     VkVideoLink,
+    FrequentQuestion,
+    HelpPersonally,
+    FamilyCard,
 )
 
-from .constants import EmailConstants, SupportUsGalleryConstants
+from .constants import (
+    EmailConstants,
+    SupportUsGalleryConstants,
+    header_schema,
+    NEED_HELP_TOO_SLICE,
+)
 
 from .serializers import (
     RequisitesSerializer,
@@ -57,6 +65,9 @@ from .serializers import (
     FamilyApplicationInListSerializer,
     VkVideoLinkSerializer,
     HelpedOnlineSerializer,
+    FaqSerializer,
+    HelpPersonallySerializer,
+    NeedHelpTooSerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -174,6 +185,14 @@ class VolunteerApplicationViewSet(CreateModelMixin, GenericViewSet):
     queryset = VolunteerApplication.objects.all()
     serializer_class = VolunteerApplicationSerializer
 
+    @swagger_auto_schema(
+        operation_description=(
+            'Создаёт новую заявку волонтёра. '
+            'Отправляет письма-уведомления пользователю и администратору. '
+            'Возвращает код 201 и headers.'
+        ),
+        responses={201: header_schema},
+    )
     def create(self, request, *args, **kwargs):
         """
         Создаёт новую заявку волонтёра.
@@ -185,7 +204,7 @@ class VolunteerApplicationViewSet(CreateModelMixin, GenericViewSet):
             **kwargs: Дополнительные именованные аргументы.
 
         Returns:
-            Response: Ответ с данными созданной заявки.
+            Response: {201: headers}.
         """
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -232,6 +251,14 @@ class FamilyApplicationViewSet(CreateModelMixin, GenericViewSet):
     queryset = FamilyApplication.objects.all()
     serializer_class = FamilyApplicationSerializer
 
+    @swagger_auto_schema(
+        operation_description=(
+            'Создаёт новую заявку на получение помощи. '
+            'Отправляет письма-уведомления пользователю и администратору. '
+            'Возвращает код 201 и headers.'
+        ),
+        responses={201: header_schema},
+    )
     def create(self, request, *args, **kwargs):
         """
         Создаёт новую заявку на получение помощи.
@@ -243,7 +270,7 @@ class FamilyApplicationViewSet(CreateModelMixin, GenericViewSet):
             **kwargs: Дополнительные именованные аргументы.
 
         Returns:
-            Response: Ответ с данными созданной заявки.
+            Response: {201: headers}.
         """
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -418,11 +445,17 @@ class HelpedOfflineViewSet(viewsets.ViewSet):
     """Вьюсет для блока "Помогли офлайн".
 
     Предусмотрен только метод GET.
-    Выводит только последний объект (с актуальной информацией)."""
+    Выводит только последний объект (с актуальной информацией).
+    Если объект не найден, то выдает словарь с нулевыми значениями."""
 
     def list(self, request):
         queryset = HelpedOffline.objects.all().order_by('-updated_at').first()
         serializer = HelpedOfflineSerializer(queryset)
+        if queryset is None:
+            return Response([
+                {'count': 0, 'description': 'тонн продуктов передано'},
+                {'count': 0, 'description': 'семей получило помощь'},
+            ])
         return Response(serializer.data['stats'])
 
 
@@ -442,10 +475,51 @@ class VkVideoLinkViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = VkVideoLink.objects.all()
     serializer_class = VkVideoLinkSerializer
 
+    @action(detail=False, methods=['get'], url_path='latest')
+    def get_all_videos(self, request):
+        """video_report/latest возвращает все видео."""
+        queryset = self.get_queryset()[:4]
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
 
+      
 class HelpedOnlineViewSet(viewsets.ViewSet):
     """Вьюсет для блока "Помогли онлайн"."""
 
     def list(self, request):
         serializer = HelpedOnlineSerializer(instance={})
         return Response(serializer.data['stats'])
+
+ 
+class FaqViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для блока "Часто задаваемые вопросы" (только чтение)."""
+
+    queryset = FrequentQuestion.objects.all()
+    serializer_class = FaqSerializer
+    filter_backends = (DjangoFilterBackend,)
+    filterset_fields = ('slug',)
+
+
+class PersonallyHelpViewSet(viewsets.ModelViewSet):
+    queryset = HelpPersonally.objects.all()
+    serializer_class = HelpPersonallySerializer
+    http_method_names = ['post']
+
+
+class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для блока 'Им тоже нужна помощь'.
+
+    Показывает 10 семей, сортируя по статусу сборов:
+    - сборы только начались.
+    - сборы в процессе.
+    """
+
+    serializer_class = NeedHelpTooSerializer
+
+    def get_queryset(self):
+        return FamilyCard.objects.filter(
+            requests__status__in=[
+                FamilyRequest.Status.NEW,
+                FamilyRequest.Status.PROCESSING,
+            ],
+        )[:NEED_HELP_TOO_SLICE]

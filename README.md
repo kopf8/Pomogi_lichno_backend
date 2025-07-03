@@ -27,6 +27,10 @@
 *  Для показа изменений при ошибках запустите `pre-commit run --show-diff-on-failure`
 *  `pre-commit run --help` покажет осталные доступные опции. 
 
+## Тестирование своего локально кода перед PullRequest
+`python manage.py makemigrations --check` не должно ничего возвращать
+`mypy . --no-warn-unused-ignores` # не должно ничего возвращать
+`python manage.py test` # все тесты должны проходить успешно
 
 ## Deploy проекта
 

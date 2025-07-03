@@ -18,6 +18,9 @@ from backend.models import (
     FamilyRequest,
     HelpedOffline,
     VkVideoLink,
+    FrequentQuestion,
+    HelpPersonally,
+    FamilyCard,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -255,7 +258,7 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'district',
             'address',
             'situation',
-            'status',
+            'accept_confidential_policy',
         )
 
 
@@ -370,3 +373,50 @@ class HelpedOnlineSerializer(serializers.Serializer):
 
     def get_stats(self, obj):
         return HelpedOnlineHelper.get_statistics()
+
+
+class FaqSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели FrequentQuestion."""
+
+    class Meta:
+        model = FrequentQuestion
+        fields = (
+            'id',
+            'slug',
+            'question',
+            'answer',
+        )
+
+
+class HelpPersonallySerializer(serializers.ModelSerializer):
+    """Сериализатор заявки персональной помощи."""
+
+    class Meta:
+        model = HelpPersonally
+        fields = (
+            'id',
+            'first_name',
+            'middle_name',
+            'last_name',
+            'phone',
+            'email',
+            'city',
+            'family',
+            'description_help',
+        )
+
+
+class NeedHelpTooSerializer(serializers.ModelSerializer):
+    """Сериализатор для блока 'Им тоже нужна помощь'."""
+
+    image = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FamilyCard
+        fields = ('id', 'family_name', 'image')
+
+    def get_image(self, obj):
+        """Достаем изображение семьи."""
+        family_image = obj.images.order_by('order').first()
+        request = self.context.get('request')
+        return request.build_absolute_uri(family_image.image.url)

@@ -8,6 +8,7 @@ RUN cp /app/devops/docker-compose-entrypoint.sh /app && chmod 755 /app/docker-co
 RUN mkdir -p help_personally/database
 RUN python help_personally/manage.py makemigrations --check
 RUN python help_personally/manage.py migrate
+RUN mypy help_personally --no-warn-unused-ignores
 RUN cd help_personally && python manage.py test
 RUN rm -rf help_personally/database
 ENTRYPOINT ["/app/docker-compose-entrypoint.sh"]

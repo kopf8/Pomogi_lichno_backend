@@ -41,13 +41,6 @@ class SocialLink(models.Model):
         choices=ICON_CHOICES,
     )
 
-    slug = models.SlugField(
-        'Слаг',
-        max_length=50,
-        unique=True,
-        help_text='Уникальный слаг, например: vk, telegram',
-    )
-
     class Meta:
         verbose_name = 'Социальная сеть'
         verbose_name_plural = 'Социальные сети'

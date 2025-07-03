@@ -22,13 +22,15 @@ from .views import (
     FamilyApplicationsListViewSet,
     VkVideoLinkViewSet,
     HelpedOnlineViewSet,
+    FaqViewSet,
+    PersonallyHelpViewSet,
+    NeedHelpTooViewSet,
 )
 
 router_v1 = DefaultRouter()
 router_v1.register(
     r'question_application', QuestionViewSet, basename='question_application'
 )
-router_v1.register(r'requisites', RequisitesViewSet, basename='requisites')
 router_v1.register(r'org_requisites', RequisitesViewSet, basename='org_requisites')
 router_v1.register(r'contacts', ContactsViewSet, basename='contacts')
 router_v1.register(r'document', DocumentViewSet, basename='document')
@@ -71,6 +73,13 @@ router_v1.register(
     basename='family_applications_list',
 )
 router_v1.register(r'video_report', VkVideoLinkViewSet, basename='video_report')
+router_v1.register(
+    r'help_personally', PersonallyHelpViewSet, basename='help_personally'
+)
+router_v1.register(r'faq', FaqViewSet, basename='faq')
+router_v1.register(
+    r'they_need_help_too', NeedHelpTooViewSet, basename='they_need_help_too'
+)
 
 router_v1.register(r'helped_online', HelpedOnlineViewSet, basename='helped_online')
 

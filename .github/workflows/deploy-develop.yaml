@@ -3,7 +3,7 @@ on:
   push:
     branches:
       - 'develop'
-      - 'devops/prepare-deploy'
+      - 'devops/test-deploy'
 
 jobs:
   build-and-push-docker:
@@ -38,7 +38,7 @@ jobs:
           username: ${{ secrets.SSH_DEPLOY_USER }}
           key: ${{ secrets.SSH_DEPLOY_KEY }}
           overwrite: true
-          source: "devops/docker-compose.yaml"
+          source: "devops"
           target: "~/github_workflow"
       
       - name: docker-compose up
@@ -56,8 +56,9 @@ jobs:
           script: |
             env | fgrep VERSION
             env | fgrep GITHUB
+            cp ~/github_workflow/devops/nginx.backend-dev.conf /mnt/docker_data/nginx/conf/conf.d/
             cd /mnt/docker_data/develop
             tar -czf backend.$VERSION.$(date '+%Y-%m-%d_%H%M').tgz --exclude="backend/staticfiles" backend/
             cp ~/github_workflow/devops/docker-compose.yaml ~/ && cd ~
-            docker compose up -d nginx backend-dev
+            docker compose up -d backend-dev nginx
             docker restart nginx

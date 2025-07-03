@@ -29,6 +29,7 @@ from .models import (
     HelpedOffline,
     VkVideoLink,
     HelpedOnline,
+    HelpPersonally,
 )
 
 
@@ -71,6 +72,7 @@ class GalleryImageInline(admin.TabularInline):
 @admin.register(Gallery)
 class GalleryAdmin(admin.ModelAdmin):
     list_display = (
+        'id',
         'title',
         'description',
     )
@@ -472,3 +474,23 @@ class HelpedOnlineAdmin(admin.ModelAdmin):
     list_display = ('tons_donated',)
     fields = ('tons_donated',)
     ordering = ('-updated_at',)
+
+
+@admin.register(HelpPersonally)
+class HelpPersonallyAdmin(admin.ModelAdmin):
+    list_display = (
+        'first_name',
+        'last_name',
+        'phone',
+        'email',
+        'city',
+        'family',
+        'description_help',
+        'accept_confidential_policy',
+        'created_at',
+    )
+    readonly_fields = (
+        'created_at',
+        'updated_at',
+    )
+    ordering = ('-created_at',)
