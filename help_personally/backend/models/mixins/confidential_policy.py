@@ -13,6 +13,8 @@ class ConfidentialPolicyMixin(models.Model):
         verbose_name='Согласие с политикой конфиденциальности',
         help_text='Согласие с политикой конфиденциальности.',
         validators=[validate_accept_confidential_policy],
+        null=False,
+        blank=False,
     )
 
     class Meta:

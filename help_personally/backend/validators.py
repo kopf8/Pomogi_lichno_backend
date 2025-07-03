@@ -1,6 +1,7 @@
 """Валидаторы."""
 
 import re
+from datetime import datetime
 from urllib.parse import urlparse
 
 from django.core.exceptions import ValidationError
@@ -189,6 +190,14 @@ def validate_coordinates(value: str):
             )
     except ValueError:
         raise ValidationError('Некорректный формат координат.') from None
+
+
+def validate_birthday(value: str):
+    """Проверка совершеннолетие."""
+    tdiff = datetime.now() - datetime.combine(value, datetime.min.time())
+    years = tdiff.days // 365
+    if years < 18:
+        raise ValidationError('Недопустимое количество полных лет')
 
 
 def validate_gap_in_value(value: str):

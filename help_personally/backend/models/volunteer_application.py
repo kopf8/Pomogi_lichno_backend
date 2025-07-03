@@ -4,7 +4,7 @@ from django.db import models
 from django.core.validators import MaxLengthValidator
 from django.conf import settings
 
-from backend.validators import validate_username
+from backend.validators import validate_username, validate_birthday
 from backend.constants import (
     NAME_MAX_LENGTH,
     TEXT_MAX_LENGTH,
@@ -21,7 +21,12 @@ class VolunteerApplication(
 ):
     """Модель заявки волонтёра."""
 
-    birth_date = models.DateField('Дата рождения', null=True, blank=True)
+    birth_date = models.DateField(
+        verbose_name='Дата рождения',
+        null=False,
+        blank=False,
+        validators=(validate_birthday,),
+    )
     avatar = models.ImageField(
         verbose_name='Фотография',
         upload_to=settings.VOLUNTEER_PHOTOS_FOLDER,
@@ -37,7 +42,8 @@ class VolunteerApplication(
             ),
             validate_username,
         ),
-        blank=True,
+        blank=False,
+        null=False,
     )
     previous_org = models.CharField(
         verbose_name='Предыдущая организация',
@@ -49,17 +55,19 @@ class VolunteerApplication(
             ),
             validate_username,
         ),
-        blank=True,
+        blank=False,
+        null=False,
     )
-    experience = models.CharField(
+    experience = models.TextField(
         verbose_name='Предыдущий опыт',
         max_length=TEXT_MAX_LENGTH,
+        blank=False,
+        null=False,
         validators=(
             MaxLengthValidator(
                 TEXT_MAX_LENGTH,
                 f'Длина описания не может быть больше {TEXT_MAX_LENGTH}.',
             ),
-            validate_username,
         ),
     )
     is_in_work = models.BooleanField(
