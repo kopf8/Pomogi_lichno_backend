@@ -24,6 +24,8 @@ from .question import Question
 from .family_card_comments import FamilyCardComments
 from .helped_offline import HelpedOffline
 from .vk_video_link import VkVideoLink
+from .helped_online import HelpedOnline
+from .family_application import Status
 from .personally_help import HelpPersonally
 
 
@@ -54,5 +56,7 @@ __all__ = (
     'FamilyCardComments',
     'HelpedOffline',
     'VkVideoLink',
+    'HelpedOnline',
+    'Status',
     'HelpPersonally',
 )

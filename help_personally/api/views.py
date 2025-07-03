@@ -64,6 +64,7 @@ from .serializers import (
     HelpedOfflineSerializer,
     FamilyApplicationInListSerializer,
     VkVideoLinkSerializer,
+    HelpedOnlineSerializer,
     FaqSerializer,
     HelpPersonallySerializer,
     NeedHelpTooSerializer,
@@ -481,7 +482,15 @@ class VkVideoLinkViewSet(viewsets.ReadOnlyModelViewSet):
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
 
+      
+class HelpedOnlineViewSet(viewsets.ViewSet):
+    """Вьюсет для блока "Помогли онлайн"."""
 
+    def list(self, request):
+        serializer = HelpedOnlineSerializer(instance={})
+        return Response(serializer.data['stats'])
+
+ 
 class FaqViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для блока "Часто задаваемые вопросы" (только чтение)."""
 
