@@ -13,7 +13,6 @@ from backend.constants import (
     MONEY_DECIMAL_DIGITS,
     SHORT_TEXT_MAX_LENGTH,
 )
-from backend.validators import validate_username
 from backend.models.mixins import CreatedUpdatedMixin
 
 
@@ -53,7 +52,6 @@ class FamilyRequest(CreatedUpdatedMixin):
                 SHORT_TEXT_MAX_LENGTH,
                 f'Длина не может быть больше {SHORT_TEXT_MAX_LENGTH}.',
             ),
-            validate_username,
         ),
         blank=True,
     )

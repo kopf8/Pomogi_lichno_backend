@@ -33,6 +33,7 @@ from backend.models import (
     FrequentQuestion,
     HelpPersonally,
     FamilyCard,
+    FamilyImage,
 )
 
 from .constants import (
@@ -69,6 +70,9 @@ from .serializers import (
     FaqSerializer,
     HelpPersonallySerializer,
     NeedHelpTooSerializer,
+    FamilyRequestSerializer,
+    FamilyImageSerializer,
+    FamilyHistorySerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -538,3 +542,29 @@ class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
                 FamilyRequest.Status.PROCESSING,
             ],
         )[:NEED_HELP_TOO_SLICE]
+
+
+class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для страницы запроса средств, в которой карточка семьи,
+    фотографии, история, комментарии, фотогалерея Им также нужна помощь."""
+
+    queryset = FamilyRequest.objects.all()
+    serializer_class = FamilyRequestSerializer
+
+    @action(detail=True, methods=('get',), url_path='photos')
+    def photos(self, request, pk=None):
+        family_request = self.get_object()
+        images = FamilyImage.objects.filter(family=family_request.family)
+        serializer = FamilyImageSerializer(
+            images, many=True, context={'request': request}
+        )
+        return Response(serializer.data)
+
+    @action(detail=True, methods=('get',), url_path='history')
+    def history(self, request, pk=None):
+        family_request = self.get_object()
+        history = (
+            family_request.family.history
+        )  # получаем историю из связанной FamilyCard
+        serializer = FamilyHistorySerializer({'history': history})
+        return Response(serializer.data)

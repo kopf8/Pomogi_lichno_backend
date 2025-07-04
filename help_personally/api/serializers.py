@@ -1,3 +1,7 @@
+from rest_framework import serializers
+from django.urls import reverse
+from backend.utils import HelpedOnlineHelper
+
 from backend.models import (
     Contacts,
     Reports,
@@ -21,11 +25,8 @@ from backend.models import (
     FrequentQuestion,
     HelpPersonally,
     FamilyCard,
+    FamilyImage,
 )
-from rest_framework import serializers
-from django.urls import reverse
-
-from backend.utils import HelpedOnlineHelper
 
 
 class RequisitesSerializer(serializers.ModelSerializer):
@@ -420,3 +421,53 @@ class NeedHelpTooSerializer(serializers.ModelSerializer):
         family_image = obj.images.order_by('order').first()
         request = self.context.get('request')
         return request.build_absolute_uri(family_image.image.url)
+
+
+class FamilyRequestSerializer(serializers.ModelSerializer):
+    """Сериализатор для сбора средств."""
+
+    family_name = serializers.SerializerMethodField()
+    progress_text = serializers.SerializerMethodField()
+    help_link = serializers.SerializerMethodField()
+    history_link = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FamilyRequest
+        fields = (
+            'id',
+            'family_name',
+            'total_amount',
+            'current_amount',
+            'header',
+            'description',
+            'progress_text',
+            'help_link',
+            'history_link',
+        )
+
+    def get_family_name(self, obj):
+        return obj.family.family_name
+
+    def get_progress_text(self, obj):
+        return f'Уже собрано {obj.current_amount} из {obj.total_amount} ₽'
+
+    def get_help_link(self, obj):
+        return reverse('family_request-detail', kwargs={'pk': obj.id})
+
+    def get_history_link(self, obj):
+        return reverse('family_request-detail', kwargs={'pk': obj.id}) + '#history/'
+
+
+class FamilyImageSerializer(serializers.ModelSerializer):
+    """Сериализатор фотографий семьи, отображающихся в сборе средств."""
+
+    class Meta:
+        model = FamilyImage
+        fields = (
+            'id',
+            'image',
+        )
+
+
+class FamilyHistorySerializer(serializers.Serializer):
+    history = serializers.CharField()

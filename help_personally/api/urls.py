@@ -25,6 +25,7 @@ from .views import (
     FaqViewSet,
     PersonallyHelpViewSet,
     NeedHelpTooViewSet,
+    FamilyRequestViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -82,6 +83,8 @@ router_v1.register(
 )
 
 router_v1.register(r'helped_online', HelpedOnlineViewSet, basename='helped_online')
+
+router_v1.register(r'family_request', FamilyRequestViewSet, basename='family_request')
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),

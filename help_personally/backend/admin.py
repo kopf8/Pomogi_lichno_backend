@@ -185,7 +185,7 @@ class TeamMemberTitleAdmin(admin.ModelAdmin):
 
 @admin.register(FamilyImage)
 class FamilyImageAdmin(admin.ModelAdmin):
-    ordering = ('order',)
+    ordering = ('id',)
 
 
 class FamilyImageInline(admin.TabularInline):
