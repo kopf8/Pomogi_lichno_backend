@@ -19,14 +19,9 @@ class FamilyImage(models.Model):
         verbose_name='Изображение',
         upload_to=settings.FAMILY_IMAGES_FOLDER,
     )
-    order = models.PositiveBigIntegerField(
-        verbose_name='Позиция',
-        default=0,
-        help_text='Позиция изображения в списке',
-    )
 
     class Meta:
-        ordering = ('order',)
+        ordering = ('id',)
         unique_together = ('family', 'image')
         verbose_name = 'Семья – изображение'
         verbose_name_plural = 'Семья – изображения'

@@ -36,6 +36,7 @@ from backend.models import (
     HelpPersonally,
     FamilyCard,
     ShareLink,
+    FamilyImage,
 )
 
 from .constants import (
@@ -43,6 +44,7 @@ from .constants import (
     SupportUsGalleryConstants,
     header_schema,
     NEED_HELP_TOO_SLICE,
+    CITIES_NUMBER,
 )
 
 from .serializers import (
@@ -73,6 +75,9 @@ from .serializers import (
     NeedHelpTooSerializer,
     ShareLinkSerializer,
     ShareLinkIncrementSerializer,
+    FamilyRequestSerializer,
+    FamilyImageSerializer,
+    FamilyHistorySerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -467,13 +472,23 @@ class HelpedOfflineViewSet(viewsets.ViewSet):
 
 
 class FamilyApplicationsListViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для списка заявок."""
+    """Вьюсет для списка заявок и списка городов заявок."""
 
     queryset = FamilyApplication.objects.all()
     serializer_class = FamilyApplicationInListSerializer
     filter_backends = (DjangoFilterBackend,)
     filterset_fields = ('status', 'city')
     pagination_class = FamilyApplicationsListPagination
+
+    @action(detail=False, methods=['get'], url_path='cities')
+    def cities(self, request):
+        cities = (
+            self.get_queryset()
+            .order_by('city')
+            .values_list('city', flat=True)
+            .distinct()[:CITIES_NUMBER]
+        )
+        return Response(list(cities))
 
 
 class VkVideoLinkViewSet(viewsets.ReadOnlyModelViewSet):
@@ -489,7 +504,7 @@ class VkVideoLinkViewSet(viewsets.ReadOnlyModelViewSet):
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
 
-      
+
 class HelpedOnlineViewSet(viewsets.ViewSet):
     """Вьюсет для блока "Помогли онлайн"."""
 
@@ -497,7 +512,7 @@ class HelpedOnlineViewSet(viewsets.ViewSet):
         serializer = HelpedOnlineSerializer(instance={})
         return Response(serializer.data['stats'])
 
- 
+
 class FaqViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для блока "Часто задаваемые вопросы" (только чтение)."""
 
@@ -605,3 +620,29 @@ class ShareLinkViewSet(APIView):
                 {'error': f'Объект с иконкой "{icon}" не найден'},
                 status=status.HTTP_404_NOT_FOUND
             )
+
+
+class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вьюсет для страницы запроса средств, в которой карточка семьи,
+    фотографии, история, комментарии, фотогалерея Им также нужна помощь."""
+
+    queryset = FamilyRequest.objects.all()
+    serializer_class = FamilyRequestSerializer
+
+    @action(detail=True, methods=('get',), url_path='photos')
+    def photos(self, request, pk=None):
+        family_request = self.get_object()
+        images = FamilyImage.objects.filter(family=family_request.family)
+        serializer = FamilyImageSerializer(
+            images, many=True, context={'request': request}
+        )
+        return Response(serializer.data)
+
+    @action(detail=True, methods=('get',), url_path='history')
+    def history(self, request, pk=None):
+        family_request = self.get_object()
+        history = (
+            family_request.family.history
+        )  # получаем историю из связанной FamilyCard
+        serializer = FamilyHistorySerializer({'history': history})
+        return Response(serializer.data)
