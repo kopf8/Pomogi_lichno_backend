@@ -21,6 +21,7 @@ from backend.models import (
     FrequentQuestion,
     HelpPersonally,
     FamilyCard,
+    ShareLink,
 )
 from rest_framework import serializers
 from django.urls import reverse
@@ -409,3 +410,40 @@ class NeedHelpTooSerializer(serializers.ModelSerializer):
         family_image = obj.images.order_by('order').first()
         request = self.context.get('request')
         return request.build_absolute_uri(family_image.image.url)
+
+
+class ShareLinkSerializer(serializers.ModelSerializer):
+    """Сериализатор для модели ShareLink."""
+
+    class Meta:
+        model = ShareLink
+        fields = ('label', 'link', 'icon', 'count')
+        read_only_fields = ('link', 'count')
+
+    def validate(self, data):
+        """Валидирует объект."""
+        instance = ShareLink(**data)
+        instance.clean()
+        return data
+
+
+class ShareLinkIncrementSerializer(serializers.Serializer):
+    """Сериализатор для PATCH-запросов увеличения счетчика shares."""
+
+    icon = serializers.ChoiceField(
+        choices=list(ShareLink.ICON_CHOICES.keys()),
+        required=True,
+        error_messages={
+            'required': 'Параметр icon обязателен в PATCH-запросе.',
+            'invalid_choice': 'Выбрана неправильная иконка. '
+            'Доступны: {available_choices}'
+        }
+    )
+
+    def validate_icon(self, value):
+        """Проверяет наличие иконки в БД."""
+        if not ShareLink.objects.filter(icon=value).exists():
+            raise serializers.ValidationError(
+                f'Объект с иконкой "{value}" не найден в БД'
+            )
+        return value

@@ -25,6 +25,7 @@ from .family_card_comments import FamilyCardComments
 from .helped_offline import HelpedOffline
 from .vk_video_link import VkVideoLink
 from .personally_help import HelpPersonally
+from .share_link import ShareLink
 
 
 __all__ = (
@@ -55,4 +56,5 @@ __all__ = (
     'HelpedOffline',
     'VkVideoLink',
     'HelpPersonally',
+    'ShareLink',
 )

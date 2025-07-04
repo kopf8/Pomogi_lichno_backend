@@ -1,11 +1,13 @@
 from django.core.mail import send_mail
 from django.conf import settings
+from django.db.models import Sum
 from django.http import FileResponse
 from django.template.loader import render_to_string
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.mixins import CreateModelMixin
 from rest_framework.response import Response
+from rest_framework.views import APIView
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
 from rest_framework.viewsets import GenericViewSet
@@ -33,6 +35,7 @@ from backend.models import (
     FrequentQuestion,
     HelpPersonally,
     FamilyCard,
+    ShareLink,
 )
 
 from .constants import (
@@ -67,6 +70,8 @@ from .serializers import (
     FaqSerializer,
     HelpPersonallySerializer,
     NeedHelpTooSerializer,
+    ShareLinkSerializer,
+    ShareLinkIncrementSerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -514,3 +519,76 @@ class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
                 FamilyRequest.Status.PROCESSING,
             ],
         )[:NEED_HELP_TOO_SLICE]
+
+
+class ShareLinkViewSet(APIView):
+    """API endpoint для функционала "Поделиться".
+
+    GET /share/ - возвращает все объекты ShareLink и общий счетчик
+    PATCH /share/ - увеличивает счетчик для объекта с указанным icon
+    """
+
+    http_method_names = ['get', 'patch']
+
+    def get(self, request):
+        """Возвращает список всех ссылок для "поделиться"
+           с общим количеством поделившихся."""
+
+        queryset = ShareLink.objects.all()
+
+        if not queryset.exists():
+            return Response(
+                {
+                    'icons_links': [],
+                    'total_count': 0,
+                    'message': 'Объекты иконок-ссылок не найдены в БД'
+                },
+                status=status.HTTP_200_OK
+            )
+
+        serializer = ShareLinkSerializer(queryset, many=True)
+
+        total_count = queryset.aggregate(
+            total=Sum('count')
+        )['total'] or 0
+
+        response_data = {
+            'icons_links': serializer.data,
+            'total_count': total_count
+        }
+        return Response(response_data, status=status.HTTP_200_OK)
+
+    def patch(self, request):
+        """Увеличивает счетчик count для объекта с указанным icon."""
+        serializer = ShareLinkIncrementSerializer(data=request.data)
+
+        if not serializer.is_valid():
+            return Response(
+                {
+                    'error': 'Валидация завершилась с ошибкой',
+                    'details': serializer.errors
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        icon = serializer.validated_data['icon']
+
+        try:
+            share_link = ShareLink.objects.get(icon=icon)
+            share_link.count += 1
+            share_link.save(update_fields=['count'])
+
+            updated_serializer = ShareLinkSerializer(share_link)
+            return Response(
+                {
+                    'message': f'Счётчик для {share_link.label} увеличен на 1',
+                    'data': updated_serializer.data
+                },
+                status=status.HTTP_200_OK
+            )
+
+        except ShareLink.DoesNotExist:
+            return Response(
+                {'error': f'Объект с иконкой "{icon}" не найден'},
+                status=status.HTTP_404_NOT_FOUND
+            )

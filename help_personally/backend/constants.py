@@ -126,16 +126,18 @@ class ContentConstants:
 
 @dataclass(frozen=True)
 class SocialLinkConstants:
-    """Константы для модели SocialLink.
+    """Константы для моделей SocialLink и ShareLink.
 
     MAX_LENGTH_LABEL: int - Максимальная длина значений поля label.
     MAX_LENGTH_ICON: int - Максимальная длина значений поля icon.
     MAX_LENGTH_SLUG: int - Максимальная длина значений поля slug.
+    MAX_LENGTH_LINK: int - Максимальная длина значений поля link.
     """
 
     MAX_LENGTH_LABEL: int = 255
     MAX_LENGTH_ICON: int = 100
     MAX_LENGTH_SLUG: int = 50
+    MAX_LENGTH_LINK: int = 100
 
 
 @dataclass(frozen=True)
