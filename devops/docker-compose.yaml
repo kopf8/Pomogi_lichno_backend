@@ -36,6 +36,7 @@ services:
       - 3001:3001 # frontend instance from test branch
       - 8000:8000 # backend instance from develop branch
       - 8001:8001 # backend instance from test branch
+      - 8443:8443 # port forward for YuKassa webhooks to developer computer
     networks:
       pomogilichno:
     restart: always
