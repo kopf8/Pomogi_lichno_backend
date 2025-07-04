@@ -77,8 +77,8 @@ class VolunteerApplication(
     )
 
     class Meta:
-        verbose_name = 'Заявка волонтёра'
-        verbose_name_plural = 'Заявки волонтёров'
+        verbose_name = 'Заявка – волонтёр'
+        verbose_name_plural = 'Заявки – волонтёры'
         ordering = ('last_name',)
 
     def __str__(self):
