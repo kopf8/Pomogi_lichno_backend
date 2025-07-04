@@ -26,6 +26,8 @@ from backend.models import (
 from rest_framework import serializers
 from django.urls import reverse
 
+from backend.utils import HelpedOnlineHelper
+
 
 class RequisitesSerializer(serializers.ModelSerializer):
     """Сериализатор для модели Requisites."""
@@ -363,6 +365,15 @@ class VkVideoLinkSerializer(serializers.ModelSerializer):
     class Meta:
         model = VkVideoLink
         fields = ('title', 'link', 'order', 'uploaded_at', 'count', 'thumbnail_preview')
+
+
+class HelpedOnlineSerializer(serializers.Serializer):
+    """Сериализатор для вывода информации в блоке "Помогли онлайн"."""
+
+    stats = serializers.SerializerMethodField()
+
+    def get_stats(self, obj):
+        return HelpedOnlineHelper.get_statistics()
 
 
 class FaqSerializer(serializers.ModelSerializer):

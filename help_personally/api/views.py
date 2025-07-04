@@ -67,6 +67,7 @@ from .serializers import (
     HelpedOfflineSerializer,
     FamilyApplicationInListSerializer,
     VkVideoLinkSerializer,
+    HelpedOnlineSerializer,
     FaqSerializer,
     HelpPersonallySerializer,
     NeedHelpTooSerializer,
@@ -456,10 +457,12 @@ class HelpedOfflineViewSet(viewsets.ViewSet):
         queryset = HelpedOffline.objects.all().order_by('-updated_at').first()
         serializer = HelpedOfflineSerializer(queryset)
         if queryset is None:
-            return Response([
-                {'count': 0, 'description': 'тонн продуктов передано'},
-                {'count': 0, 'description': 'семей получило помощь'},
-            ])
+            return Response(
+                [
+                    {'count': 0, 'description': 'тонн продуктов передано'},
+                    {'count': 0, 'description': 'семей получило помощь'},
+                ]
+            )
         return Response(serializer.data['stats'])
 
 
@@ -486,7 +489,15 @@ class VkVideoLinkViewSet(viewsets.ReadOnlyModelViewSet):
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
 
+      
+class HelpedOnlineViewSet(viewsets.ViewSet):
+    """Вьюсет для блока "Помогли онлайн"."""
 
+    def list(self, request):
+        serializer = HelpedOnlineSerializer(instance={})
+        return Response(serializer.data['stats'])
+
+ 
 class FaqViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для блока "Часто задаваемые вопросы" (только чтение)."""
 
@@ -497,6 +508,8 @@ class FaqViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class PersonallyHelpViewSet(viewsets.ModelViewSet):
+    """Вьюсет блока персональной помощи."""
+
     queryset = HelpPersonally.objects.all()
     serializer_class = HelpPersonallySerializer
     http_method_names = ['post']

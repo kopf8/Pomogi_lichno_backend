@@ -21,6 +21,7 @@ from .views import (
     HelpedOfflineViewSet,
     FamilyApplicationsListViewSet,
     VkVideoLinkViewSet,
+    HelpedOnlineViewSet,
     FaqViewSet,
     PersonallyHelpViewSet,
     NeedHelpTooViewSet,
@@ -80,6 +81,9 @@ router_v1.register(r'faq', FaqViewSet, basename='faq')
 router_v1.register(
     r'they_need_help_too', NeedHelpTooViewSet, basename='they_need_help_too'
 )
+
+router_v1.register(r'helped_online', HelpedOnlineViewSet, basename='helped_online')
+
 urlpatterns = [
     path('v1/', include(router_v1.urls)),
     path('v1/share/', ShareLinkViewSet.as_view(), name='share'),

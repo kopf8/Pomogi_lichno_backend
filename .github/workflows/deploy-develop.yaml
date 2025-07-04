@@ -59,6 +59,8 @@ jobs:
             cp ~/github_workflow/devops/nginx.backend-dev.conf /mnt/docker_data/nginx/conf/conf.d/
             cd /mnt/docker_data/develop
             tar -czf backend.$VERSION.$(date '+%Y-%m-%d_%H%M').tgz --exclude="backend/staticfiles" backend/
+            cd /mnt/docker_data/develop/backend/database
+            tar -czf db.sqlite3.github_action_$VERSION.$(date '+%Y-%m-%d_%H%M').tgz db.sqlite3
             cp ~/github_workflow/devops/docker-compose.yaml ~/ && cd ~
             docker compose up -d backend-dev nginx
             docker restart nginx
