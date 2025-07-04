@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('backend', '0050_alter_volunteerapplication_birth_date'),
+        ('backend', '0052_alter_familyapplication_options_and_more'),
     ]
 
     operations = [
