@@ -3,13 +3,13 @@ from django.conf import settings
 from django.db.models import Sum
 from django.http import FileResponse
 from django.template.loader import render_to_string
+from drf_yasg.utils import swagger_auto_schema
+from drf_yasg import openapi
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.mixins import CreateModelMixin
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from drf_yasg.utils import swagger_auto_schema
-from drf_yasg import openapi
 from rest_framework.viewsets import GenericViewSet
 from django_filters.rest_framework import DjangoFilterBackend
 
@@ -586,6 +586,20 @@ class ShareLinkViewSet(APIView):
         }
         return Response(response_data, status=status.HTTP_200_OK)
 
+    @swagger_auto_schema(
+        operation_summary='Увеличить count',
+        operation_description='Увеличивает счетчик count для объекта с указанным icon.',
+        request_body=ShareLinkIncrementSerializer,
+        responses={
+            200: openapi.Response(
+                description='Счётчик count для объекта с '
+                            'запрошенной icon увеличен на 1',
+                schema=ShareLinkSerializer
+            ),
+            400: openapi.Response(description='Валидация завершилась с ошибкой'),
+            404: openapi.Response(description='Объект с запрошенной icon не найден')
+        }
+    )
     def patch(self, request):
         """Увеличивает счетчик count для объекта с указанным icon."""
         serializer = ShareLinkIncrementSerializer(data=request.data)

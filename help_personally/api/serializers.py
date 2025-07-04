@@ -497,8 +497,7 @@ class ShareLinkIncrementSerializer(serializers.Serializer):
         required=True,
         error_messages={
             'required': 'Параметр icon обязателен в PATCH-запросе.',
-            'invalid_choice': 'Выбрана неправильная иконка. '
-            'Доступны: {available_choices}'
+            'invalid_choice': 'Выбрана неправильная иконка.'
         }
     )
 
