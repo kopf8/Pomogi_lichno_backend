@@ -5,7 +5,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('backend', '0052_alter_familyapplication_options_and_more'),
+        ('backend', '0053_alter_familyimage_options_remove_familyimage_order_and_more'),
     ]
 
     operations = [
