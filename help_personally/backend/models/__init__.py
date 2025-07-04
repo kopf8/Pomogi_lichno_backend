@@ -27,6 +27,7 @@ from .vk_video_link import VkVideoLink
 from .helped_online import HelpedOnline
 from .family_application import Status
 from .personally_help import HelpPersonally
+from .share_link import ShareLink
 
 
 __all__ = (
@@ -59,4 +60,5 @@ __all__ = (
     'HelpedOnline',
     'Status',
     'HelpPersonally',
+    'ShareLink',
 )

@@ -12,10 +12,10 @@ class SocialLink(models.Model):
     """Модель для социальных сетей."""
 
     ICON_CHOICES = [
-        ('TelegramIcon', 'telegram'),
-        ('YoutubeIcon', 'youtube'),
-        ('VkIcon', 'vk'),
-        ('OkIcon', 'ok'),
+        ('telegram', 'telegram'),
+        ('youtube', 'youtube'),
+        ('vk', 'vk'),
+        ('ok', 'ok'),
     ]
 
     SLUG_CHOICES = [

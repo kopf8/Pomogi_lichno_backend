@@ -30,6 +30,7 @@ from .models import (
     VkVideoLink,
     HelpedOnline,
     HelpPersonally,
+    ShareLink,
 )
 
 
@@ -494,3 +495,15 @@ class HelpPersonallyAdmin(admin.ModelAdmin):
         'updated_at',
     )
     ordering = ('-created_at',)
+
+
+@admin.register(ShareLink)
+class ShareLinkAdmin(admin.ModelAdmin):
+    list_display = (
+        'id',
+        'icon',
+        'label',
+        'link',
+        'count',
+    )
+    ordering = ('-id',)

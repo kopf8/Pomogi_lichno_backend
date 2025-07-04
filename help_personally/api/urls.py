@@ -26,6 +26,7 @@ from .views import (
     PersonallyHelpViewSet,
     NeedHelpTooViewSet,
     FamilyRequestViewSet,
+    ShareLinkViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -88,4 +89,5 @@ router_v1.register(r'family_request', FamilyRequestViewSet, basename='family_req
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),
+    path('v1/share/', ShareLinkViewSet.as_view(), name='share'),
 ]
