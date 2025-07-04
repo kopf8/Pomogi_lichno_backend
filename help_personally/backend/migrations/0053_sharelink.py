@@ -2,7 +2,6 @@
 
 from django.db import migrations, models
 
-
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -24,5 +23,12 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'Иконки и ссылки для "Поделиться"',
                 'ordering': ('id',),
             },
+        ),
+        migrations.AlterField(
+            model_name='sociallink',
+            name='icon',
+            field=models.CharField(
+                choices=[('telegram', 'telegram'), ('youtube', 'youtube'), ('vk', 'vk'), ('ok', 'ok')], max_length=100,
+                verbose_name='Иконка'),
         ),
     ]
