@@ -24,6 +24,7 @@ services:
       - nginxconf:/etc/nginx
       - staticfiles-dev:/var/www/develop/static:ro
       - uploads-dev:/var/www/develop/media:ro
+      - database-dev:/var/www/develop/db:ro
       - staticfiles-prod:/var/www/prod/static:ro
       - uploads-prod:/var/www/prod/media:ro
       - staticfiles-test:/var/www/test/static:ro
