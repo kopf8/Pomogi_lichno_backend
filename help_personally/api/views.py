@@ -642,6 +642,7 @@ class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
 
     @action(detail=True, methods=('get',), url_path='comments')
     def comments(self, request, pk=None):
+        """Комментарии к семье."""
         family_request = self.get_object()
         comments = FamilyCardComments.objects.filter(family=family_request.family)
         serializer = FamilyCommentsSerializer(
