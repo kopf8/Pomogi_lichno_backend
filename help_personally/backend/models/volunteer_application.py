@@ -30,7 +30,8 @@ class VolunteerApplication(
     avatar = models.ImageField(
         verbose_name='Фотография',
         upload_to=settings.VOLUNTEER_PHOTOS_FOLDER,
-        blank=True,
+        blank=False,
+        null=False,
     )
     work = models.CharField(
         verbose_name='Род занятий',
@@ -55,13 +56,13 @@ class VolunteerApplication(
             ),
             validate_username,
         ),
-        blank=False,
+        blank=True,
         null=False,
     )
     experience = models.TextField(
         verbose_name='Предыдущий опыт',
         max_length=TEXT_MAX_LENGTH,
-        blank=False,
+        blank=True,
         null=False,
         validators=(
             MaxLengthValidator(

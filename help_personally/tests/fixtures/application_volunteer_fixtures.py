@@ -1,6 +1,7 @@
 import pytest
 import datetime
 from django.urls import reverse
+from django.core.files.uploadedfile import SimpleUploadedFile
 
 
 @pytest.fixture
@@ -11,7 +12,23 @@ def url_application_volunteer_list():
 
 
 @pytest.fixture
-def application_volunteer_data():
+def image_content():
+    # Мини-гифка 1x1 px
+    return (
+        b'\x47\x49\x46\x38\x39\x61\x01\x00\x01\x00\x80\xff\x00'
+        b'\xff\xff\xff\x00\x00\x00\x21\xf9\x04\x01\x0a\x00\x01'
+        b'\x00\x2c\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02'
+        b'\x44\x01\x00\x3b'
+    )
+
+
+@pytest.fixture
+def avatar_image(image_content):
+    return SimpleUploadedFile('avatar.gif', image_content, content_type='image/gif')
+
+
+@pytest.fixture
+def application_volunteer_data(avatar_image):
     """
     Предоставляет словарь с валидными данными для создания заявки волонтера.
     Используется в тестах для отправки POST-запросов на создание заявки волонтера.
@@ -28,6 +45,7 @@ def application_volunteer_data():
         'previous_org': 'Газпром',
         'experience': 'Целыми днями считал деньги, выводил зарубеж - в офшоры;!',
         'accept_confidential_policy': 'true',
+        'avatar': avatar_image,
     }
 
 

@@ -41,7 +41,6 @@ class UserFieldsMixin(models.Model):
             ),
             validate_username,
         ),
-        blank=True,
     )
     phone = models.CharField(
         'Телефон',

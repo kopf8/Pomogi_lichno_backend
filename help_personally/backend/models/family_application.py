@@ -45,7 +45,6 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
             ),
             validate_address,
         ),
-        blank=True,
     )
     address = models.CharField(
         verbose_name='Адрес',

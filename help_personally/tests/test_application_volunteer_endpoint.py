@@ -1,4 +1,6 @@
 import pytest
+from django.core.files.uploadedfile import SimpleUploadedFile
+
 from backend.models import VolunteerApplication
 
 
@@ -89,7 +91,8 @@ def test_missing_field_application_volonteer(
     """
     if model_field in application_volunteer_data and model_field not in [
         'id',
-        'middle_name',
+        'previous_org',
+        'experience',
     ]:
         del application_volunteer_data[model_field]
         response = client.post(
@@ -149,7 +152,7 @@ def test_create_application_volunteer_with_the_same_email(
 
 @pytest.mark.django_db
 def test_create_application_volunteer_with_the_different_email_and_phone(
-    client, url_application_volunteer_list, application_volunteer_data
+    client, url_application_volunteer_list, application_volunteer_data, image_content
 ):
     """
     Тестирует успешное создание новой заявки волонтера через POST-запрос
@@ -159,6 +162,9 @@ def test_create_application_volunteer_with_the_different_email_and_phone(
     response = client.post(url_application_volunteer_list, application_volunteer_data)
     application_volunteer_data['phone'] = '+79113422335'
     application_volunteer_data['email'] = 'user@nowhere.org'
+    application_volunteer_data['avatar'] = SimpleUploadedFile(
+        'avatar2.gif', image_content, content_type='image/gif'
+    )
     response = client.post(url_application_volunteer_list, application_volunteer_data)
     assert response.status_code == 201, (
         f'POST-запрос должен вернуть 201 CREATED, {response.status_code}'
