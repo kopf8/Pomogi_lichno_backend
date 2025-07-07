@@ -453,10 +453,10 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
         return f'Уже собрано {obj.current_amount} из {obj.total_amount} ₽'
 
     def get_help_link(self, obj):
-        return reverse('family_request-detail', kwargs={'pk': obj.id})
+        return reverse('api:family_request-detail', kwargs={'pk': obj.id})
 
     def get_history_link(self, obj):
-        return reverse('family_request-detail', kwargs={'pk': obj.id}) + '#history/'
+        return reverse('api:family_request-detail', kwargs={'pk': obj.id}) + '#history/'
 
 
 class FamilyImageSerializer(serializers.ModelSerializer):
@@ -497,8 +497,8 @@ class ShareLinkIncrementSerializer(serializers.Serializer):
         required=True,
         error_messages={
             'required': 'Параметр icon обязателен в PATCH-запросе.',
-            'invalid_choice': 'Выбрана неправильная иконка.'
-        }
+            'invalid_choice': 'Выбрана неправильная иконка.',
+        },
     )
 
     def validate_icon(self, value):

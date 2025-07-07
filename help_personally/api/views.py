@@ -354,22 +354,6 @@ class QuestionViewSet(viewsets.ModelViewSet):
     http_method_names = ['post']
 
 
-class FamilyCommentsViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для комментариев для семьи:
-    - get_queryset : Возвращает только комментарии, относящиеся к конкретной семье.
-    """
-
-    serializer_class = FamilyCommentsSerializer
-
-    def get_queryset(self):
-        family_id = self.kwargs.get('family_id')
-        if family_id is None:
-            return FamilyCardComments.objects.none()
-        return FamilyCardComments.objects.filter(family_id=family_id).order_by(
-            '-created_at'
-        )
-
-
 class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для отображения сборов средств.
 
@@ -560,7 +544,7 @@ class ShareLinkViewSet(APIView):
 
     def get(self, request):
         """Возвращает список всех ссылок для "поделиться"
-           с общим количеством поделившихся."""
+        с общим количеством поделившихся."""
 
         queryset = ShareLink.objects.all()
 
@@ -569,21 +553,16 @@ class ShareLinkViewSet(APIView):
                 {
                     'icons_links': [],
                     'total_count': 0,
-                    'message': 'Объекты иконок-ссылок не найдены в БД'
+                    'message': 'Объекты иконок-ссылок не найдены в БД',
                 },
-                status=status.HTTP_200_OK
+                status=status.HTTP_200_OK,
             )
 
         serializer = ShareLinkSerializer(queryset, many=True)
 
-        total_count = queryset.aggregate(
-            total=Sum('count')
-        )['total'] or 0
+        total_count = queryset.aggregate(total=Sum('count'))['total'] or 0
 
-        response_data = {
-            'icons_links': serializer.data,
-            'total_count': total_count
-        }
+        response_data = {'icons_links': serializer.data, 'total_count': total_count}
         return Response(response_data, status=status.HTTP_200_OK)
 
     @swagger_auto_schema(
@@ -593,12 +572,12 @@ class ShareLinkViewSet(APIView):
         responses={
             200: openapi.Response(
                 description='Счётчик count для объекта с '
-                            'запрошенной icon увеличен на 1',
-                schema=ShareLinkSerializer
+                'запрошенной icon увеличен на 1',
+                schema=ShareLinkSerializer,
             ),
             400: openapi.Response(description='Валидация завершилась с ошибкой'),
-            404: openapi.Response(description='Объект с запрошенной icon не найден')
-        }
+            404: openapi.Response(description='Объект с запрошенной icon не найден'),
+        },
     )
     def patch(self, request):
         """Увеличивает счетчик count для объекта с указанным icon."""
@@ -608,9 +587,9 @@ class ShareLinkViewSet(APIView):
             return Response(
                 {
                     'error': 'Валидация завершилась с ошибкой',
-                    'details': serializer.errors
+                    'details': serializer.errors,
                 },
-                status=status.HTTP_400_BAD_REQUEST
+                status=status.HTTP_400_BAD_REQUEST,
             )
 
         icon = serializer.validated_data['icon']
@@ -624,15 +603,15 @@ class ShareLinkViewSet(APIView):
             return Response(
                 {
                     'message': f'Счётчик для {share_link.label} увеличен на 1',
-                    'data': updated_serializer.data
+                    'data': updated_serializer.data,
                 },
-                status=status.HTTP_200_OK
+                status=status.HTTP_200_OK,
             )
 
         except ShareLink.DoesNotExist:
             return Response(
                 {'error': f'Объект с иконкой "{icon}" не найден'},
-                status=status.HTTP_404_NOT_FOUND
+                status=status.HTTP_404_NOT_FOUND,
             )
 
 
@@ -659,4 +638,14 @@ class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
             family_request.family.history
         )  # получаем историю из связанной FamilyCard
         serializer = FamilyHistorySerializer({'history': history})
+        return Response(serializer.data)
+
+    @action(detail=True, methods=('get',), url_path='comments')
+    def comments(self, request, pk=None):
+        """Комментарии к семье."""
+        family_request = self.get_object()
+        comments = FamilyCardComments.objects.filter(family=family_request.family)
+        serializer = FamilyCommentsSerializer(
+            comments, many=True, context={'request': request}
+        )
         return Response(serializer.data)
