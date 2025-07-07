@@ -14,7 +14,7 @@ class UserFieldsMixin(models.Model):
         validators=(
             MaxLengthValidator(
                 NAME_MAX_LENGTH,
-                f'Длина имени не может быть больше {NAME_MAX_LENGTH}.',
+                f'Длина имени не может быть больше {NAME_MAX_LENGTH} символов.',
             ),
             validate_username,
         ),
@@ -24,7 +24,7 @@ class UserFieldsMixin(models.Model):
         validators=(
             MaxLengthValidator(
                 NAME_MAX_LENGTH,
-                f'Длина фамилии не может быть больше {NAME_MAX_LENGTH}.',
+                f'Длина фамилии не может быть больше {NAME_MAX_LENGTH} символов.',
             ),
             validate_username,
         ),
@@ -34,7 +34,7 @@ class UserFieldsMixin(models.Model):
         validators=(
             MaxLengthValidator(
                 NAME_MAX_LENGTH,
-                f'Длина отчества не может быть больше {NAME_MAX_LENGTH}.',
+                f'Длина отчества не может быть больше {NAME_MAX_LENGTH} символов.',
             ),
             validate_username,
         ),

@@ -29,7 +29,7 @@ class FamilyCard(CreatedUpdatedMixin):
         validators=(
             MaxLengthValidator(
                 SHORT_TEXT_MAX_LENGTH,
-                f'Длина фамилии не может быть больше {SHORT_TEXT_MAX_LENGTH}.',
+                f'Длина фамилии не может быть больше {SHORT_TEXT_MAX_LENGTH} символов.',
             ),
             validate_username,
         ),

@@ -50,7 +50,7 @@ class FamilyRequest(CreatedUpdatedMixin):
         validators=(
             MaxLengthValidator(
                 SHORT_TEXT_MAX_LENGTH,
-                f'Длина не может быть больше {SHORT_TEXT_MAX_LENGTH}.',
+                f'Длина не может быть больше {SHORT_TEXT_MAX_LENGTH} символов.',
             ),
         ),
         blank=True,

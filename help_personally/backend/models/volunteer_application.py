@@ -39,7 +39,7 @@ class VolunteerApplication(
         validators=(
             MaxLengthValidator(
                 NAME_MAX_LENGTH,
-                f'Длина рода занятий не может быть больше {NAME_MAX_LENGTH}.',
+                f'Длина рода занятий не может быть больше {NAME_MAX_LENGTH} символов.',
             ),
             validate_username,
         ),
@@ -52,7 +52,7 @@ class VolunteerApplication(
         validators=(
             MaxLengthValidator(
                 NAME_MAX_LENGTH,
-                f'Длина названия не может быть больше {NAME_MAX_LENGTH}.',
+                f'Длина названия не может быть больше {NAME_MAX_LENGTH} символов.',
             ),
             validate_username,
         ),
@@ -67,7 +67,7 @@ class VolunteerApplication(
         validators=(
             MaxLengthValidator(
                 TEXT_MAX_LENGTH,
-                f'Длина описания не может быть больше {TEXT_MAX_LENGTH}.',
+                f'Длина описания не может быть больше {TEXT_MAX_LENGTH} символов.',
             ),
         ),
     )
