@@ -1,14 +1,13 @@
 """Валидаторы."""
 
 import re
-from datetime import datetime,date
+from datetime import datetime, date
 from urllib.parse import urlparse
 
 from django.core.exceptions import ValidationError
 from django.core.validators import URLValidator
 
 from .constants import (
-    NAME_MAX_LENGTH,
     EMAIL_MAX_LENGTH,
     PASSWORD_MAX_LENGTH,
     DomainNames,
@@ -19,10 +18,6 @@ from .constants import (
 
 def validate_username(username):
     """Проверка имени."""
-    if len(username) > NAME_MAX_LENGTH:
-        raise ValidationError(
-            f'Длина имени не должна превышать {NAME_MAX_LENGTH} символов.'
-        )
     if not re.fullmatch(r'^[\w.\-\u2013\u2014\s]+$', username):
         raise ValidationError('Имя содержит недопустимые символы.')
     return username

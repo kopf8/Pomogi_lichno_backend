@@ -37,11 +37,10 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
 
     district = models.CharField(
         verbose_name='Район',
-        max_length=NAME_MAX_LENGTH,
         validators=(
             MaxLengthValidator(
                 NAME_MAX_LENGTH,
-                f'Длина названия не может быть больше {NAME_MAX_LENGTH}.',
+                f'Длина названия не может быть больше {NAME_MAX_LENGTH} символов.',
             ),
             validate_address,
         ),
@@ -52,7 +51,7 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
         validators=(
             MaxLengthValidator(
                 TEXT_MAX_LENGTH,
-                f'Длина адреса не может быть больше {TEXT_MAX_LENGTH}.',
+                f'Длина адреса не может быть больше {TEXT_MAX_LENGTH} символов.',
             ),
             validate_address,
         ),
@@ -62,7 +61,7 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
         validators=(
             MaxLengthValidator(
                 LONG_TEXT_MAX_LENGTH,
-                f'Длина описания не может быть больше {LONG_TEXT_MAX_LENGTH}.',
+                f'Длина описания не может быть больше {LONG_TEXT_MAX_LENGTH} символов.',
             ),
         ),
     )

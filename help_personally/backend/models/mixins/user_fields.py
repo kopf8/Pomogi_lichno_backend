@@ -11,7 +11,6 @@ from backend.validators import validate_username, validate_gap_in_value
 class UserFieldsMixin(models.Model):
     first_name = models.CharField(
         verbose_name='Имя',
-        max_length=NAME_MAX_LENGTH,
         validators=(
             MaxLengthValidator(
                 NAME_MAX_LENGTH,
@@ -22,7 +21,6 @@ class UserFieldsMixin(models.Model):
     )
     last_name = models.CharField(
         verbose_name='Фамилия',
-        max_length=NAME_MAX_LENGTH,
         validators=(
             MaxLengthValidator(
                 NAME_MAX_LENGTH,
@@ -33,7 +31,6 @@ class UserFieldsMixin(models.Model):
     )
     middle_name = models.CharField(
         verbose_name='Отчество',
-        max_length=NAME_MAX_LENGTH,
         validators=(
             MaxLengthValidator(
                 NAME_MAX_LENGTH,
@@ -45,11 +42,11 @@ class UserFieldsMixin(models.Model):
     phone = models.CharField(
         'Телефон',
         validators=(validate_international_phonenumber, validate_gap_in_value),
-        max_length=16,  # + и до 15 цифр
         unique=True,
         null=False,
         blank=False,
         help_text='Формат ввода номера: <+79104366339>',
+        error_messages={'unique': 'Такой телефон уже существует.'},
     )
     email = models.EmailField(
         verbose_name='Емайл',
@@ -57,14 +54,14 @@ class UserFieldsMixin(models.Model):
         blank=False,
         null=False,
         help_text='Формат ввода email: <user@maildomain.org>',
+        error_messages={'unique': 'Такой емайл уже существует.'},
     )
     city = models.CharField(
         verbose_name='Город',
-        max_length=NAME_MAX_LENGTH,
         validators=(
             MaxLengthValidator(
                 NAME_MAX_LENGTH,
-                f'Длина названия не может быть больше {NAME_MAX_LENGTH}.',
+                f'Длина названия не может быть больше {NAME_MAX_LENGTH} символов.',
             ),
             validate_username,
         ),

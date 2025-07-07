@@ -4,6 +4,7 @@ from .family_card import FamilyCard
 from .mixins.user_fields import UserFieldsMixin
 from .mixins.confidential_policy import ConfidentialPolicyMixin
 from .mixins.created_updated import CreatedUpdatedMixin
+from backend.constants import DESCRIPTION_HELP_FIELD
 
 
 class HelpPersonally(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMixin):
@@ -17,7 +18,9 @@ class HelpPersonally(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMix
         help_text='Какой семье хотите помочь?',
     )
     description_help = models.TextField(
-        'Описание помощи', help_text='Расскажите, почему и как бы вы хотели помочь'
+        'Описание помощи',
+        help_text='Расскажите, почему и как бы вы хотели помочь',
+        max_length=DESCRIPTION_HELP_FIELD,
     )
 
     class Meta:
