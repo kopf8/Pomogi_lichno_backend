@@ -78,6 +78,7 @@ INSTALLED_APPS = [
     'mdeditor',
     'phonenumber_field',
     'django_filters',
+    'admin_reorder',
 ]
 
 MIDDLEWARE = [
@@ -88,6 +89,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'admin_reorder.middleware.ModelAdminReorder',
 ]
 
 ROOT_URLCONF = 'help_personally.urls'
@@ -245,3 +247,72 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 REST_FRAMEWORK = {
     'DEFAULT_FILTER_BACKENDS': ('django_filters.rest_framework.DjangoFilterBackend',),
 }
+
+
+ADMIN_REORDER = (
+    # Reorder app models
+    {
+        'app': 'backend',
+        'label': 'Комментарии и вопросы посетителей',
+        'models': (
+            'backend.Question',
+            'backend.BlogComment',
+            'backend.FamilyCardComments',
+        ),
+    },
+    {
+        'app': 'backend',
+        'label': 'Семьи и заявки',
+        'models': (
+            'backend.FamilyApplication',
+            'backend.FamilyRequest',
+            'backend.FamilyCard',
+            'backend.FamilyImage',
+            'backend.HelpPersonally',
+            'backend.HelpedOffline',
+            'backend.Donation',
+        ),
+    },
+    {
+        'app': 'backend',
+        'label': 'Наполнение сайта',
+        'models': (
+            'backend.MDContent',
+            'backend.Requisites',
+            'backend.Contacts',
+            'backend.Reports',
+            'backend.Document',
+            'backend.FrequentQuestion',
+            'backend.Blog',
+        ),
+    },
+    {
+        'app': 'backend',
+        'label': 'Команда и волонтеры',
+        'models': (
+            'backend.TeamMember',
+            'backend.TeamMemberTitle',
+            'backend.VolunteerApplication',
+        ),
+    },
+
+    # Exclude models
+    {
+        'app': 'backend',
+        'label': 'Вспомогательные разделы',
+        'models': (
+            'backend.Document',
+            'backend.AboutImage',
+            'backend.Gallery',
+            'backend.GalleryImage',
+            'backend.RequestImage',
+            'backend.SocialLink',
+            'backend.ShareLink',
+            'backend.VkVideoLink',
+        ),
+    },
+
+    # Keep original label and models
+    'auth',
+
+)
