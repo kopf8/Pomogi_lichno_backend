@@ -14,3 +14,6 @@ class FamilyCardComments(AbstractComment):
     class Meta:
         verbose_name = 'Комментарий к семье'
         verbose_name_plural = 'Комментарии к семье'
+
+    def __str__(self):
+        return self.family.family_name

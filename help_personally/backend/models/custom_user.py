@@ -24,7 +24,7 @@ class CustomUser(UserFieldsMixin, AbstractUser):
         validators=(
             MaxLengthValidator(
                 NAME_MAX_LENGTH,
-                f'Длина логина не может быть больше {NAME_MAX_LENGTH}.',
+                f'Длина логина не может быть больше {NAME_MAX_LENGTH} символов.',
             ),
             validate_username,
         ),
@@ -36,7 +36,7 @@ class CustomUser(UserFieldsMixin, AbstractUser):
         validators=(
             MaxLengthValidator(
                 PASSWORD_MAX_LENGTH,
-                f'Длина пароля не может быть больше {PASSWORD_MAX_LENGTH}.',
+                f'Длина пароля не может быть больше {PASSWORD_MAX_LENGTH} символов.',
             ),
             MaxLengthPasswordValidator,
         ),
