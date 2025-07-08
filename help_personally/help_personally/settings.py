@@ -270,6 +270,7 @@ ADMIN_REORDER = (
             'backend.FamilyImage',
             'backend.HelpPersonally',
             'backend.HelpedOffline',
+            'backend.HelpedOnline',
             'backend.Donation',
         ),
     },
