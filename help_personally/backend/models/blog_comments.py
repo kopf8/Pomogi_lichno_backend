@@ -16,3 +16,6 @@ class BlogComment(AbstractComment):
     class Meta:
         verbose_name = 'Комментарий к блогу'
         verbose_name_plural = 'Комментарии к блогу'
+
+    def __str__(self):
+        return self.blog.title

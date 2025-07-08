@@ -28,4 +28,4 @@ class HelpPersonally(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMix
         verbose_name_plural = 'Помочь - лично'
 
     def __str__(self):
-        return self.family
+        return self.family.family_name
