@@ -18,8 +18,10 @@ from .constants import (
 
 def validate_username(username):
     """Проверка имени."""
-    if not re.fullmatch(r'^[\w.\-\u2013\u2014\s]+$', username):
-        raise ValidationError('Имя содержит недопустимые символы.')
+    if not re.match(r'^[А-Яа-яЁё][^.\s\d\u2013\u2014_]*$', username):
+        raise ValidationError(
+            'Имя должно начинаться с буквы и не содержать запрещенных символов.'
+        )
     return username
 
 
