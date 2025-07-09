@@ -9,7 +9,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('backend', '0055_donation'),
+        ('backend', '0055_alter_customuser_middle_name_and_more'),
     ]
 
     operations = [
