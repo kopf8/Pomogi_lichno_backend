@@ -420,7 +420,7 @@ class NeedHelpTooSerializer(serializers.ModelSerializer):
 
     def get_image(self, obj):
         """Достаем изображение семьи."""
-        family_image = obj.images.order_by('order').first()
+        family_image = obj.images.order_by('image').first()
         request = self.context.get('request')
         return request.build_absolute_uri(family_image.image.url)
 
