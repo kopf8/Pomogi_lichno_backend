@@ -46,7 +46,7 @@ class Command(BaseCommand):
                     with open(result[0], 'rb') as f:
                         vk_video.thumbnail_preview.save(
                             f'{data[6]}.webp',
-                            File(f),  # type:ignore
+                            File(f),
                         )
                     vk_video.save()
                 print('Загружено: ', VkVideoLink.objects.count())

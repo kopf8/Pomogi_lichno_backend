@@ -84,4 +84,5 @@ PAYMENT_JSON = {
         'return_url': 'https://unevenly-seasoned-cat.cloudpub.ru/confirmation',
     },
     'description': 'Заказ №666',
+    'metadata': {'family_id': '1'},
 }

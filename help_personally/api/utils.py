@@ -43,13 +43,10 @@ def get_payment_list(
     return response.json()
 
 
-def make_payment(
-    value=5000,
-):
+def make_payment():
     auth = HTTPBasicAuth(settings.YOOKASSA_USER, settings.YOOKASSA_PASSWORD)
     url = YOOKASSA_ENDPOINT
     header = {'Idempotence-Key': str(uuid.uuid4()), 'Content-Type': 'application/json'}
-    PAYMENT_JSON['amount']['value'] = value
     response = requests.post(
         url=url,
         auth=auth,
@@ -77,7 +74,7 @@ def match_list_from_api_and_from_db(action='check_only'):
     api_payment_list = response.get('items')
     created = False
     family = None
-    if len(api_payment_list) != len(db_payment_list):
+    if len(api_payment_list) != len(db_payment_list) and db_payment_list:
         for payment in api_payment_list:
             if payment['id'] not in list(db_payment_list[0]):
                 obj, created = Donation.objects.get_or_create(
@@ -98,4 +95,6 @@ def match_list_from_api_and_from_db(action='check_only'):
     }'
     if created:
         result + (f'\nВ БД отсутствует и добавлен платеж {obj} id: {payment["id"]}')
+    if not len(db_payment_list):
+        print('Проверьте настройку вэбхука, проведите тестовый платеж.')
     return len(db_payment_list)
