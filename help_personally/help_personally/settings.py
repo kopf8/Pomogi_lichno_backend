@@ -26,8 +26,10 @@ class EnvSettings(BaseSettings):
     db_user: str | None = 'my_user'
     db_pass: SecretStr | None = get_random_secret_key()
     debug: bool | None = True
-    allowed_hosts: list[str] = ['127.0.0.1', 'localhost']
+    allowed_hosts: list[str] | None = '["127.0.0.1", "localhost"]'
     csrf_trusted_origins: list[str] = []
+    yookassa_user: str | None = 'yookassa_user'
+    yookassa_password: str | None = 'yookassa_password'
 
     email_backend: str = 'django.core.mail.backends.console.EmailBackend'
     email_use_ssl: bool = True
@@ -37,7 +39,6 @@ class EnvSettings(BaseSettings):
     email_host_user: str = 'ваш_email@gmail.com'
     email_host_password: str = 'ваш_пароль'
     default_from_email: str = 'ваш_email@gmail.com'
-
     model_config = SettingsConfigDict(
         env_file='.env',  # файл с переменными окружения
         env_file_encoding='utf-8',
@@ -241,6 +242,8 @@ EMAIL_HOST_USER = env_settings.email_host_user
 EMAIL_HOST_PASSWORD = env_settings.email_host_password
 DEFAULT_FROM_EMAIL = env_settings.default_from_email
 ADMIN_EMAIL = env_settings.admin_email
+YOOKASSA_USER = env_settings.yookassa_user
+YOOKASSA_PASSWORD = env_settings.yookassa_password
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 

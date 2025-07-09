@@ -27,6 +27,7 @@ from backend.models import (
     FamilyCard,
     ShareLink,
     FamilyImage,
+    Donation,
 )
 
 
@@ -508,3 +509,64 @@ class ShareLinkIncrementSerializer(serializers.Serializer):
                 f'Объект с иконкой "{value}" не найден в БД'
             )
         return value
+
+
+class FamilySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FamilyCard
+
+
+class DonationSerializer(
+    serializers.ModelSerializer,
+):
+    """Сериализатор для модели Donation."""
+
+    id = serializers.CharField(
+        source='yookassa_payment_id',
+    )
+    created_at = serializers.CharField(
+        source='yookassa_created_at',
+    )
+    amount = serializers.DictField(
+        required=False,
+    )
+    metadata = serializers.DictField(
+        required=False,
+    )
+    #    family = FamilySerializer(read_only=True, many=True)
+
+    class Meta:
+        model = Donation
+        fields = (
+            'id',
+            'created_at',
+            'amount',
+            'metadata',
+            'status',
+            'description',
+            'value',
+            'family',
+        )
+
+    def to_internal_value(self, data):
+        internal_value = {
+            'id': data['id'],
+            'created_at': data['created_at'],
+            'status': data['status'],
+            'value': data['amount']['value'],
+            'currency': data['amount']['currency'],
+            'description': data['description'],
+            'family': list(data['metadata']['family_id']),
+        }
+        return super().to_internal_value(internal_value)
+
+
+class NotificationSerializer(serializers.Serializer):
+    object = DonationSerializer()
+
+    class Meta:
+        fields = (
+            'type',
+            'event',
+            'object',
+        )

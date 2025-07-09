@@ -37,6 +37,7 @@ from backend.models import (
     FamilyCard,
     ShareLink,
     FamilyImage,
+    Donation,
 )
 
 from .constants import (
@@ -78,6 +79,7 @@ from .serializers import (
     FamilyRequestSerializer,
     FamilyImageSerializer,
     FamilyHistorySerializer,
+    DonationSerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -640,6 +642,7 @@ class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
         serializer = FamilyHistorySerializer({'history': history})
         return Response(serializer.data)
 
+
     @action(detail=True, methods=('get',), url_path='comments')
     def comments(self, request, pk=None):
         """Комментарии к семье."""
@@ -649,3 +652,38 @@ class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
             comments, many=True, context={'request': request}
         )
         return Response(serializer.data)
+
+
+class DonationViewSet(CreateModelMixin, GenericViewSet):
+    """ViewSet для обработки платежа когда он приходит на эндпоинт от юкассы."""
+
+    queryset = Donation.objects.all()
+    serializer_class = DonationSerializer
+
+    @swagger_auto_schema(
+        operation_description=(
+            'Создаёт новый платеж когда он приходит на эндпоинт от юкассы. '
+            'Возвращает код 200 и headers.'
+        ),
+        responses={200: header_schema},
+    )
+    def create(self, request, *args, **kwargs):
+        """
+        Создаёт новый платеж когда он приходит на эндпоинт от юкассы.
+
+        Args:
+            request: HTTP-запрос с данными платежа.
+            *args: Дополнительные аргументы.
+            **kwargs: Дополнительные именованные аргументы.
+
+        Returns:
+            Response: {200: headers}.
+        """
+        if request.data.get('event') == 'payment.succeeded':
+            serializer = self.get_serializer(data=request.data.get('object'))
+            serializer.is_valid(raise_exception=True)
+            serializer.save()
+            headers = self.get_success_headers(serializer.data)
+            return Response(status=status.HTTP_200_OK, headers=headers)
+        else:
+            return Response(status=status.HTTP_400_BAD_REQUEST)

@@ -31,6 +31,7 @@ from .models import (
     HelpedOnline,
     HelpPersonally,
     ShareLink,
+    Donation,
 )
 
 
@@ -507,3 +508,31 @@ class ShareLinkAdmin(admin.ModelAdmin):
         'count',
     )
     ordering = ('-id',)
+
+
+class FamilyCardInline(admin.TabularInline):
+    model = Donation.family.through
+    extra = 0
+
+
+@admin.register(Donation)
+class DonationAdmin(admin.ModelAdmin):
+    exclude = ('family',)
+    inlines = (FamilyCardInline,)
+    list_display = (
+        'id',
+        'yookassa_payment_id',
+        'yookassa_created_at',
+        'value',
+        'currency',
+        'status',
+        'description',
+        'offline',
+        'created_at',
+        'updated_at',
+    )
+    readonly_fields = [
+        'created_at',
+        'updated_at',
+    ]
+    ordering = ('-yookassa_created_at',)
