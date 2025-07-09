@@ -532,7 +532,7 @@ class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
                 FamilyRequest.Status.NEW,
                 FamilyRequest.Status.PROCESSING,
             ],
-        )[:NEED_HELP_TOO_SLICE]
+        ).distinct()[:NEED_HELP_TOO_SLICE]
 
 
 class ShareLinkViewSet(APIView):
@@ -641,7 +641,6 @@ class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
         )  # получаем историю из связанной FamilyCard
         serializer = FamilyHistorySerializer({'history': history})
         return Response(serializer.data)
-
 
     @action(detail=True, methods=('get',), url_path='comments')
     def comments(self, request, pk=None):
