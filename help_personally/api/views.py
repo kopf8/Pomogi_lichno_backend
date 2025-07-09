@@ -527,12 +527,16 @@ class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = NeedHelpTooSerializer
 
     def get_queryset(self):
-        return FamilyCard.objects.filter(
-            requests__status__in=[
-                FamilyRequest.Status.NEW,
-                FamilyRequest.Status.PROCESSING,
-            ],
-        ).distinct()[:NEED_HELP_TOO_SLICE]
+        return (
+            FamilyCard.objects.filter(
+                requests__status__in=[
+                    FamilyRequest.Status.NEW,
+                    FamilyRequest.Status.PROCESSING,
+                ],
+            )
+            .distinct()
+            .order_by('id')[:NEED_HELP_TOO_SLICE]
+        )
 
 
 class ShareLinkViewSet(APIView):
