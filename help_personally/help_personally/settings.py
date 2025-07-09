@@ -26,7 +26,7 @@ class EnvSettings(BaseSettings):
     db_user: str | None = 'my_user'
     db_pass: SecretStr | None = get_random_secret_key()
     debug: bool | None = True
-    allowed_hosts: list[str] | None = ["127.0.0.1", "localhost"]
+    allowed_hosts: list[str] | None = ['127.0.0.1', 'localhost']
     csrf_trusted_origins: list[str] = []
     yookassa_user: str | None = 'yookassa_user'
     yookassa_password: str | None = 'yookassa_password'
