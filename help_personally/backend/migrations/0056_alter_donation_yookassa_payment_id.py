@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('backend', '0055_donation'),
+        ('backend', '0056_alter_customuser_city_alter_customuser_email_and_more'),
     ]
 
     operations = [

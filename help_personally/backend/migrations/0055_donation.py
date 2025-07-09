@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('backend', '0054_sharelink'),
+        ('backend', '0055_alter_customuser_middle_name_and_more'),
     ]
 
     operations = [
@@ -19,7 +19,7 @@ class Migration(migrations.Migration):
                 ('yookassa_payment_id', models.CharField(default='<function uuid4 at 0x7f5df5b76480>', max_length=128, unique=True, verbose_name='ID доната в юкассе')),
                 ('yookassa_created_at', models.DateTimeField(verbose_name='Дата создания в юкассе')),
                 ('value', models.DecimalField(decimal_places=2, max_digits=10, verbose_name='Сумма')),
-                ('currency', models.CharField(choices=[('RUB', '₽'), ('¥', '¥')], default='RUB', max_length=3, verbose_name='Валюта')),
+                ('currency', models.CharField(choices=[('RUB', '₽')], default='RUB', max_length=3, verbose_name='Валюта')),
                 ('status', models.CharField(choices=[('pending', 'pending'), ('canceled', 'canceled'), ('succeeded', 'succeeded')], max_length=9, verbose_name='Статус')),
                 ('description', models.CharField(max_length=255, verbose_name='Описание')),
                 ('offline', models.BooleanField(default=False, verbose_name='Офлайн')),
