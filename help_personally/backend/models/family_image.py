@@ -4,6 +4,7 @@ from django.db import models
 from django.conf import settings
 
 from .family_card import FamilyCard
+from backend.constants import SHORT_TEXT_MAX_LENGTH
 
 
 class FamilyImage(models.Model):
@@ -19,6 +20,12 @@ class FamilyImage(models.Model):
         verbose_name='Изображение',
         upload_to=settings.FAMILY_IMAGES_FOLDER,
     )
+    title = models.CharField(
+        verbose_name='Заголовок',
+        max_length=SHORT_TEXT_MAX_LENGTH,
+        blank=False,
+    )
+    link = models.URLField(verbose_name='Ссылка', blank=True, null=True)
 
     class Meta:
         ordering = ('id',)

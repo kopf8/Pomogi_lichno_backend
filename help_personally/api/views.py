@@ -36,7 +36,6 @@ from backend.models import (
     HelpPersonally,
     FamilyCard,
     ShareLink,
-    FamilyImage,
     Donation,
 )
 
@@ -77,7 +76,6 @@ from .serializers import (
     ShareLinkSerializer,
     ShareLinkIncrementSerializer,
     FamilyRequestSerializer,
-    FamilyImageSerializer,
     FamilyHistorySerializer,
     DonationSerializer,
 )
@@ -627,15 +625,6 @@ class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = FamilyRequest.objects.all()
     serializer_class = FamilyRequestSerializer
-
-    @action(detail=True, methods=('get',), url_path='photos')
-    def photos(self, request, pk=None):
-        family_request = self.get_object()
-        images = FamilyImage.objects.filter(family=family_request.family)
-        serializer = FamilyImageSerializer(
-            images, many=True, context={'request': request}
-        )
-        return Response(serializer.data)
 
     @action(detail=True, methods=('get',), url_path='history')
     def history(self, request, pk=None):

@@ -425,6 +425,35 @@ class NeedHelpTooSerializer(serializers.ModelSerializer):
         return request.build_absolute_uri(family_image.image.url)
 
 
+class FamilyImageSerializer(serializers.ModelSerializer):
+    """Сериализатор фотографий семьи, отображающихся в сборе средств."""
+
+    image = serializers.ImageField(
+        required=True,
+        use_url=True,
+    )
+    link = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FamilyImage
+        fields = (
+            'id',
+            'image',
+            'title',
+            'link',
+        )
+
+    def get_link(self, obj):
+        # Вернуть абсолютный URL к картинке
+        request = self.context.get('request')
+        if obj.image and hasattr(obj.image, 'url'):
+            url = obj.image.url
+            if request:
+                return request.build_absolute_uri(url)
+            return url
+        return ''
+
+
 class FamilyRequestSerializer(serializers.ModelSerializer):
     """Сериализатор для сбора средств."""
 
@@ -432,6 +461,7 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
     progress_text = serializers.SerializerMethodField()
     help_link = serializers.SerializerMethodField()
     history_link = serializers.SerializerMethodField()
+    images = serializers.SerializerMethodField()
 
     class Meta:
         model = FamilyRequest
@@ -445,6 +475,7 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
             'progress_text',
             'help_link',
             'history_link',
+            'images',
         )
 
     def get_family_name(self, obj):
@@ -459,16 +490,13 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
     def get_history_link(self, obj):
         return reverse('api:family_request-detail', kwargs={'pk': obj.id}) + '#history/'
 
-
-class FamilyImageSerializer(serializers.ModelSerializer):
-    """Сериализатор фотографий семьи, отображающихся в сборе средств."""
-
-    class Meta:
-        model = FamilyImage
-        fields = (
-            'id',
-            'image',
-        )
+    def get_images(self, obj):
+        # Получаем все фотографии семьи
+        photos = FamilyImage.objects.filter(family=obj.family)
+        request = self.context.get('request')
+        return FamilyImageSerializer(
+            photos, many=True, context={'request': request}
+        ).data
 
 
 class FamilyHistorySerializer(serializers.Serializer):
