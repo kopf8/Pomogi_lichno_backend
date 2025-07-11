@@ -44,6 +44,7 @@ def get_payment_list(
 
 
 def make_payment():
+    """Создает платеж. Используется для настройки отладки вэбхука."""
     auth = HTTPBasicAuth(settings.YOOKASSA_USER, settings.YOOKASSA_PASSWORD)
     url = YOOKASSA_ENDPOINT
     header = {'Idempotence-Key': str(uuid.uuid4()), 'Content-Type': 'application/json'}
@@ -62,6 +63,7 @@ def make_payment():
 
 
 def match_list_from_api_and_from_db(action='check_only'):
+    """Сравнивает список уникальных ID платежей. При отсутствии в БД создает."""
     start_list = datetime.now() - timedelta(days=2) + timedelta(hours=3)
     response = get_payment_list(
         start=start_list.isoformat(), status='succeeded', limit=100

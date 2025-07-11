@@ -561,7 +561,6 @@ class DonationSerializer(
     metadata = serializers.DictField(
         required=False,
     )
-    #    family = FamilySerializer(read_only=True, many=True)
 
     class Meta:
         model = Donation
@@ -577,6 +576,11 @@ class DonationSerializer(
         )
 
     def to_internal_value(self, data):
+        metadata = data['metadata']
+        if not metadata or 'family_id' not in metadata:
+            family_id = []
+        else:
+            family_id = [metadata['family_id']]
         internal_value = {
             'id': data['id'],
             'created_at': data['created_at'],
@@ -584,8 +588,9 @@ class DonationSerializer(
             'value': data['amount']['value'],
             'currency': data['amount']['currency'],
             'description': data['description'],
-            'family': list(data['metadata']['family_id']),
+            'family': family_id,
         }
+        print(internal_value)
         return super().to_internal_value(internal_value)
 
 
