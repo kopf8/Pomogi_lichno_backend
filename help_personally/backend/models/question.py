@@ -1,5 +1,11 @@
 from django.db import models
+from django.core.validators import MaxLengthValidator
+
+from phonenumber_field.validators import validate_international_phonenumber
+
 from backend.models.mixins import UserFieldsMixin, ConfidentialPolicyMixin
+from backend.validators import validate_username, validate_gap_in_value
+from backend.constants import NAME_MAX_LENGTH
 
 
 class Question(UserFieldsMixin, ConfidentialPolicyMixin):
@@ -7,11 +13,47 @@ class Question(UserFieldsMixin, ConfidentialPolicyMixin):
     Модель для хранения вопросов пользователей.
     """
 
-    first_name = models.CharField('Имя', max_length=255, blank=False)
-    last_name = models.CharField('Фамилия', max_length=255, blank=False)
-    phone = models.CharField('Телефон', max_length=20, unique=False, blank=False)
+    first_name = models.CharField(
+        'Имя',
+        blank=False,
+        validators=(
+            MaxLengthValidator(
+                NAME_MAX_LENGTH,
+                f'Длина имени не может быть больше {NAME_MAX_LENGTH} символов.',
+            ),
+            validate_username,
+        ),
+    )
+    last_name = models.CharField(
+        'Фамилия',
+        blank=False,
+        validators=(
+            MaxLengthValidator(
+                NAME_MAX_LENGTH,
+                f'Длина фамилии не может быть больше {NAME_MAX_LENGTH} символов.',
+            ),
+            validate_username,
+        ),
+    )
+    phone = models.CharField(
+        'Телефон',
+        unique=False,
+        blank=False,
+        validators=(validate_international_phonenumber, validate_gap_in_value),
+        help_text='Формат ввода номера: <+79104366339>',
+    )
     email = models.EmailField('Email', blank=False, unique=False)
-    city = models.CharField('Город', max_length=255, blank=False)
+    city = models.CharField(
+        'Город',
+        blank=False,
+        validators=(
+            MaxLengthValidator(
+                NAME_MAX_LENGTH,
+                f'Длина названия не может быть больше {NAME_MAX_LENGTH} символов.',
+            ),
+            validate_username,
+        ),
+    )
 
     question = models.TextField(verbose_name='Ваш вопрос')
 
