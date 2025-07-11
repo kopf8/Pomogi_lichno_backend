@@ -49,4 +49,5 @@ tzdata==2025.2
 uritemplate==4.1.1
 virtualenv==20.31.0
 types-requests==2.32.4.20250611
+reportlab==4.4.2
 django-modeladmin-reorder @ git+https://github.com/nicolochiellini/django-modeladmin-reorder@2fe2bf5ea17ab21a588682c9c20fe038a4dd4ac5

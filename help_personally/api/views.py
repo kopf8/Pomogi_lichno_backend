@@ -1,7 +1,10 @@
 from django.core.mail import send_mail
 from django.conf import settings
 from django.db.models import Sum
-from django.http import FileResponse
+from django.http import FileResponse, HttpResponse
+from io import BytesIO
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfgen import canvas
 from django.template.loader import render_to_string
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
@@ -94,6 +97,28 @@ class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = Requisites.objects.all()
     serializer_class = RequisitesSerializer
+
+    @action(detail=False, methods=['get'], url_path='download_pdf')
+    def download_pdf(self, request):
+        requisites = self.queryset.first()
+        serializer = self.get_serializer(requisites)
+        buffer = BytesIO()
+        pdf_canvas = canvas.Canvas(buffer, pagesize=A4)
+        pdf_canvas.setFont('Arial', 12)
+        y_position = 800
+        data = serializer.data
+        for key, value in data.items():
+            text = f'{key}:{value}'
+            pdf_canvas.drawString(50, y_position, text)
+            y_position -= 20
+        pdf_canvas.showPage()
+        pdf_canvas.save()
+        buffer.seek(0)
+        return HttpResponse(
+            buffer.getvalue(),
+            content_type='application/pdf',
+            headers={'Content-Disposition': 'attachment; filename="requisites.pdf"'},
+        )
 
 
 class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
