@@ -462,6 +462,7 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
     help_link = serializers.SerializerMethodField()
     history_link = serializers.SerializerMethodField()
     images = serializers.SerializerMethodField()
+    comments = serializers.SerializerMethodField()
 
     class Meta:
         model = FamilyRequest
@@ -476,6 +477,7 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
             'help_link',
             'history_link',
             'images',
+            'comments',
         )
 
     def get_family_name(self, obj):
@@ -489,6 +491,9 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
 
     def get_history_link(self, obj):
         return reverse('api:family_request-detail', kwargs={'pk': obj.id}) + '#history/'
+
+    def get_comments(self, obj):
+        return reverse('api:family_request-detail', kwargs={'pk': obj.id}) + 'comments/'
 
     def get_images(self, obj):
         # Получаем все фотографии семьи
