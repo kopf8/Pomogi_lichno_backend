@@ -3,8 +3,6 @@ from django.conf import settings
 from django.db.models import Sum
 from django.http import FileResponse, HttpResponse
 from io import BytesIO
-from reportlab.lib.pagesizes import A4
-from reportlab.pdfgen import canvas
 from django.template.loader import render_to_string
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
@@ -14,6 +12,10 @@ from rest_framework.mixins import CreateModelMixin
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import GenericViewSet
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from django_filters.rest_framework import DjangoFilterBackend
 
 from backend.models import (
@@ -102,11 +104,14 @@ class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
     def download_pdf(self, request):
         requisites = self.queryset.first()
         serializer = self.get_serializer(requisites)
+        data = serializer.data
+
         buffer = BytesIO()
+        pdfmetrics.registerFont(TTFont('Arial', 'Arial.ttf'))
         pdf_canvas = canvas.Canvas(buffer, pagesize=A4)
         pdf_canvas.setFont('Arial', 12)
         y_position = 800
-        data = serializer.data
+
         for key, value in data.items():
             text = f'{key}:{value}'
             pdf_canvas.drawString(50, y_position, text)
@@ -114,6 +119,7 @@ class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
         pdf_canvas.showPage()
         pdf_canvas.save()
         buffer.seek(0)
+
         return HttpResponse(
             buffer.getvalue(),
             content_type='application/pdf',
