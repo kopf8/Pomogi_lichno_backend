@@ -25,7 +25,6 @@ class FamilyImage(models.Model):
         max_length=SHORT_TEXT_MAX_LENGTH,
         blank=False,
     )
-    link = models.URLField(verbose_name='Ссылка', blank=True, null=True)
 
     class Meta:
         ordering = ('id',)

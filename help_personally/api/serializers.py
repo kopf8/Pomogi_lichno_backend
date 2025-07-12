@@ -432,7 +432,6 @@ class FamilyImageSerializer(serializers.ModelSerializer):
         required=True,
         use_url=True,
     )
-    link = serializers.SerializerMethodField()
 
     class Meta:
         model = FamilyImage
@@ -440,18 +439,7 @@ class FamilyImageSerializer(serializers.ModelSerializer):
             'id',
             'image',
             'title',
-            'link',
         )
-
-    def get_link(self, obj):
-        # Вернуть абсолютный URL к картинке
-        request = self.context.get('request')
-        if obj.image and hasattr(obj.image, 'url'):
-            url = obj.image.url
-            if request:
-                return request.build_absolute_uri(url)
-            return url
-        return ''
 
 
 class FamilyRequestSerializer(serializers.ModelSerializer):

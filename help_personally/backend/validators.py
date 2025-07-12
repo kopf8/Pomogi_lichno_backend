@@ -27,6 +27,14 @@ def validate_username(username):
     return username
 
 
+def validate_family_name(family_name):
+    if not re.fullmatch(r'^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё\s\.\-]+$', family_name):
+        raise ValidationError(
+            'Имя должно начинаться с буквы, иметь не менее 2 символов,'
+            'допустимы точка, пробел и дефис.'
+        )
+
+
 def validate_email(email):
     """Проверка email."""
     if len(email) > EMAIL_MAX_LENGTH:

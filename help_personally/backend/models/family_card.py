@@ -6,7 +6,7 @@ from django.core.validators import (
 )
 from mdeditor.fields import MDTextField
 
-from backend.validators import validate_username
+from backend.validators import validate_family_name
 from backend.constants import (
     SHORT_TEXT_MAX_LENGTH,
     FAMILY_HISTORY_MAX_LENGTH,
@@ -31,7 +31,7 @@ class FamilyCard(CreatedUpdatedMixin):
                 SHORT_TEXT_MAX_LENGTH,
                 f'Длина фамилии не может быть больше {SHORT_TEXT_MAX_LENGTH} символов.',
             ),
-            validate_username,
+            validate_family_name,
         ),
         blank=True,
     )
