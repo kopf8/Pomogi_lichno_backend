@@ -573,7 +573,7 @@ class DonationSerializer(
         if not metadata or 'family_id' not in metadata:
             family_id = []
         else:
-            family_id = [metadata['family_id']]
+            family_id = [metadata['family_id']] if metadata['family_id'] else []
         internal_value = {
             'id': data['id'],
             'created_at': data['created_at'],
@@ -583,7 +583,6 @@ class DonationSerializer(
             'description': data['description'],
             'family': family_id,
         }
-        print(internal_value)
         return super().to_internal_value(internal_value)
 
 
