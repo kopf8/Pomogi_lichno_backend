@@ -105,7 +105,7 @@ class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
         data = serializer.data
 
         buffer = BytesIO()
-        pdfmetrics.registerFont(TTFont('Arial', 'Arial.ttf'))
+        pdfmetrics.registerFont(TTFont('DejaVuSans', 'DejaVuSans.ttf'))
         pdf_canvas = canvas.Canvas(buffer, pagesize=A4)
         pdf_canvas.setFont('Arial', 12)
         y_position = 800
