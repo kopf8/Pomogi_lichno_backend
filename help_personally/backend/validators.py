@@ -18,12 +18,12 @@ from .constants import (
 
 def validate_username(username):
     """Проверка имени."""
-    if not re.match(r'^[А-Яа-яЁё][^.\s\d\u2014_]*$', username):
+    if not re.match(r'^[А-Яа-яЁё][^.\d\u2014_]*$', username):
         raise ValidationError(
-            'Имя должно начинаться с буквы и не содержать запрещенных символов.'
+            'Поле должно начинаться с буквы и не содержать запрещенных символов.'
         )
     if re.fullmatch(r'[.\s\d\u2013\u2014\_]*', username):
-        raise ValidationError('Имя не может быть символом.')
+        raise ValidationError('Поле не может быть символом.')
     return username
 
 
@@ -38,8 +38,8 @@ def validate_email(email):
 
 def validate_address(address):
     """Проверка адреса"""
-    if not re.fullmatch(r'^[\w.,-—–\s\d]+$', address):
-        raise ValidationError('Адрес содержит недопустимые символы.')
+    if re.match(r'^[.\s\d\u2013\u2014\_-]*$', address):
+        raise ValidationError('Поле содержит недопустимые символы.')
     return address
 
 
