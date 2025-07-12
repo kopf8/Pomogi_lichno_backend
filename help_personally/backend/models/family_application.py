@@ -63,6 +63,7 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
                 LONG_TEXT_MAX_LENGTH,
                 f'Длина описания не может быть больше {LONG_TEXT_MAX_LENGTH} символов.',
             ),
+            validate_address,
         ),
     )
     status = models.CharField(

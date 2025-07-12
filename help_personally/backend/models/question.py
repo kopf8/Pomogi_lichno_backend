@@ -4,7 +4,11 @@ from django.core.validators import MaxLengthValidator
 from phonenumber_field.validators import validate_international_phonenumber
 
 from backend.models.mixins import UserFieldsMixin, ConfidentialPolicyMixin
-from backend.validators import validate_username, validate_gap_in_value
+from backend.validators import (
+    validate_username,
+    validate_gap_in_value,
+    validate_address,
+)
 from backend.constants import NAME_MAX_LENGTH
 
 
@@ -55,7 +59,9 @@ class Question(UserFieldsMixin, ConfidentialPolicyMixin):
         ),
     )
 
-    question = models.TextField(verbose_name='Ваш вопрос')
+    question = models.TextField(
+        verbose_name='Ваш вопрос', validators=(validate_address,)
+    )
 
     class Meta:
         verbose_name = 'Вопрос'
