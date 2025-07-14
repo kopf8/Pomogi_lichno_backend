@@ -6,8 +6,7 @@ from .mixins.user_fields import UserFieldsMixin
 from .mixins.confidential_policy import ConfidentialPolicyMixin
 from .mixins.created_updated import CreatedUpdatedMixin
 from backend.constants import DESC_HELP_FIELD
-
-from ..validators import validate_address
+from backend.validators import validate_address
 
 
 class HelpPersonally(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMixin):
