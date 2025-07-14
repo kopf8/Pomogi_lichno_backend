@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.utils.html import format_html, mark_safe
+from django.db.models import F, Sum
 
 
 from .models import (
@@ -215,21 +216,32 @@ class FamilyImageInline(admin.TabularInline):
     image_preview.short_description = 'Текущее фото'  # type:ignore
 
 
+class DonationInline(admin.TabularInline):
+    model = FamilyCard.donation.through
+    extra = 0
+
+
 @admin.register(FamilyCard)
 class FamilyCardAdmin(admin.ModelAdmin):
     inlines = [
         FamilyImageInline,
+        DonationInline,
     ]
     list_display = (
         'family_name',
         'is_closed',
         'created_at',
         'updated_at',
+        'current_amount',
     )
     readonly_fields = [
         'created_at',
         'updated_at',
     ]
+
+    def current_amount(self, obj):
+        value__sum = obj.donation.filter(family=obj.id).aggregate(Sum(F('value')))
+        return float(value__sum['value__sum']) if value__sum['value__sum'] else None
 
     def __str__(self):
         return (
