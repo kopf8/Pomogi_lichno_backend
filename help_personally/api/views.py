@@ -1,8 +1,7 @@
 from django.core.mail import send_mail
 from django.conf import settings
 from django.db.models import Sum
-from django.http import FileResponse, HttpResponse
-from io import BytesIO
+from django.http import FileResponse
 from django.template.loader import render_to_string
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
@@ -12,10 +11,6 @@ from rest_framework.mixins import CreateModelMixin
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import GenericViewSet
-from reportlab.lib.pagesizes import A4
-from reportlab.pdfgen import canvas
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from django_filters.rest_framework import DjangoFilterBackend
 
 from backend.models import (
@@ -101,27 +96,11 @@ class RequisitesViewSet(viewsets.ReadOnlyModelViewSet):
     @action(detail=False, methods=['get'], url_path='download_pdf')
     def download_pdf(self, request):
         requisites = self.queryset.first()
-        serializer = self.get_serializer(requisites)
-        data = serializer.data
-
-        buffer = BytesIO()
-        pdfmetrics.registerFont(TTFont('DejaVuSans', 'DejaVuSans.ttf'))
-        pdf_canvas = canvas.Canvas(buffer, pagesize=A4)
-        pdf_canvas.setFont('DejaVuSans', 12)
-        y_position = 800
-
-        for key, value in data.items():
-            text = f'{key}:{value}'
-            pdf_canvas.drawString(50, y_position, text)
-            y_position -= 20
-        pdf_canvas.showPage()
-        pdf_canvas.save()
-        buffer.seek(0)
-
-        return HttpResponse(
-            buffer.getvalue(),
-            content_type='application/pdf',
-            headers={'Content-Disposition': 'attachment; filename="requisites.pdf"'},
+        requisites.save()
+        return FileResponse(
+            requisites.pdf_file.open(),
+            as_attachment=True,
+            filename=f'{requisites.inn}_requisites.pdf',
         )
 
 

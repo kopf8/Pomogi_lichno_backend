@@ -190,7 +190,7 @@ DOCUMENT_IMAGES_FOLDER = 'document_images/'
 DOCUMENT_THUMBNAILS_FOLDER = 'document_thumbnails/'
 REPORTS_FOLDER = 'reports/'
 VK_VIDEO_THUMBNAILS_FOLDER = 'vk_video_thumbnails/'
-
+REQUISITES_FOLDER = 'requisites_pdf/'
 TEST_RUNNER = '.tests.PytestTestRunner'
 ABOUT_LARGE_IMAGE_FOLDER = 'about_image/'
 BLOG_IMAGES_FOLDER = 'blog_images/'
@@ -299,7 +299,6 @@ ADMIN_REORDER = (
             'backend.VolunteerApplication',
         ),
     },
-
     # Exclude models
     {
         'app': 'backend',
@@ -315,8 +314,6 @@ ADMIN_REORDER = (
             'backend.VkVideoLink',
         ),
     },
-
     # Keep original label and models
     'auth',
-
 )

@@ -1,4 +1,7 @@
+import os
 from django.db import models
+from django.conf import settings
+from django.core.files.base import ContentFile
 
 from backend.constants import (
     KPP_BIK_MAX_LENGTH,
@@ -8,6 +11,7 @@ from backend.constants import (
     OGRN_MAX_LENGTH,
     BANK_MAX_LENGTH,
 )
+from backend.utils import generate_pdf
 
 
 class Requisites(models.Model):
@@ -34,6 +38,9 @@ class Requisites(models.Model):
     address = models.TextField(
         'Юридический адрес',
     )
+    pdf_file = models.FileField(
+        upload_to=settings.REQUISITES_FOLDER, blank=True, null=True
+    )
 
     class Meta:
         verbose_name = 'Реквизиты'
@@ -41,3 +48,28 @@ class Requisites(models.Model):
 
     def __str__(self):
         return self.name
+
+    def save(self, *args, **kwargs):
+        data = [
+            ('Организация', self.name),
+            ('ИНН', self.inn),
+            ('КПП', self.kpp),
+            ('ОГРН/ОГРНИП', self.ogrn),
+            ('Расчётный счёт', self.current_account),
+            ('БИК', self.bik),
+            ('Банк', self.bank),
+            ('Директор', self.executive_director),
+            ('Почта', self.email),
+            ('Корреспондентский счёт', self.correspondent_account),
+            ('Юридический адрес', self.address),
+        ]
+        pdf_bytes = generate_pdf(data)
+        if self.pk:
+            old_instance = Requisites.objects.get(pk=self.pk)
+            if old_instance.pdf_file and os.path.exists(old_instance.pdf_file.path):
+                os.remove(old_instance.pdf_file.path)
+
+        self.pdf_file.save(
+            f'{self.inn}_requisites.pdf', ContentFile(pdf_bytes), save=False
+        )
+        super().save(*args, **kwargs)
