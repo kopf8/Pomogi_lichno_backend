@@ -35,7 +35,7 @@ MAX_IMAGE_SIZE: int = 10 * 1024 * 1024  # 5MB for images
 FAMILY_HISTORY_MAX_LENGTH: int = 2_500
 FAMILY_NEWS_MAX_LENGTH: int = 2_500
 
-DESCRIPTION_HELP_FIELD: int = 1_500
+DESC_HELP_FIELD: int = 1_500
 
 
 @dataclass(frozen=True)
