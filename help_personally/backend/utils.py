@@ -1,5 +1,11 @@
 """Для хранения вспомогательных классов и функций проекта."""
 
+from io import BytesIO
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
 from backend.models import FamilyApplication
 
 
@@ -66,3 +72,21 @@ class HelpedOnlineHelper:
             },
             {'count': tons_donated, 'description': cls.get_tons_text(tons_donated)},
         ]
+
+
+def generate_pdf(data):
+    """Генерирует PDF и возвращает его содержимое."""
+    buffer = BytesIO()
+    pdfmetrics.registerFont(TTFont('DejaVuSans', 'DejaVuSans.ttf'))
+    c = canvas.Canvas(buffer, pagesize=A4)
+    c.setFont('DejaVuSans', 12)
+
+    y = 800
+    for key, value in data:
+        c.drawString(50, y, f'{key}: {value}')
+        y -= 20
+
+    c.showPage()
+    c.save()
+    buffer.seek(0)
+    return buffer.read()
