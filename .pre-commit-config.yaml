@@ -8,3 +8,19 @@ repos:
       args: [ --fix ]
     # Run the formatter.
     - id: ruff-format
+- repo: local
+  hooks:
+    - id: mypy
+      name: mypy
+      #use local pip-installed mypy binary
+      entry: "mypy"
+      language: python
+      # use your preferred Python version
+      language_version: python3.12
+      additional_dependencies: ["mypy==1.16.1"]
+      types: [python]
+      # use require_serial so that script
+      # is only called once per commit
+      require_serial: true
+      # Print the number of files as a sanity-check
+      verbose: true
