@@ -633,8 +633,11 @@ class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для страницы запроса средств, в которой карточка семьи,
     фотографии, история, комментарии, фотогалерея Им также нужна помощь."""
 
-    queryset = FamilyRequest.objects.all()
     serializer_class = FamilyRequestSerializer
+
+    def get_queryset(self):
+        # Оставляем только объекты, где галочка стоит
+        return FamilyRequest.objects.filter(publish_request=True)
 
     @action(detail=True, methods=('get',), url_path='history')
     def history(self, request, pk=None):
