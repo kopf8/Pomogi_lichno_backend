@@ -83,8 +83,8 @@ def generate_pdf(data):
 
     y = 800
     for key, value in data:
-        c.drawString(50, y, f'{key}: {value}')
-        y -= 20
+        c.drawString(20, y, f'{key}: {value}')
+        y -= 25
 
     c.showPage()
     c.save()
