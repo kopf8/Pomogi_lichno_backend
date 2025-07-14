@@ -1,10 +1,12 @@
+from django.core.validators import MaxLengthValidator
 from django.db import models
 
 from .family_card import FamilyCard
 from .mixins.user_fields import UserFieldsMixin
 from .mixins.confidential_policy import ConfidentialPolicyMixin
 from .mixins.created_updated import CreatedUpdatedMixin
-from backend.constants import DESCRIPTION_HELP_FIELD
+from backend.constants import DESC_HELP_FIELD
+from backend.validators import validate_address
 
 
 class HelpPersonally(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMixin):
@@ -20,7 +22,13 @@ class HelpPersonally(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMix
     description_help = models.TextField(
         'Описание помощи',
         help_text='Расскажите, почему и как бы вы хотели помочь',
-        max_length=DESCRIPTION_HELP_FIELD,
+        validators=(
+            MaxLengthValidator(
+                DESC_HELP_FIELD,
+                f'Длина описания не может быть больше {DESC_HELP_FIELD} символов.',
+            ),
+            validate_address,
+        ),
     )
 
     class Meta:

@@ -9,7 +9,7 @@ from backend.validators import (
     validate_gap_in_value,
     validate_address,
 )
-from backend.constants import NAME_MAX_LENGTH
+from backend.constants import NAME_MAX_LENGTH, TEXT_MAX_LENGTH
 
 
 class Question(UserFieldsMixin, ConfidentialPolicyMixin):
@@ -60,7 +60,14 @@ class Question(UserFieldsMixin, ConfidentialPolicyMixin):
     )
 
     question = models.TextField(
-        verbose_name='Ваш вопрос', validators=(validate_address,)
+        verbose_name='Ваш вопрос',
+        validators=(
+            MaxLengthValidator(
+                TEXT_MAX_LENGTH,
+                f'Длина вопроса не может быть больше {TEXT_MAX_LENGTH} символов.',
+            ),
+            validate_address,
+        ),
     )
 
     class Meta:
