@@ -473,9 +473,6 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
     def get_family_name(self, obj):
         return obj.family.family_name
 
-    def get_progress_text(self, obj):
-        return f'Уже собрано {obj.current_amount} из {obj.total_amount} ₽'
-
     def get_help_link(self, obj):
         return reverse('api:family_request-detail', kwargs={'pk': obj.id})
 
@@ -494,7 +491,17 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
         ).data
 
     def get_current_amount(self, obj):
-        return Donation.objects.filter(family_request=obj.id).aggregate(Sum(F('value')))
+        value__sum = Donation.objects.filter(family_request=obj.id).aggregate(
+            Sum(F('value'))
+        )
+        return float(value__sum['value__sum']) if value__sum['value__sum'] else None
+
+    def get_progress_text(self, obj):
+        value__sum = Donation.objects.filter(family_request=obj.id).aggregate(
+            Sum(F('value'))
+        )
+        value = float(value__sum['value__sum']) if value__sum['value__sum'] else None
+        return f'Уже собрано {value} из {obj.total_amount} ₽'
 
 
 class FamilyHistorySerializer(serializers.Serializer):
