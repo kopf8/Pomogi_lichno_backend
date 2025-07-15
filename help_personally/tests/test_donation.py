@@ -54,6 +54,32 @@ def test_post_data_on_endpoint_donation_and_create_with_empty_family_id(
 
 
 @pytest.mark.django_db
+def test_post_data_on_endpoint_donation_and_create_with_empty_first_name(
+    create_family,
+    create_family_request,
+    family_url,
+    donation_endpoint_empty_first_name_data,
+):
+    """Функция тестирует успешный вэбхук с записю в БД.
+    где family_id=''.
+    """
+    family = create_family(
+        family_name='Ивановы',
+    )
+    create_family_request(family=family, total_amount=1000)
+    client = APIClient()
+    response = client.post(
+        family_url, data=donation_endpoint_empty_first_name_data, format='json'
+    )
+    assert response.status_code == status.HTTP_200_OK, (
+        'POST-запрос должен возвращать статус 200 (OK) для существующих'
+        ' записей контактной информации'
+    )
+    headers = response.headers
+    assert headers['Allow'] == 'POST, OPTIONS' and headers['Content-Length'] == '0'
+
+
+@pytest.mark.django_db
 def test_post_data_on_endpoint_donation_and_create_with_empty_metadata(
     create_family,
     create_family_request,
