@@ -226,6 +226,7 @@ class FamilyCardAdmin(admin.ModelAdmin):
         'is_closed',
         'created_at',
         'updated_at',
+        'current_amount',
     )
     readonly_fields = [
         'created_at',
@@ -238,6 +239,17 @@ class FamilyCardAdmin(admin.ModelAdmin):
             f'| created at: {self.created_at} | is closed: '
             f'{self.is_closed}'
         )
+
+    def current_amount(self, obj):
+        value__sum = (
+            Donation.objects.all()
+            .prefetch_related('family_request')
+            .filter(family_request__family=obj.id)
+            .aggregate(Sum(F('value')))
+        )
+        return float(value__sum['value__sum']) if value__sum['value__sum'] else None
+
+    current_amount.short_description = 'Всего собрано'  # type:ignore
 
 
 @admin.register(FamilyApplication)
@@ -314,7 +326,6 @@ class FamilyRequestAdmin(admin.ModelAdmin):
         'publish_request',
         'publish_result',
         'result_text',
-        # 'amount',
     )
     ordering = ('family__family_name',)
     readonly_fields = (
