@@ -6,15 +6,17 @@ from rest_framework.test import APIClient
 @pytest.mark.django_db
 def test_post_data_on_endpoint_donation_and_create(
     create_family,
+    create_family_request,
     family_url,
     donation_endpoint_data,
 ):
     """Функция тестирует успешный вэбхук с записю в БД.
     family_id=1, в БД уже существует.
     """
-    create_family(
+    family = create_family(
         family_name='Ивановы',
     )
+    create_family_request(family=family, total_amount=1000)
     client = APIClient()
     response = client.post(family_url, data=donation_endpoint_data, format='json')
     assert response.status_code == status.HTTP_200_OK, (
@@ -28,15 +30,17 @@ def test_post_data_on_endpoint_donation_and_create(
 @pytest.mark.django_db
 def test_post_data_on_endpoint_donation_and_create_with_empty_family_id(
     create_family,
+    create_family_request,
     family_url,
     donation_endpoint_empty_family_id_data,
 ):
     """Функция тестирует успешный вэбхук с записю в БД.
     где family_id=''.
     """
-    create_family(
+    family = create_family(
         family_name='Ивановы',
     )
+    create_family_request(family=family, total_amount=1000)
     client = APIClient()
     response = client.post(
         family_url, data=donation_endpoint_empty_family_id_data, format='json'
@@ -52,15 +56,17 @@ def test_post_data_on_endpoint_donation_and_create_with_empty_family_id(
 @pytest.mark.django_db
 def test_post_data_on_endpoint_donation_and_create_with_empty_metadata(
     create_family,
+    create_family_request,
     family_url,
     donation_endpoint_empty_metadata_data,
 ):
     """Функция тестирует успешный вэбхук с записю в БД.
     family_id отсутствует metadata = {}.
     """
-    create_family(
+    family = create_family(
         family_name='Ивановы',
     )
+    create_family_request(family=family, total_amount=1000)
     client = APIClient()
     response = client.post(
         family_url, data=donation_endpoint_empty_metadata_data, format='json'
@@ -76,15 +82,17 @@ def test_post_data_on_endpoint_donation_and_create_with_empty_metadata(
 @pytest.mark.django_db
 def test_post_data_on_endpoint_donation_and_create_with_fake_metadata(
     create_family,
+    create_family_request,
     family_url,
     donation_endpoint_fake_metadata_data,
 ):
     """Функция тестирует успешный вэбхук с записю в БД.
     family_id отсутствует metadata = {'fake': 'fake'}.
     """
-    create_family(
+    family = create_family(
         family_name='Ивановы',
     )
+    create_family_request(family=family, total_amount=1000)
     client = APIClient()
     response = client.post(
         family_url, data=donation_endpoint_fake_metadata_data, format='json'
@@ -104,9 +112,6 @@ def test_get_data_on_endpoint_donation_and_create(
     donation_endpoint_data,
 ):
     """Функция тестирует endpoint вэбхук на неподдерживаемый метод."""
-    create_family(
-        family_name='Ивановы',
-    )
     client = APIClient()
     response = client.get(family_url, data=donation_endpoint_data, format='json')
     assert response.status_code == status.HTTP_405_METHOD_NOT_ALLOWED, (

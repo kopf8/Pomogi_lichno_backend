@@ -37,12 +37,6 @@ class FamilyRequest(CreatedUpdatedMixin):
         decimal_places=MONEY_DECIMAL_DIGITS,
         validators=(MinValueValidator(0),),
     )
-    current_amount = models.DecimalField(
-        verbose_name='Всего собрано',
-        max_digits=MONEY_MAX_DIGITS,
-        decimal_places=MONEY_DECIMAL_DIGITS,
-        validators=(MinValueValidator(0),),
-    )
     # Нужна помощь: многодетная мама в тяжёлой жизненной ситуации
     header = models.CharField(
         verbose_name='Заголовок',

@@ -216,32 +216,21 @@ class FamilyImageInline(admin.TabularInline):
     image_preview.short_description = 'Текущее фото'  # type:ignore
 
 
-class DonationInline(admin.TabularInline):
-    model = FamilyCard.donation.through
-    extra = 0
-
-
 @admin.register(FamilyCard)
 class FamilyCardAdmin(admin.ModelAdmin):
     inlines = [
         FamilyImageInline,
-        DonationInline,
     ]
     list_display = (
         'family_name',
         'is_closed',
         'created_at',
         'updated_at',
-        'current_amount',
     )
     readonly_fields = [
         'created_at',
         'updated_at',
     ]
-
-    def current_amount(self, obj):
-        value__sum = obj.donation.filter(family=obj.id).aggregate(Sum(F('value')))
-        return float(value__sum['value__sum']) if value__sum['value__sum'] else None
 
     def __str__(self):
         return (
@@ -307,6 +296,11 @@ class RequestImageInline(admin.TabularInline):
     image_preview.short_description = 'Текущее фото'  # type:ignore
 
 
+class DonationInline(admin.TabularInline):
+    model = FamilyRequest.donation.through
+    extra = 0
+
+
 @admin.register(FamilyRequest)
 class FamilyRequestAdmin(admin.ModelAdmin):
     list_display = (
@@ -320,17 +314,26 @@ class FamilyRequestAdmin(admin.ModelAdmin):
         'publish_request',
         'publish_result',
         'result_text',
+        # 'amount',
     )
     ordering = ('family__family_name',)
     readonly_fields = (
         'created_at',
         'updated_at',
     )
-    inlines = (RequestImageInline,)
+    inlines = (RequestImageInline, DonationInline)
     list_filter = (
         'publish_request',
         'publish_result',
     )
+
+    def current_amount(self, obj):
+        value__sum = Donation.objects.filter(family_request=obj.id).aggregate(
+            Sum(F('value'))
+        )
+        return float(value__sum['value__sum']) if value__sum['value__sum'] else None
+
+    current_amount.short_description = 'Всего собрано'  # type:ignore
 
 
 @admin.register(Document)
@@ -523,13 +526,13 @@ class ShareLinkAdmin(admin.ModelAdmin):
 
 
 class FamilyCardInline(admin.TabularInline):
-    model = Donation.family.through
+    model = Donation.family_request.through
     extra = 0
 
 
 @admin.register(Donation)
 class DonationAdmin(admin.ModelAdmin):
-    exclude = ('family',)
+    exclude = ('family_request',)
     inlines = (FamilyCardInline,)
     list_display = (
         'id',

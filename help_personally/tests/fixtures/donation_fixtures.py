@@ -1,7 +1,7 @@
 from django.urls import reverse
 import pytest
 
-from backend.models import FamilyCard
+from backend.models import FamilyRequest, FamilyCard
 
 
 @pytest.fixture
@@ -27,7 +27,7 @@ def donation_endpoint_data():
             'created_at': '2018-07-10T14:27:54.691Z',
             'description': 'Заказ №72',
             'expires_at': '2018-07-17T14:28:32.484Z',
-            'metadata': {'family_id': '1'},
+            'metadata': {'family_request_id': '1'},
             'payment_method': {
                 'type': 'bank_card',
                 'id': '22d6d597-000f-5000-9000-145f6df21d6f',
@@ -73,7 +73,7 @@ def donation_endpoint_data_with_wrong_family_id():
             'created_at': '2018-07-10T14:27:54.691Z',
             'description': 'Заказ №72',
             'expires_at': '2018-07-17T14:28:32.484Z',
-            'metadata': {'family_id': '1000'},
+            'metadata': {'family_request_id': '1000'},
             'payment_method': {
                 'type': 'bank_card',
                 'id': '22d6d597-000f-5000-9000-145f6df21d6f',
@@ -118,7 +118,7 @@ def donation_endpoint_empty_family_id_data():
             'created_at': '2018-07-10T14:27:54.691Z',
             'description': 'Заказ №72',
             'expires_at': '2018-07-17T14:28:32.484Z',
-            'metadata': {'family_id': ''},
+            'metadata': {'family_request_id': ''},
             'payment_method': {
                 'type': 'bank_card',
                 'id': '22d6d597-000f-5000-9000-145f6df21d6f',
@@ -228,6 +228,16 @@ def donation_endpoint_fake_metadata_data():
             'test': 'false',
         },
     }
+
+
+@pytest.fixture
+def create_family_request():
+    """Фабрика для создания объектов family."""
+
+    def _create_family_request(**kwargs):
+        return FamilyRequest.objects.create(**kwargs)
+
+    return _create_family_request
 
 
 @pytest.fixture
