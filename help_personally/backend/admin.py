@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
+from django.core.exceptions import PermissionDenied
 from django.utils.html import format_html, mark_safe
 from django.db.models import F, Sum
 
@@ -427,7 +428,23 @@ class MDContentAdmin(admin.ModelAdmin):
         'created_at',
         'updated_at',
     )
-    readonly_fields = ('created_at', 'updated_at')
+    readonly_fields = (
+        'created_at',
+        'updated_at',
+        'slug',
+    )
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def delete_model(self, request, obj):
+        raise PermissionDenied('Удаление запрещено')
+
+    def delete_queryset(self, request, queryset):
+        raise PermissionDenied('Удаление запрещено')
 
 
 @admin.register(BlogComment)
