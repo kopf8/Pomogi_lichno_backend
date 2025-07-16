@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('backend', '0063_requisites_pdf_file'),
+        ('backend', '0068_alter_customuser_username'),
     ]
 
     operations = [
