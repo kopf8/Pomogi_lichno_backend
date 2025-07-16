@@ -536,15 +536,35 @@ class ShareLinkAdmin(admin.ModelAdmin):
     ordering = ('-id',)
 
 
-class FamilyCardInline(admin.TabularInline):
+class FamilyRequestInline(admin.TabularInline):
     model = Donation.family_request.through
     extra = 0
+
+    def has_change_permission(self, request, obj):
+        return False
+
+    def has_add_permission(self, request, obj):
+        return False
+
+    def has_delete_permission(self, request, obj):
+        return False
+
+
+class AddFamilyRequestInline(admin.TabularInline):
+    model = Donation.family_request.through
+    extra = 0
+
+    def has_change_permission(self, request, obj):
+        return False
+
+    def has_view_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(Donation)
 class DonationAdmin(admin.ModelAdmin):
     exclude = ('family_request',)
-    inlines = (FamilyCardInline,)
+    inlines = (FamilyRequestInline,)
     list_display = (
         'id',
         'yookassa_payment_id',
