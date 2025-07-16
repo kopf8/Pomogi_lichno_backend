@@ -277,7 +277,7 @@ def donation_endpoint_fake_metadata_data():
 
 @pytest.fixture
 def create_family_request():
-    """Фабрика для создания объектов family."""
+    """Фабрика для создания объектов family_request."""
 
     def _create_family_request(**kwargs):
         return FamilyRequest.objects.create(**kwargs)
