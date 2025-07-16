@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from django.urls import reverse
 from backend.utils import HelpedOnlineHelper
+from django.db.models import F, Sum
 
 from backend.models import (
     Contacts,
@@ -451,6 +452,7 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
     history_link = serializers.SerializerMethodField()
     images = serializers.SerializerMethodField()
     comments = serializers.SerializerMethodField()
+    current_amount = serializers.SerializerMethodField()
 
     class Meta:
         model = FamilyRequest
@@ -471,9 +473,6 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
     def get_family_name(self, obj):
         return obj.family.family_name
 
-    def get_progress_text(self, obj):
-        return f'Уже собрано {obj.current_amount} из {obj.total_amount} ₽'
-
     def get_help_link(self, obj):
         return reverse('api:family_request-detail', kwargs={'pk': obj.id})
 
@@ -490,6 +489,19 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
         return FamilyImageSerializer(
             photos, many=True, context={'request': request}
         ).data
+
+    def get_current_amount(self, obj):
+        value__sum = Donation.objects.filter(family_request=obj.id).aggregate(
+            Sum(F('value'))
+        )
+        return float(value__sum['value__sum']) if value__sum['value__sum'] else None
+
+    def get_progress_text(self, obj):
+        value__sum = Donation.objects.filter(family_request=obj.id).aggregate(
+            Sum(F('value'))
+        )
+        value = float(value__sum['value__sum']) if value__sum['value__sum'] else None
+        return f'Уже собрано {value} из {obj.total_amount} ₽'
 
 
 class FamilyHistorySerializer(serializers.Serializer):
@@ -565,15 +577,23 @@ class DonationSerializer(
             'status',
             'description',
             'value',
-            'family',
+            'family_request',
+            'first_name',
+            'payment_method',
         )
 
     def to_internal_value(self, data):
         metadata = data['metadata']
-        if not metadata or 'family_id' not in metadata:
-            family_id = []
+        if not metadata or 'family_request_id' not in metadata:
+            family_request_id = []
         else:
-            family_id = [metadata['family_id']] if metadata['family_id'] else []
+            family_request_id = (
+                [metadata['family_request_id']] if metadata['family_request_id'] else []
+            )
+        if not metadata or 'first_name' not in metadata:
+            first_name = 'Анонимно'
+        else:
+            first_name = metadata.get('first_name') if metadata else 'Анонимно'
         internal_value = {
             'id': data['id'],
             'created_at': data['created_at'],
@@ -581,7 +601,9 @@ class DonationSerializer(
             'value': data['amount']['value'],
             'currency': data['amount']['currency'],
             'description': data['description'],
-            'family': family_id,
+            'family_request': family_request_id,
+            'first_name': first_name,
+            'payment_method': data['payment_method']['type'],
         }
         return super().to_internal_value(internal_value)
 

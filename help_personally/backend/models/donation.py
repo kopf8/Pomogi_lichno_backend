@@ -1,6 +1,6 @@
 import uuid
 from django.db import models
-from backend.models import FamilyCard
+from backend.models import FamilyRequest
 from backend.models.mixins import CreatedUpdatedMixin
 
 
@@ -66,11 +66,23 @@ class Donation(
     )
     description = models.CharField('Описание', max_length=255)
     offline = models.BooleanField('Офлайн', default=False)
-    family = models.ManyToManyField(
-        FamilyCard,
+    family_request = models.ManyToManyField(
+        FamilyRequest,
         blank=True,
-        verbose_name=FamilyCard._meta.verbose_name,
+        verbose_name=FamilyRequest._meta.verbose_name,
         related_name='donation',
+    )
+    first_name = models.CharField(
+        'Благотворитель',
+        max_length=100,
+        default='Анонимно',
+        blank=True,
+        null=True,
+    )
+    payment_method = models.CharField(
+        'Метод платежа',
+        max_length=100,
+        default='Сведения отсутствуют',
     )
 
     class Meta:
