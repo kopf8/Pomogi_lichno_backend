@@ -1,6 +1,6 @@
 services:
   backend-test:
-    image: pl.rassokha.pro:5050/pomogilichno/backend:${VERSION}
+    image: proboard/pomogilichno:back-${VERSION}
     container_name: backend-test
     volumes:
       - staticfiles-test:/app/help_personally/static
@@ -42,7 +42,7 @@ services:
     restart: always
 
   backend-dev:
-    image: pl.rassokha.pro:5050/pomogilichno/backend:${VERSION}
+    image: proboard/pomogilichno:back-${VERSION}
     container_name: backend-dev
     volumes:
       - staticfiles-dev:/app/help_personally/static
@@ -60,7 +60,7 @@ services:
     restart: always
 
   backend-prod:
-    image: pl.rassokha.pro:5050/pomogilichno/backend:${VERSION}
+    image: proboard/pomogilichno:back-${VERSION}
     container_name: backend-prod
     volumes:
       - staticfiles-prod:/app/help_personally/static

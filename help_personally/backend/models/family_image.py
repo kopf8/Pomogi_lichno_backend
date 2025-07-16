@@ -2,9 +2,11 @@
 
 from django.db import models
 from django.conf import settings
+from PIL import UnidentifiedImageError
 
 from .family_card import FamilyCard
 from backend.constants import SHORT_TEXT_MAX_LENGTH
+from backend.utils_images import process_image
 
 
 class FamilyImage(models.Model):
@@ -35,3 +37,12 @@ class FamilyImage(models.Model):
     def __str__(self):
         """Строковое представление."""
         return f'Изображение семьи с id {self.id}'
+
+    def save(self, *args, **kwargs):
+        if self.image and (not self.pk or 'update_fields' in kwargs):
+            try:
+                content_file, name = process_image(self.image)
+                self.image.save(name, content_file, save=False)
+            except (OSError, UnidentifiedImageError) as err:
+                raise ValueError('Фотографию не удалось обработать!') from err
+        super().save(*args, **kwargs)

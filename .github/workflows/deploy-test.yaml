@@ -14,13 +14,13 @@ jobs:
       - uses: mr-smithers-excellent/docker-build-push@v6
         name: Build & push Docker image
         with:
-          image: pomogilichno/backend
-          registry: pl.rassokha.pro:5050
-          tags: $GITHUB_RUN_ID
+          image: proboard/pomogilichno
+          registry: docker.io
+          tags: back-$GITHUB_RUN_ID,back-$GITHUB_SHA
           dockerfile: Dockerfile
           addLatest: true
-          username: ${{ secrets.NEXUS_DOCKER_USERNAME }}
-          password: ${{ secrets.NEXUS_DOCKER_PASSWORD }}
+          username: proboard
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
 
   ssh-commands:

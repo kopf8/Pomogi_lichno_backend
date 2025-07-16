@@ -27,6 +27,16 @@ def validate_username(username):
     return username
 
 
+def validate_customuser_username(username):
+    """Проверка логина пользователя."""
+    if not re.fullmatch(r'^[a-zA-Z][a-zA-Z0-9\_\.\-]{2,19}$', username):
+        raise ValidationError(
+            'Поле должно содержать 3-20 символов латиницы, цифр, точку, -, _.'
+            'И начинаться с буквы.'
+        )
+    return username
+
+
 def validate_family_name(family_name):
     if not re.fullmatch(r'^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё\s\.\-]+$', family_name):
         raise ValidationError(
