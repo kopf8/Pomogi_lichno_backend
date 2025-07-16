@@ -414,9 +414,16 @@ class MDContentAdmin(admin.ModelAdmin):
         'created_at',
         'updated_at',
     )
-    readonly_fields = ('created_at', 'updated_at', 'slug',)
+    readonly_fields = (
+        'created_at',
+        'updated_at',
+        'slug',
+    )
 
     def has_delete_permission(self, request, obj=None):
+        return False
+
+    def has_add_permission(self, request, obj=None):
         return False
 
     def delete_model(self, request, obj):
