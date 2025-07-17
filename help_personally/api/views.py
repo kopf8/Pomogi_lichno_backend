@@ -34,7 +34,6 @@ from backend.models import (
     VkVideoLink,
     FrequentQuestion,
     HelpPersonally,
-    FamilyCard,
     ShareLink,
     Donation,
 )
@@ -528,7 +527,6 @@ class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для блока 'Им тоже нужна помощь'.
 
     Показывает 10 семей, сортируя по статусу сборов:
-    - сборы только начались.
     - сборы в процессе.
     """
 
@@ -536,11 +534,11 @@ class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
 
     def get_queryset(self):
         return (
-            FamilyCard.objects.filter(
-                requests__status__in=[
-                    FamilyRequest.Status.NEW,
+            FamilyRequest.objects.filter(
+                status__in=[
                     FamilyRequest.Status.PROCESSING,
                 ],
+                publish_request=True,
             )
             .distinct()
             .order_by('id')[:NEED_HELP_TOO_SLICE]

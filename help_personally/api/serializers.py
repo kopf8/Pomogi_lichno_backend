@@ -414,15 +414,18 @@ class NeedHelpTooSerializer(serializers.ModelSerializer):
     """Сериализатор для блока 'Им тоже нужна помощь'."""
 
     image = serializers.SerializerMethodField()
+    family_name = serializers.SerializerMethodField()
 
     class Meta:
-        model = FamilyCard
+        model = FamilyRequest
         fields = ('id', 'family_name', 'image')
 
+    def get_family_name(self, obj):
+        return obj.family.family_name
+
     def get_image(self, obj):
-        """Достаем изображение семьи."""
-        family_image = obj.images.order_by('image').first()
         request = self.context.get('request')
+        family_image = obj.family.images.order_by('id').first()
         return request.build_absolute_uri(family_image.image.url)
 
 
