@@ -19,11 +19,11 @@ def process_image(
     Уменьшает, только если хотя бы одна сторона больше max_size.
     Возвращает django ContentFile с готовым результатом и новое имя файла.
     """
-    img = Image.open(image_field_file)
+    img: Image.Image = Image.open(image_field_file)
     if img.mode != 'RGB':
         img = img.convert('RGB')
     if img.width > max_size[0] or img.height > max_size[1]:
-        img.thumbnail(max_size, Image.LANCZOS)
+        img.thumbnail(max_size, Image.Resampling.LANCZOS)
     buffer = BytesIO()
     img.save(buffer, format='JPEG', quality=quality, optimize=True)
     buffer.seek(0)
