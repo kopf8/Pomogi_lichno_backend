@@ -5,7 +5,7 @@ from django.conf import settings
 from PIL import UnidentifiedImageError
 
 from .family_card import FamilyCard
-from backend.constants import SHORT_TEXT_MAX_LENGTH
+from backend.constants import LimitTextFieldConst
 from backend.utils_images import process_image
 
 
@@ -24,7 +24,7 @@ class FamilyImage(models.Model):
     )
     title = models.CharField(
         verbose_name='Заголовок',
-        max_length=SHORT_TEXT_MAX_LENGTH,
+        max_length=LimitTextFieldConst.SHORT_TEXT_MAX_LENGTH,
         blank=False,
     )
 

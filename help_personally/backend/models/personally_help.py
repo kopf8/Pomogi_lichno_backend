@@ -5,7 +5,7 @@ from .family_card import FamilyCard
 from .mixins.user_fields import UserFieldsMixin
 from .mixins.confidential_policy import ConfidentialPolicyMixin
 from .mixins.created_updated import CreatedUpdatedMixin
-from backend.constants import DESC_HELP_FIELD
+from backend.constants import LimitTextFieldConst
 from backend.validators import validate_address
 
 
@@ -24,8 +24,9 @@ class HelpPersonally(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMix
         help_text='Расскажите, почему и как бы вы хотели помочь',
         validators=(
             MaxLengthValidator(
-                DESC_HELP_FIELD,
-                f'Длина описания не может быть больше {DESC_HELP_FIELD} символов.',
+                LimitTextFieldConst.DESC_HELP_FIELD,
+                f'Длина описания не может быть больше '
+                f'{LimitTextFieldConst.DESC_HELP_FIELD} символов.',
             ),
             validate_address,
         ),

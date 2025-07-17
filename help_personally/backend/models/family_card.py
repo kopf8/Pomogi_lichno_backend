@@ -8,7 +8,7 @@ from mdeditor.fields import MDTextField
 
 from backend.validators import validate_family_name
 from backend.constants import (
-    SHORT_TEXT_MAX_LENGTH,
+    LimitTextFieldConst,
     FAMILY_HISTORY_MAX_LENGTH,
 )
 from backend.models.mixins import CreatedUpdatedMixin
@@ -25,11 +25,12 @@ class FamilyCard(CreatedUpdatedMixin):
     # Семья Натальи Калининой
     family_name = models.CharField(
         verbose_name='Фамилия семьи',
-        max_length=SHORT_TEXT_MAX_LENGTH,
+        max_length=LimitTextFieldConst.SHORT_TEXT_MAX_LENGTH,
         validators=(
             MaxLengthValidator(
-                SHORT_TEXT_MAX_LENGTH,
-                f'Длина фамилии не может быть больше {SHORT_TEXT_MAX_LENGTH} символов.',
+                LimitTextFieldConst.SHORT_TEXT_MAX_LENGTH,
+                f'Длина фамилии не может быть больше '
+                f'{LimitTextFieldConst.SHORT_TEXT_MAX_LENGTH} символов.',
             ),
             validate_family_name,
         ),

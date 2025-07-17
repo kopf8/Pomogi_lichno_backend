@@ -8,7 +8,7 @@ from PIL import UnidentifiedImageError
 from backend.validators import validate_username, validate_birthday
 from backend.constants import (
     NAME_MAX_LENGTH,
-    TEXT_MAX_LENGTH,
+    LimitTextFieldConst,
 )
 from backend.utils_images import process_image
 from backend.models.mixins import (
@@ -63,13 +63,14 @@ class VolunteerApplication(
     )
     experience = models.TextField(
         verbose_name='Предыдущий опыт',
-        max_length=TEXT_MAX_LENGTH,
+        max_length=LimitTextFieldConst.TEXT_MAX_LENGTH,
         blank=True,
         null=False,
         validators=(
             MaxLengthValidator(
-                TEXT_MAX_LENGTH,
-                f'Длина описания не может быть больше {TEXT_MAX_LENGTH} символов.',
+                LimitTextFieldConst.TEXT_MAX_LENGTH,
+                f'Длина описания не может быть больше '
+                f'{LimitTextFieldConst.TEXT_MAX_LENGTH} символов.',
             ),
         ),
     )

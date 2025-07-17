@@ -2,11 +2,7 @@ from django.urls import reverse
 import pytest
 
 from backend.models import Requisites
-from backend.constants import (
-    INN_MAX_LENGTH,
-    KPP_BIK_MAX_LENGTH,
-    ACCOUNT_MAX_LENGTH,
-)
+from backend.constants import RequisitesConst
 
 
 VALID_REQUISITES_DATA = {
@@ -23,11 +19,11 @@ VALID_REQUISITES_DATA = {
 }
 
 CRITICAL_REQUISITES_FIELDS = {
-    'inn': INN_MAX_LENGTH,
-    'kpp': KPP_BIK_MAX_LENGTH,
-    'bik': KPP_BIK_MAX_LENGTH,
-    'current_account': ACCOUNT_MAX_LENGTH,
-    'correspondent_account': ACCOUNT_MAX_LENGTH,
+    'inn': RequisitesConst.INN_MAX_LENGTH,
+    'kpp': RequisitesConst.KPP_BIK_MAX_LENGTH,
+    'bik': RequisitesConst.KPP_BIK_MAX_LENGTH,
+    'current_account': RequisitesConst.ACCOUNT_MAX_LENGTH,
+    'correspondent_account': RequisitesConst.ACCOUNT_MAX_LENGTH,
 }
 
 

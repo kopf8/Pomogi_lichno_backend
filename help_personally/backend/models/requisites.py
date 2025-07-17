@@ -3,37 +3,34 @@ from django.db import models
 from django.conf import settings
 from django.core.files.base import ContentFile
 
-from backend.constants import (
-    KPP_BIK_MAX_LENGTH,
-    MAX_LENGTH,
-    ACCOUNT_MAX_LENGTH,
-    INN_MAX_LENGTH,
-    OGRN_MAX_LENGTH,
-    BANK_MAX_LENGTH,
-)
 from backend.utils import generate_pdf
+from backend.constants import RequisitesConst
 
 
 class Requisites(models.Model):
     """Модель реквизитов."""
 
-    name = models.CharField('Организация', max_length=MAX_LENGTH)
-    inn = models.CharField('ИНН', max_length=INN_MAX_LENGTH, unique=True)
-    kpp = models.CharField('КПП', max_length=KPP_BIK_MAX_LENGTH)
-    ogrn = models.CharField('ОГРН/ОГРНИП', max_length=OGRN_MAX_LENGTH)
-    current_account = models.CharField('Расчётный счёт', max_length=ACCOUNT_MAX_LENGTH)
-    bik = models.CharField('БИК', max_length=KPP_BIK_MAX_LENGTH)
-    bank = models.CharField('Банк', max_length=BANK_MAX_LENGTH)
+    name = models.CharField('Организация', max_length=RequisitesConst.MAX_LENGTH)
+    inn = models.CharField(
+        'ИНН', max_length=RequisitesConst.INN_MAX_LENGTH, unique=True
+    )
+    kpp = models.CharField('КПП', max_length=RequisitesConst.KPP_BIK_MAX_LENGTH)
+    ogrn = models.CharField('ОГРН/ОГРНИП', max_length=RequisitesConst.OGRN_MAX_LENGTH)
+    current_account = models.CharField(
+        'Расчётный счёт', max_length=RequisitesConst.ACCOUNT_MAX_LENGTH
+    )
+    bik = models.CharField('БИК', max_length=RequisitesConst.KPP_BIK_MAX_LENGTH)
+    bank = models.CharField('Банк', max_length=RequisitesConst.BANK_MAX_LENGTH)
     executive_director = models.CharField(
         'Директор',
-        max_length=MAX_LENGTH,
+        max_length=RequisitesConst.MAX_LENGTH,
     )
     email = models.EmailField(
         'Почта',
     )
     correspondent_account = models.CharField(
         'Корреспондентский счёт',
-        max_length=ACCOUNT_MAX_LENGTH,
+        max_length=RequisitesConst.ACCOUNT_MAX_LENGTH,
     )
     address = models.TextField(
         'Юридический адрес',

@@ -11,7 +11,7 @@ from .family_card import FamilyCard
 from backend.constants import (
     MONEY_MAX_DIGITS,
     MONEY_DECIMAL_DIGITS,
-    SHORT_TEXT_MAX_LENGTH,
+    LimitTextFieldConst,
 )
 from backend.models.mixins import CreatedUpdatedMixin
 
@@ -40,11 +40,12 @@ class FamilyRequest(CreatedUpdatedMixin):
     # Нужна помощь: многодетная мама в тяжёлой жизненной ситуации
     header = models.CharField(
         verbose_name='Заголовок',
-        max_length=SHORT_TEXT_MAX_LENGTH,
+        max_length=LimitTextFieldConst.SHORT_TEXT_MAX_LENGTH,
         validators=(
             MaxLengthValidator(
-                SHORT_TEXT_MAX_LENGTH,
-                f'Длина не может быть больше {SHORT_TEXT_MAX_LENGTH} символов.',
+                LimitTextFieldConst.SHORT_TEXT_MAX_LENGTH,
+                f'Длина не может быть больше '
+                f'{LimitTextFieldConst.SHORT_TEXT_MAX_LENGTH} символов.',
             ),
         ),
         blank=True,

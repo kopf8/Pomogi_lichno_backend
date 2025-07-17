@@ -11,8 +11,8 @@ from .constants import (
     EMAIL_MAX_LENGTH,
     PASSWORD_MAX_LENGTH,
     DomainNames,
-    MAX_FILE_SIZE,
     CoordinateConstants,
+    SizeFileImageConst,
 )
 
 
@@ -143,13 +143,12 @@ def validate_ok_url(value):
 
 
 def validate_pdf_size(value):
-    filesize = value.size
-    if filesize > MAX_FILE_SIZE:
+    if value.size > SizeFileImageConst.MAX_FILE_SIZE:
         raise ValidationError('Максимальный размер файла для загрузки = 50MB')
 
 
 def validate_image_size(image):
-    if image.size > MAX_FILE_SIZE:
+    if image.size > SizeFileImageConst.MAX_IMAGE_SIZE:
         raise ValidationError(
             'Максимальный размер изображения должен быть не более 10МБ'
         )
