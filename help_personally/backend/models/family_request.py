@@ -78,4 +78,4 @@ class FamilyRequest(CreatedUpdatedMixin):
 
     def __str__(self):
         """Строковое представление."""
-        return f'Проект сбора средств с id {self.id}'
+        return f'Cбор средств для <{self.family}> от <{self.created_at:%d.%m.%Y}>'

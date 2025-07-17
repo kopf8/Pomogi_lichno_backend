@@ -90,4 +90,11 @@ class Donation(
         verbose_name_plural = 'Пожертвования'
 
     def __str__(self):
-        return f'Donation of {self.value} RUB on {self.created_at}'
+        return (
+            f'Донат {self.value}₽ от <{self.yookassa_created_at:%d.%m.%Y %H:%M}> '
+            f'на: {
+                self.family_request.first()
+                if self.family_request.first()
+                else "<Не указано>"
+            }'
+        )
