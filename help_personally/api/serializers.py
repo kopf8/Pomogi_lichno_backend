@@ -169,7 +169,7 @@ class TeamMemberSerializer(serializers.ModelSerializer):
 class BaseBlogSerializer(serializers.ModelSerializer):
     """Базовый сериализатор для модели Blog с универсальным полем link."""
 
-    created_at = serializers.DateField(format='%d %B %Y', read_only=True)
+    created_at = serializers.DateTimeField(format='%d.%m.%Y', read_only=True)
     link = serializers.SerializerMethodField()
 
     def get_link(self, obj):
