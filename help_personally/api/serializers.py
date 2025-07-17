@@ -617,3 +617,9 @@ class NotificationSerializer(serializers.Serializer):
             'event',
             'object',
         )
+
+
+class DonationListSerializer(serializers.Serializer):
+    class Meta:
+        model = Donation
+        fields = ('payment_method', 'first_name', 'value')

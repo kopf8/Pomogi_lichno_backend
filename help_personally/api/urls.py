@@ -28,9 +28,11 @@ from .views import (
     FamilyRequestViewSet,
     ShareLinkViewSet,
     DonationViewSet,
+    DonationListViewSet,
 )
 
 router_v1 = DefaultRouter()
+router_v1.register(r'donation_list', DonationListViewSet, basename='donation_list')
 router_v1.register(
     r'question_application', QuestionViewSet, basename='question_application'
 )
