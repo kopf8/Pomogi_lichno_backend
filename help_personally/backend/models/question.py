@@ -3,7 +3,11 @@ from django.core.validators import MaxLengthValidator
 
 from phonenumber_field.validators import validate_international_phonenumber
 
-from backend.models.mixins import UserFieldsMixin, ConfidentialPolicyMixin
+from backend.models.mixins import (
+    UserFieldsMixin,
+    ConfidentialPolicyMixin,
+    CreatedUpdatedMixin,
+)
 from backend.validators import (
     validate_username,
     validate_gap_in_value,
@@ -12,7 +16,7 @@ from backend.validators import (
 from backend.constants import NAME_MAX_LENGTH, LimitTextFieldConst
 
 
-class Question(UserFieldsMixin, ConfidentialPolicyMixin):
+class Question(UserFieldsMixin, ConfidentialPolicyMixin, CreatedUpdatedMixin):
     """
     Модель для хранения вопросов пользователей.
     """
