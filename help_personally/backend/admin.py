@@ -258,10 +258,8 @@ class FamilyApplicationAdmin(admin.ModelAdmin):
     list_display = (
         'district',
         'address',
-        'situation',
         'status',
         'created_at',
-        'updated_at',
         'first_name',
         'last_name',
         'middle_name',
@@ -269,10 +267,7 @@ class FamilyApplicationAdmin(admin.ModelAdmin):
         'email',
         'city',
     )
-    ordering = (
-        'city',
-        'last_name',
-    )
+    ordering = ('-created_at',)
     readonly_fields = (
         'created_at',
         'updated_at',
@@ -382,25 +377,20 @@ class AboutImageAdmin(admin.ModelAdmin):
 @admin.register(VolunteerApplication)
 class VolunteerApplicationAdmin(admin.ModelAdmin):
     list_display = (
+        'last_name',
+        'first_name',
+        'middle_name',
         'birth_date',
-        'avatar',
         'work',
         'previous_org',
         'experience',
         'is_in_work',
         'created_at',
-        'updated_at',
-        'first_name',
-        'last_name',
-        'middle_name',
         'phone',
         'email',
         'city',
     )
-    ordering = (
-        'city',
-        'last_name',
-    )
+    ordering = ('-created_at',)
     readonly_fields = (
         'created_at',
         'updated_at',
@@ -452,6 +442,7 @@ class BlogCommentAdmin(admin.ModelAdmin):
     list_display = ('id', 'name', 'email', 'blog', 'created_at')
     list_filter = ('created_at',)
     search_fields = ('name', 'email', 'created_at')
+    ordering = ('-created_at',)
 
 
 @admin.register(SocialLink)
@@ -471,9 +462,11 @@ class QuestionAdmin(admin.ModelAdmin):
         'phone',
         'email',
         'city',
-        'question',
         'accept_confidential_policy',
+        'created_at',
     )
+    ordering = ('-created_at',)
+    list_filter = ('created_at',)
 
 
 @admin.register(FamilyCardComments)
@@ -481,6 +474,7 @@ class FamilyCardCommentsAdmin(admin.ModelAdmin):
     list_display = ('id', 'name', 'email', 'family', 'created_at')
     list_filter = ('created_at',)
     search_fields = ('name', 'email', 'created_at')
+    ordering = ('-created_at',)
 
 
 @admin.register(HelpedOffline)
@@ -584,15 +578,12 @@ class DonationAdmin(admin.ModelAdmin):
     inlines = (FamilyRequestInline,)
     list_display = (
         'id',
-        'yookassa_payment_id',
         'yookassa_created_at',
         'value',
-        'currency',
         'status',
         'description',
         'offline',
         'created_at',
-        'updated_at',
     )
     readonly_fields = [
         'created_at',
