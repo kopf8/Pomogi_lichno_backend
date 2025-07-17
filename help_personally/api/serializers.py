@@ -620,6 +620,8 @@ class NotificationSerializer(serializers.Serializer):
 
 
 class DonationListSerializer(serializers.Serializer):
+    """Сериализатор для трех полей из модели Donation."""
+
     class Meta:
         model = Donation
         fields = ('payment_method', 'first_name', 'value')

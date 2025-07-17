@@ -696,6 +696,8 @@ class DonationViewSet(CreateModelMixin, GenericViewSet):
 
 
 class DonationListViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вью для донатов."""
+
     serializer_class = DonationListSerializer
 
     def get_queryset(self):
