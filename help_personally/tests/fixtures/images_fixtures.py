@@ -43,7 +43,6 @@ def family_request(family_card):
     request = FamilyRequest.objects.create(
         family=family_card,
         total_amount=1000.00,
-        current_amount=500.00,
         header='Нужна помощь',
     )
     return request
