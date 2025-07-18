@@ -50,7 +50,10 @@ def str_question():
     Создает и возвращает экземпляр модели Question с заданными данными.
     """
     return Question.objects.create(
-        first_name='Тест', last_name='Тестович', question='Тестовый вопрос?'
+        first_name='Тест',
+        last_name='Тестович',
+        question='Тестовый вопрос?',
+        accept_confidential_policy=True,
     )
 
 
