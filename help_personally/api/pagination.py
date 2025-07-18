@@ -8,6 +8,7 @@ from .constants import (
     GALLERY_MAX_LIMIT,
     WHOM_WE_HELPED_DEFAULT_LIMIT,
     FamilyApplicationsListConstants,
+    FamilyRequestPaginationConstants,
 )
 
 
@@ -59,3 +60,11 @@ class FamilyApplicationsListPagination(LimitOffsetPagination):
 
     default_limit = FamilyApplicationsListConstants.DEFAULT_LIMIT
     max_limit = FamilyApplicationsListConstants.MAX_LIMIT
+
+
+class FamilyRequestPagination(PageNumberPagination):
+    """Пагинация главной страницы."""
+
+    page_size = FamilyRequestPaginationConstants.PAGE_SIZE
+    page_size_query_param = 'page_size'
+    max_page_size = FamilyRequestPaginationConstants.MAX_PAGE_SIZE

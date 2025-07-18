@@ -83,6 +83,7 @@ from .pagination import (
     BlogPagination,
     WhomWeHelpedPagination,
     FamilyApplicationsListPagination,
+    FamilyRequestPagination,
 )
 
 
@@ -629,9 +630,10 @@ class ShareLinkViewSet(APIView):
 
 class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для страницы запроса средств, в которой карточка семьи,
-    фотографии, история, комментарии, фотогалерея Им также нужна помощь."""
+    фотографии, история, комментарии. Также для главной страницы."""
 
     serializer_class = FamilyRequestSerializer
+    pagination_class = FamilyRequestPagination
 
     def get_queryset(self):
         # Оставляем только объекты, где галочка стоит
