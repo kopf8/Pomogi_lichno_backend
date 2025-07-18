@@ -47,6 +47,18 @@ class FamilyApplicationsListConstants:
     MAX_LIMIT: int = 100
 
 
+@dataclass(frozen=True)
+class FamilyRequestPaginationConstants:
+    """Константы для пагинации главной страницы.
+
+    PAGE_SIZE: int - Число семей на странице.
+    MAX_PAGE_SIZE: int - Максимальное число семей на странице.
+    """
+
+    PAGE_SIZE: int = 5
+    MAX_PAGE_SIZE: int = 20
+
+
 header_schema = openapi.Schema(
     type=openapi.TYPE_OBJECT,
     properties={

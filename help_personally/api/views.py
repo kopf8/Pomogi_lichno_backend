@@ -84,6 +84,7 @@ from .pagination import (
     BlogPagination,
     WhomWeHelpedPagination,
     FamilyApplicationsListPagination,
+    FamilyRequestPagination,
 )
 
 
@@ -208,9 +209,11 @@ class VolunteerApplicationViewSet(CreateModelMixin, GenericViewSet):
     @swagger_auto_schema(
         operation_description=(
             'Создаёт новую заявку волонтёра. '
+            'Принимает form-data.'
             'Отправляет письма-уведомления пользователю и администратору. '
             'Возвращает код 201 и headers.'
         ),
+        request_body=VolunteerApplicationSerializer,
         responses={201: header_schema},
     )
     def create(self, request, *args, **kwargs):
@@ -642,10 +645,12 @@ class ShareLinkViewSet(APIView):
 
 class FamilyRequestViewSet(viewsets.ModelViewSet):
     """Вьюсет для страницы запроса средств, в которой карточка семьи,
-    фотографии, история, комментарии, фотогалерея Им также нужна помощь."""
+    фотографии, история, комментарии. Также для главной страницы."""
 
     serializer_class = FamilyRequestSerializer
     http_method_names = ['get', 'post']
+    pagination_class = FamilyRequestPagination
+
 
     def get_queryset(self):
         # Оставляем только объекты, где галочка стоит
