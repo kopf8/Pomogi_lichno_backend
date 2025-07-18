@@ -208,9 +208,11 @@ class VolunteerApplicationViewSet(CreateModelMixin, GenericViewSet):
     @swagger_auto_schema(
         operation_description=(
             'Создаёт новую заявку волонтёра. '
+            'Принимает form-data.'
             'Отправляет письма-уведомления пользователю и администратору. '
             'Возвращает код 201 и headers.'
         ),
+        request_body=VolunteerApplicationSerializer,
         responses={201: header_schema},
     )
     def create(self, request, *args, **kwargs):
