@@ -2,6 +2,7 @@ from django.core.mail import send_mail
 from django.conf import settings
 from django.db.models import Sum
 from django.http import FileResponse
+from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
@@ -333,16 +334,22 @@ class FamilyApplicationViewSet(CreateModelMixin, GenericViewSet):
         return Response(status=status.HTTP_201_CREATED, headers=headers)
 
 
-class BlogCommentViewSet(viewsets.ReadOnlyModelViewSet):
+class BlogCommentViewSet(viewsets.ModelViewSet):
     """Вьюсет для комментариев к определенному блогу."""
 
     serializer_class = BlogCommentSerializer
+    http_method_names = ['get', 'post']
 
     def get_queryset(self):
         blog_id = self.kwargs.get('blog_id')
         if blog_id is None:
             return BlogComment.objects.none()
         return BlogComment.objects.filter(blog_id=blog_id).order_by('-created_at')
+
+    def perform_create(self, serializer):
+        blog_id = self.kwargs.get('blog_id')
+        blog = get_object_or_404(Blog, id=blog_id)
+        serializer.save(blog=blog)
 
 
 class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
@@ -547,6 +554,12 @@ class NeedHelpTooViewSet(viewsets.ReadOnlyModelViewSet):
             .order_by('id')[:NEED_HELP_TOO_SLICE]
         )
 
+    def retrieve(self, request, *args, **kwargs):
+        return Response(
+            {'detail': 'Метод не поддерживается.'},
+            status=status.HTTP_405_METHOD_NOT_ALLOWED,
+        )
+
 
 class ShareLinkViewSet(APIView):
     """API endpoint для функционала "Поделиться".
@@ -630,16 +643,23 @@ class ShareLinkViewSet(APIView):
             )
 
 
-class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
+class FamilyRequestViewSet(viewsets.ModelViewSet):
     """Вьюсет для страницы запроса средств, в которой карточка семьи,
     фотографии, история, комментарии. Также для главной страницы."""
 
     serializer_class = FamilyRequestSerializer
+    http_method_names = ['get', 'post']
     pagination_class = FamilyRequestPagination
+
 
     def get_queryset(self):
         # Оставляем только объекты, где галочка стоит
         return FamilyRequest.objects.filter(publish_request=True)
+
+    def get_serializer_class(self):
+        if self.action == 'comments':
+            return FamilyCommentsSerializer
+        return super().get_serializer_class()
 
     @action(detail=True, methods=('get',), url_path='history')
     def history(self, request, pk=None):
@@ -650,15 +670,26 @@ class FamilyRequestViewSet(viewsets.ReadOnlyModelViewSet):
         serializer = FamilyHistorySerializer({'history': history})
         return Response(serializer.data)
 
-    @action(detail=True, methods=('get',), url_path='comments')
+    @action(
+        detail=True,
+        methods=(
+            'get',
+            'post',
+        ),
+        url_path='comments',
+    )
     def comments(self, request, pk=None):
         """Комментарии к семье."""
         family_request = self.get_object()
-        comments = FamilyCardComments.objects.filter(family=family_request.family)
-        serializer = FamilyCommentsSerializer(
-            comments, many=True, context={'request': request}
-        )
-        return Response(serializer.data)
+        if request.method == 'GET':
+            comments = FamilyCardComments.objects.filter(family=family_request.family)
+            serializer = self.get_serializer(comments, many=True)
+            return Response(serializer.data)
+        elif request.method == 'POST':
+            serializer = self.get_serializer(data=request.data)
+            if serializer.is_valid(raise_exception=True):
+                serializer.save(family=family_request.family)
+                return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
 class DonationViewSet(CreateModelMixin, GenericViewSet):

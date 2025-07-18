@@ -5,6 +5,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import Paragraph, Frame
+from reportlab.lib.styles import getSampleStyleSheet
 
 from backend.models import FamilyApplication
 
@@ -79,14 +81,21 @@ def generate_pdf(data):
     buffer = BytesIO()
     pdfmetrics.registerFont(TTFont('DejaVuSans', 'DejaVuSans.ttf'))
     c = canvas.Canvas(buffer, pagesize=A4)
-    c.setFont('DejaVuSans', 12)
+    width, height = A4
 
-    y = 800
+    style = getSampleStyleSheet()['Normal']
+    style.fontName = 'DejavuSans'
+    style.fontSize = 12
+
+    y = height - 50
     for key, value in data:
-        c.drawString(20, y, f'{key}: {value}')
-        y -= 25
+        paragraph = Paragraph(f'{key}: {value}', style=style)
+        frame = Frame(20, y - 50, width - 50, 50, showBoundary=0)
+        frame.addFromList([paragraph], c)
+        y -= 35
+        if y < 50:
+            c.showPage()
+            y = height - 50
 
-    c.showPage()
     c.save()
-    buffer.seek(0)
-    return buffer.read()
+    return buffer.getvalue()
