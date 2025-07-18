@@ -79,7 +79,7 @@ def generate_pdf(data):
     buffer = BytesIO()
     pdfmetrics.registerFont(TTFont('DejaVuSans', 'DejaVuSans.ttf'))
     c = canvas.Canvas(buffer, pagesize=A4)
-    c.setFont('DejaVuSans', 12)
+    c.setFont('DejaVuSans', 10)
 
     y = 800
     for key, value in data:
