@@ -407,6 +407,7 @@ class HelpPersonallySerializer(serializers.ModelSerializer):
             'city',
             'family',
             'description_help',
+            'accept_confidential_policy',
         )
 
 
