@@ -189,7 +189,7 @@ class BlogSerializer(BaseBlogSerializer):
 class BlogCommentSerializer(serializers.ModelSerializer):
     """Сериализатор для комментариев для блога."""
 
-    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M')
+    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M', read_only=True)
 
     class Meta:
         model = BlogComment
@@ -198,6 +198,7 @@ class BlogCommentSerializer(serializers.ModelSerializer):
             'name',
             'text',
             'created_at',
+            'accept_confidential_policy',
         )
 
 
@@ -235,7 +236,7 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
 class FamilyCommentsSerializer(serializers.ModelSerializer):
     """Сериализатор для комментариев для семьи."""
 
-    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M')
+    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M', read_only=True)
 
     class Meta:
         model = FamilyCardComments
