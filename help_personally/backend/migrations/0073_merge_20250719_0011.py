@@ -10,5 +10,5 @@ class Migration(migrations.Migration):
         ('backend', '0072_mixin_confidential_policy_remove_default_value'),
     ]
 
-    operations: list[migrations.Operations] = [
+    operations: list[migrations.operations] = [
     ]
