@@ -245,6 +245,7 @@ class FamilyCommentsSerializer(serializers.ModelSerializer):
             'name',
             'text',
             'created_at',
+            'accept_confidential_policy',
         )
 
 
