@@ -91,8 +91,8 @@ class Donation(
 
     def __str__(self):
         return (
-            f'Донат на {self.value} RUB от {self.created_at} '
-            f'для {
+            f'Донат {self.value}₽ от <{self.yookassa_created_at:%d.%m.%Y %H:%M}> '
+            f'на: {
                 self.family_request.first()
                 if self.family_request.first()
                 else "<Не указано>"

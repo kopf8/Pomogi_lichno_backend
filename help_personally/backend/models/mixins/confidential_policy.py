@@ -9,7 +9,6 @@ class ConfidentialPolicyMixin(models.Model):
     """Миксин с полем согласия с политикой конфиденциальности."""
 
     accept_confidential_policy = models.BooleanField(
-        default=False,
         verbose_name='Согласие с политикой конфиденциальности',
         help_text='Согласие с политикой конфиденциальности.',
         validators=[validate_accept_confidential_policy],

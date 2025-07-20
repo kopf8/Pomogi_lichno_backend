@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 GALLERY_DEFAULT_LIMIT: int = 6
 GALLERY_MAX_LIMIT: int = 6
-NEED_HELP_TOO_SLICE: int = 10
+NEED_HELP_TOO_SLICE: int = 10  # NeedHelpTooViewSet
 WHOM_WE_HELPED_DEFAULT_LIMIT: int = 20
 
 CITIES_NUMBER: int = 20
@@ -45,6 +45,18 @@ class FamilyApplicationsListConstants:
 
     DEFAULT_LIMIT: int = 10
     MAX_LIMIT: int = 100
+
+
+@dataclass(frozen=True)
+class FamilyRequestPaginationConstants:
+    """Константы для пагинации главной страницы.
+
+    PAGE_SIZE: int - Число семей на странице.
+    MAX_PAGE_SIZE: int - Максимальное число семей на странице.
+    """
+
+    PAGE_SIZE: int = 5
+    MAX_PAGE_SIZE: int = 20
 
 
 header_schema = openapi.Schema(

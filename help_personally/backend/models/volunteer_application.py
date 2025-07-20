@@ -3,12 +3,14 @@
 from django.db import models
 from django.core.validators import MaxLengthValidator
 from django.conf import settings
+from PIL import UnidentifiedImageError
 
 from backend.validators import validate_username, validate_birthday
 from backend.constants import (
     NAME_MAX_LENGTH,
-    TEXT_MAX_LENGTH,
+    LimitTextFieldConst,
 )
+from backend.utils_images import process_image
 from backend.models.mixins import (
     CreatedUpdatedMixin,
     UserFieldsMixin,
@@ -61,13 +63,14 @@ class VolunteerApplication(
     )
     experience = models.TextField(
         verbose_name='Предыдущий опыт',
-        max_length=TEXT_MAX_LENGTH,
+        max_length=LimitTextFieldConst.TEXT_MAX_LENGTH,
         blank=True,
         null=False,
         validators=(
             MaxLengthValidator(
-                TEXT_MAX_LENGTH,
-                f'Длина описания не может быть больше {TEXT_MAX_LENGTH} символов.',
+                LimitTextFieldConst.TEXT_MAX_LENGTH,
+                f'Длина описания не может быть больше '
+                f'{LimitTextFieldConst.TEXT_MAX_LENGTH} символов.',
             ),
         ),
     )
@@ -85,3 +88,12 @@ class VolunteerApplication(
     def __str__(self):
         """Строковое представление."""
         return f'Заявка волонтёра {self.last_name}'
+
+    def save(self, *args, **kwargs):
+        if self.avatar and (not self.pk or 'update_fields' in kwargs):
+            try:
+                content_file, name = process_image(self.avatar)
+                self.avatar.save(name, content_file, save=False)
+            except (OSError, UnidentifiedImageError) as err:
+                raise ValueError('Фотографию не удалось обработать!') from err
+        super().save(*args, **kwargs)

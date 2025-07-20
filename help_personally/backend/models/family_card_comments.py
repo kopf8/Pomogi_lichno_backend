@@ -3,13 +3,14 @@ from backend.models import FamilyCard, AbstractComment
 
 
 class FamilyCardComments(AbstractComment):
+    """Модель комментариев для семьи."""
+
     family = models.ForeignKey(
         FamilyCard,
         verbose_name=FamilyCard._meta.verbose_name,
         related_name='comments',
         on_delete=models.CASCADE,
     )
-    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         verbose_name = 'Комментарий к семье'

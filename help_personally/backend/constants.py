@@ -5,37 +5,23 @@ from dataclasses import dataclass
 NAME_MAX_LENGTH: int = 200
 EMAIL_MAX_LENGTH: int = 300
 PASSWORD_MAX_LENGTH: int = 128
-TEXT_MAX_LENGTH: int = 500
-SHORT_TEXT_MAX_LENGTH: int = 350
+
 MONEY_MAX_DIGITS: int = 12
 MONEY_DECIMAL_DIGITS: int = 2
-LONG_TEXT_MAX_LENGTH: int = 4_000
+
 URL_MAX_LENGTH: int = 300
+IMAGE_MAX_WIDTH: int = 2_000
+IMAGE_MAX_HEIGHT: int = 2_000
+IMAGE_QUALITY: int = 85
 
-KPP_BIK_MAX_LENGTH: int = 9
-MAX_LENGTH: int = 100
-ACCOUNT_MAX_LENGTH: int = 20
-INN_MAX_LENGTH: int = 12
-OGRN_MAX_LENGTH: int = 15
-YEARS_MAX_LENGTH: int = 4
 BLOG_TITLE_MAX_LENGTH: int = 100
-BANK_MAX_LENGTH: int = 50
-
-DOCUMENT_THUMBNAIL_MAX_WIDTH: int = 420
-DOCUMENT_THUMBNAIL_MAX_HEIGHT: int = 592
-DOCUMENT_NAME_MAX_LENGTH: int = 40
-DOCUMENT_THUMBNAIL_DEFAULT_EXTENSION: str = 'JPEG'
+YEARS_MAX_LENGTH: int = 4
 
 FREQUENT_QUESTION_MAX_LENGTH = 100
 FAQ_SLUG_MAX_LENGTH: int = 10
 
-MAX_FILE_SIZE: int = 50 * 1024 * 1024  # 50MB for PDF reports
-MAX_IMAGE_SIZE: int = 10 * 1024 * 1024  # 5MB for images
-
 FAMILY_HISTORY_MAX_LENGTH: int = 2_500
 FAMILY_NEWS_MAX_LENGTH: int = 2_500
-
-DESC_HELP_FIELD: int = 1_500
 
 
 @dataclass(frozen=True)
@@ -147,3 +133,71 @@ class AboutImageConst:
     """Константы для модели AboutImage"""
 
     MAX_LENGTH_TITLE: int = 25
+
+
+@dataclass(frozen=True)
+class RequisitesConst:
+    """Константы для реквизитов.
+
+    KPP_BIK_MAX_LENGTH: Максимальное кол-во символов для КПП и БИК.
+    ACCOUNT_MAX_LENGTH: Максимальное кол-во символов для Аккаунта.
+    INN_MAX_LENGTH: Максимальное кол-во символов для ИНН.
+    OGRN_MAX_LENGTH: Максимальное кол-во символов для ОГРН.
+    BANK_MAX_LENGTH: Максимальное кол-во символов для банка.
+    MAX_LENGTH: Максимальное кол-во символов для Названия и ФИО.
+
+    """
+
+    KPP_BIK_MAX_LENGTH: int = 9
+    ACCOUNT_MAX_LENGTH: int = 20
+    INN_MAX_LENGTH: int = 12
+    OGRN_MAX_LENGTH: int = 15
+    BANK_MAX_LENGTH: int = 50
+    MAX_LENGTH: int = 100
+
+
+@dataclass(frozen=True)
+class DocumentConst:
+    """
+
+    DOCUMENT_THUMBNAIL_MAX_WIDTH: Максимальное ширина изображения
+    DOCUMENT_THUMBNAIL_MAX_HEIGHT: Максимальная длина изображения
+    DOCUMENT_NAME_MAX_LENGTH: Максимальное кол-во символов названия
+    DOCUMENT_THUMBNAIL_DEFAULT_EXTENSION: Формат превью.
+
+    """
+
+    DOCUMENT_THUMBNAIL_MAX_WIDTH: int = 420
+    DOCUMENT_THUMBNAIL_MAX_HEIGHT: int = 592
+    DOCUMENT_NAME_MAX_LENGTH: int = 40
+    DOCUMENT_THUMBNAIL_DEFAULT_EXTENSION: str = 'JPEG'
+
+
+@dataclass(frozen=True)
+class SizeFileImageConst:
+    """
+
+    MAX_FILE_SIZE: int = 50 * 1024 * 1024  # 50MB for PDF reports
+    MAX_IMAGE_SIZE: int = 10 * 1024 * 1024  # 10MB for images
+
+    """
+
+    MAX_FILE_SIZE: int = 50 * 1024 * 1024  # 50MB for PDF reports
+    MAX_IMAGE_SIZE: int = 10 * 1024 * 1024  # 10MB for Image
+
+
+@dataclass(frozen=True)
+class LimitTextFieldConst:
+    """Ограничение текстовых полей.
+
+    TEXT_MAX_LENGTH: int = 500
+    SHORT_TEXT_MAX_LENGTH: int = 350
+    LONG_TEXT_MAX_LENGTH: int = 4_000
+    DESC_HELP_FIELD: int = 1_500
+
+    """
+
+    TEXT_MAX_LENGTH: int = 500
+    SHORT_TEXT_MAX_LENGTH: int = 350
+    LONG_TEXT_MAX_LENGTH: int = 4_000
+    DESC_HELP_FIELD: int = 1_500

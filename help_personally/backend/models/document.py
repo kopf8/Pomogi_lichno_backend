@@ -7,12 +7,7 @@ from django.dispatch import receiver
 from django.db.models.signals import pre_save, post_delete
 from PIL import Image
 
-from backend.constants import (
-    DOCUMENT_NAME_MAX_LENGTH,
-    DOCUMENT_THUMBNAIL_DEFAULT_EXTENSION,
-    DOCUMENT_THUMBNAIL_MAX_HEIGHT,
-    DOCUMENT_THUMBNAIL_MAX_WIDTH,
-)
+from backend.constants import DocumentConst
 
 
 def upload_to(instance, filename):
@@ -22,7 +17,9 @@ def upload_to(instance, filename):
 class Document(models.Model):
     """Учредительные документы."""
 
-    name = models.CharField('Название документа', max_length=DOCUMENT_NAME_MAX_LENGTH)
+    name = models.CharField(
+        'Название документа', max_length=DocumentConst.DOCUMENT_NAME_MAX_LENGTH
+    )
     original_image = models.ImageField('Изображение', upload_to=upload_to)
     thumbnail = models.ImageField(
         'Превью', upload_to=settings.DOCUMENT_THUMBNAILS_FOLDER, blank=True
@@ -38,10 +35,17 @@ class Document(models.Model):
     def create_thumbnail(self):
         """Создает превью на основе исходного изображения."""
         img = Image.open(self.original_image)
-        img.thumbnail((DOCUMENT_THUMBNAIL_MAX_WIDTH, DOCUMENT_THUMBNAIL_MAX_HEIGHT))
+        img.thumbnail(
+            (
+                DocumentConst.DOCUMENT_THUMBNAIL_MAX_WIDTH,
+                DocumentConst.DOCUMENT_THUMBNAIL_MAX_HEIGHT,
+            )
+        )
 
         with BytesIO() as thumb_io:
-            save_format = img.format or DOCUMENT_THUMBNAIL_DEFAULT_EXTENSION
+            save_format = (
+                img.format or DocumentConst.DOCUMENT_THUMBNAIL_DEFAULT_EXTENSION
+            )
             save_kwargs = {'format': save_format}
 
             img.save(thumb_io, **save_kwargs)

@@ -11,6 +11,7 @@ pytest_plugins = [
     'tests.fixtures.application_family_fixtures',
     'tests.fixtures.application_volunteer_fixtures',
     'tests.fixtures.donation_fixtures',
+    'tests.fixtures.images_fixtures',
 ]
 
 """Для автоматического удаления загруженных тестами файлов картинок."""

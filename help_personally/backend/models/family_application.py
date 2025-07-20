@@ -9,8 +9,7 @@ from django.core.validators import (
 from backend.validators import validate_address
 from backend.constants import (
     NAME_MAX_LENGTH,
-    TEXT_MAX_LENGTH,
-    LONG_TEXT_MAX_LENGTH,
+    LimitTextFieldConst,
 )
 from backend.models.mixins import (
     CreatedUpdatedMixin,
@@ -47,11 +46,11 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
     )
     address = models.CharField(
         verbose_name='Адрес',
-        max_length=TEXT_MAX_LENGTH,
         validators=(
             MaxLengthValidator(
-                TEXT_MAX_LENGTH,
-                f'Длина адреса не может быть больше {TEXT_MAX_LENGTH} символов.',
+                LimitTextFieldConst.TEXT_MAX_LENGTH,
+                f'Длина адреса не может быть больше '
+                f'{LimitTextFieldConst.TEXT_MAX_LENGTH} символов.',
             ),
             validate_address,
         ),
@@ -60,8 +59,9 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
         verbose_name='Ситуация',
         validators=(
             MaxLengthValidator(
-                LONG_TEXT_MAX_LENGTH,
-                f'Длина описания не может быть больше {LONG_TEXT_MAX_LENGTH} символов.',
+                LimitTextFieldConst.LONG_TEXT_MAX_LENGTH,
+                f'Длина описания не может быть больше '
+                f'{LimitTextFieldConst.LONG_TEXT_MAX_LENGTH} символов.',
             ),
             validate_address,
         ),

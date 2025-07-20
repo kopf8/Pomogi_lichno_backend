@@ -169,7 +169,7 @@ class TeamMemberSerializer(serializers.ModelSerializer):
 class BaseBlogSerializer(serializers.ModelSerializer):
     """Базовый сериализатор для модели Blog с универсальным полем link."""
 
-    created_at = serializers.DateField(format='%d %B %Y', read_only=True)
+    created_at = serializers.DateTimeField(format='%d.%m.%Y', read_only=True)
     link = serializers.SerializerMethodField()
 
     def get_link(self, obj):
@@ -189,7 +189,7 @@ class BlogSerializer(BaseBlogSerializer):
 class BlogCommentSerializer(serializers.ModelSerializer):
     """Сериализатор для комментариев для блога."""
 
-    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M')
+    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M', read_only=True)
 
     class Meta:
         model = BlogComment
@@ -198,6 +198,7 @@ class BlogCommentSerializer(serializers.ModelSerializer):
             'name',
             'text',
             'created_at',
+            'accept_confidential_policy',
         )
 
 
@@ -235,7 +236,7 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
 class FamilyCommentsSerializer(serializers.ModelSerializer):
     """Сериализатор для комментариев для семьи."""
 
-    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M')
+    created_at = serializers.DateTimeField(format='%d %B %Y %H:%M', read_only=True)
 
     class Meta:
         model = FamilyCardComments
@@ -244,6 +245,7 @@ class FamilyCommentsSerializer(serializers.ModelSerializer):
             'name',
             'text',
             'created_at',
+            'accept_confidential_policy',
         )
 
 
@@ -407,6 +409,7 @@ class HelpPersonallySerializer(serializers.ModelSerializer):
             'city',
             'family',
             'description_help',
+            'accept_confidential_policy',
         )
 
 
@@ -414,15 +417,18 @@ class NeedHelpTooSerializer(serializers.ModelSerializer):
     """Сериализатор для блока 'Им тоже нужна помощь'."""
 
     image = serializers.SerializerMethodField()
+    family_name = serializers.SerializerMethodField()
 
     class Meta:
-        model = FamilyCard
+        model = FamilyRequest
         fields = ('id', 'family_name', 'image')
 
+    def get_family_name(self, obj):
+        return obj.family.family_name
+
     def get_image(self, obj):
-        """Достаем изображение семьи."""
-        family_image = obj.images.order_by('image').first()
         request = self.context.get('request')
+        family_image = obj.family.images.order_by('id').first()
         return request.build_absolute_uri(family_image.image.url)
 
 
