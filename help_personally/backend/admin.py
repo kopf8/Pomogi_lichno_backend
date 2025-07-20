@@ -580,10 +580,11 @@ class DonationAdmin(admin.ModelAdmin):
         'id',
         'yookassa_created_at',
         'value',
-        'status',
         'description',
         'offline',
         'created_at',
+        'first_name',
+        'payment_method',
     )
     readonly_fields = [
         'created_at',

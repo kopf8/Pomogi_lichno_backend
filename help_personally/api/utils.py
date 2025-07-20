@@ -3,15 +3,17 @@ import uuid
 import requests
 import webbrowser
 from get_chrome_paths import get_chrome_paths
-
 from django.utils import timezone
+import logging
 
 from requests.auth import HTTPBasicAuth
 
 
 from django.conf import settings
 from api.constants import YOOKASSA_ENDPOINT, PAYMENT_JSON
-from backend.models import Donation, FamilyCard
+from backend.models import Donation, FamilyRequest
+
+logger = logging.getLogger(__name__)
 
 
 def get_payment_list(
@@ -62,23 +64,36 @@ def make_payment():
     return confirmation_url
 
 
-def match_list_from_api_and_from_db(action='check_only'):
+def match_list_from_api_and_from_db(days=3):
     """Сравнивает список уникальных ID платежей. При отсутствии в БД создает."""
-    start_list = datetime.now() - timedelta(days=2) + timedelta(hours=3)
+    start_list = datetime.now() - timedelta(days=days)
     response = get_payment_list(
         start=start_list.isoformat(), status='succeeded', limit=100
     )
-
     db_payment_list = Donation.objects.values_list('yookassa_payment_id').filter(
         offline__exact=False,
         yookassa_created_at__gte=timezone.make_aware(start_list),
     )
+    logger.warning('В БД количество за этот период = %s', len(db_payment_list))
     api_payment_list = response.get('items')
-    created = False
-    family = None
-    if len(api_payment_list) != len(db_payment_list) and db_payment_list:
+    logger.warning('В ЮКАССЕ количество за этот период = %s\n', len(api_payment_list))
+    count = 0
+    if not len(db_payment_list):
+        logger.warning(
+            'Возможно нужно проверить настройку вэбхука. В БД за этот время 0 платежей.'
+        )
+        list_in_db = []
+    else:
+        list_in_db = list(db_payment_list[0])
+    if len(api_payment_list) != len(db_payment_list):
         for payment in api_payment_list:
-            if payment['id'] not in list(db_payment_list[0]):
+            if payment['id'] not in list_in_db:
+                logger.warning('Платеж id = %s, попытка добавления', payment['id'])
+                metadata = payment['metadata']
+                if not metadata or 'first_name' not in metadata:
+                    first_name = 'Анонимно'
+                else:
+                    first_name = metadata.get('first_name') if metadata else 'Анонимно'
                 obj, created = Donation.objects.get_or_create(
                     yookassa_payment_id=payment['id'],
                     yookassa_created_at=payment['created_at'],
@@ -86,17 +101,25 @@ def match_list_from_api_and_from_db(action='check_only'):
                     currency=payment['amount']['currency'],
                     status=payment['status'],
                     description=payment['description'],
+                    first_name=first_name,
+                    payment_method=payment['payment_method']['type'],
                 )
-                if payment['metadata'].get('family_ID'):
-                    family = FamilyCard.objects.get(payment['metadata']['family_ID'])
-                    family.set(family)
-
+                if payment['metadata'].get('family_request_id'):
+                    family_request = FamilyRequest.objects.filter(
+                        id=payment['metadata']['family_request_id']
+                    )
+                    if len(family_request):
+                        obj.family_request.add(family_request[0])
+                if created:
+                    logger.warning(
+                        'В БД отсутствал и добавлен платеж c id: %s\n', payment['id']
+                    )
+                    count += 1
+                else:
+                    logger.warning(
+                        'В БД уже есть и не будет добавлен платеж c id: %s',
+                        payment['id'],
+                    )
     #  TODO возможно отправка письма, о событии?
-    result = f'api_list = {len(api_payment_list)} items and db_list  = {
-        len(db_payment_list)
-    }'
-    if created:
-        result + (f'\nВ БД отсутствует и добавлен платеж {obj} id: {payment["id"]}')
-    if not len(db_payment_list):
-        print('Проверьте настройку вэбхука, проведите тестовый платеж.')
-    return len(db_payment_list)
+    logger.warning('Добавлен %s платеж(-а, -ей)', count)
+    return count

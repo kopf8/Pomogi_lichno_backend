@@ -88,13 +88,17 @@ header_schema = openapi.Schema(
 
 YOOKASSA_ENDPOINT = 'https://api.yookassa.ru/v3/payments/'
 PAYMENT_JSON = {
-    'amount': {'value': '666.00', 'currency': 'RUB'},
+    'amount': {'value': '900.00', 'currency': 'RUB'},
     'payment_method_data': {'type': 'bank_card'},
     'capture': 'true',
     'confirmation': {
         'type': 'redirect',
-        'return_url': 'https://unevenly-seasoned-cat.cloudpub.ru/confirmation',
+        'return_url': 'https://unevenly-seasoned-cat.cloudpub.ru/admin/backend/donation/',
     },
-    'description': 'Заказ №666',
-    'metadata': {'family_id': '1'},
+    'description': 'Заказ №889',
+    'metadata': {
+        'family_request_id': '16',
+        'first_name': 'Уасья',
+        'email': 'user@somewhere.org',
+    },
 }
