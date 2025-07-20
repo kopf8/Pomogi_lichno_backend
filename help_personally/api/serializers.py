@@ -625,7 +625,7 @@ class NotificationSerializer(serializers.Serializer):
         )
 
 
-class DonationListSerializer(serializers.Serializer):
+class DonationListSerializer(serializers.ModelSerializer):
     """Сериализатор для трех полей из модели Donation."""
 
     class Meta:
