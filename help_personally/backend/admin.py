@@ -34,6 +34,7 @@ from .models import (
     HelpPersonally,
     ShareLink,
     Donation,
+    Setting,
 )
 
 
@@ -591,3 +592,11 @@ class DonationAdmin(admin.ModelAdmin):
         'updated_at',
     ]
     ordering = ('-yookassa_created_at',)
+
+
+@admin.register(Setting)
+class SettingAdmin(admin.ModelAdmin):
+    list_display = ('key', 'value', 'scope')
+    search_fields = ('key', 'value')
+    list_filter = ('scope',)
+    ordering = ('scope', 'key')  # Сначала по scope, потом по key
