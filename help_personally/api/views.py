@@ -78,6 +78,7 @@ from .serializers import (
     FamilyRequestSerializer,
     FamilyHistorySerializer,
     DonationSerializer,
+    DonationListSerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -725,3 +726,12 @@ class DonationViewSet(CreateModelMixin, GenericViewSet):
             return Response(status=status.HTTP_200_OK, headers=headers)
         else:
             return Response(status=status.HTTP_400_BAD_REQUEST)
+
+
+class DonationListViewSet(viewsets.ReadOnlyModelViewSet):
+    """Вью для донатов."""
+
+    serializer_class = DonationListSerializer
+
+    def get_queryset(self):
+        return Donation.objects.order_by('-id')[:10]
