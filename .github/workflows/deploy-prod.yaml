@@ -3,6 +3,11 @@ on:
   push:
     branches:
       - 'main'
+      - 'devops/test-deploy-main'
+
+env:
+  DEPLOY_HOST: '79.174.81.172'
+
 
 jobs:
   build-and-push-docker:
@@ -12,15 +17,15 @@ jobs:
         name: Check out  branch
 
       - uses: mr-smithers-excellent/docker-build-push@v6
-        name: Build & push Docker image
+        name: Build & push Docker-image to DockerHub
         with:
-          image: pomogilichno/backend
-          registry: pl.rassokha.pro:5050
-          tags: $GITHUB_RUN_ID
+          image: proboard/pomogilichno
+          registry: docker.io
+          tags: back-$GITHUB_RUN_ID,back-$GITHUB_SHA
           dockerfile: Dockerfile
-          addLatest: true
-          username: ${{ secrets.NEXUS_DOCKER_USERNAME }}
-          password: ${{ secrets.NEXUS_DOCKER_PASSWORD }}
+          addLatest: false
+          username: proboard
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
 
   ssh-commands:
@@ -30,10 +35,10 @@ jobs:
       - uses: actions/checkout@v3
         name: Check out branch
 
-      - name: Copy files via SSH
+      - name: Copy deploy-files to host
         uses: appleboy/scp-action@v1
         with:
-          host: ${{ secrets.SSH_DEPLOY_HOST }}
+          host: ${{ env.DEPLOY_HOST }}
           username: ${{ secrets.SSH_DEPLOY_USER }}
           key: ${{ secrets.SSH_DEPLOY_KEY }}
           overwrite: true
@@ -48,7 +53,7 @@ jobs:
           GITHUB_REF_NAME: ${{ github.ref_name }}
           GITHUB_COMMIT_SHA: ${{ github.sha }}
         with:
-          host: ${{ secrets.SSH_DEPLOY_HOST }}
+          host: ${{ env.DEPLOY_HOST }}
           username: ${{ secrets.SSH_DEPLOY_USER }}
           key: ${{ secrets.SSH_DEPLOY_KEY }}
           envs: VERSION,GITHUB_ACTOR,GITHUB_REF_NAME,GITHUB_COMMIT_SHA
@@ -58,6 +63,6 @@ jobs:
             cp ~/github_workflow/devops/nginx.backend-prod.conf /mnt/docker_data/nginx/conf/conf.d/
             cd /mnt/docker_data/prod
             tar -czf backend.$VERSION.$(date '+%Y-%m-%d_%H%M').tgz --exclude="backend/staticfiles" backend/
-            cp ~/github_workflow/devops/docker-compose.yaml ~/ && cd ~
+            cp ~/github_workflow/devops/docker-compose.yaml.prod ~/docker-compose.yaml && cd ~
             docker compose up -d backend-prod nginx
             docker restart nginx

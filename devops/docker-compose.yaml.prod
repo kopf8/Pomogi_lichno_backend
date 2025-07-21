@@ -1,0 +1,66 @@
+services:
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    volumes:
+      - nginxconf:/etc/nginx
+      - staticfiles-prod:/var/www/prod/static:ro
+      - uploads-prod:/var/www/prod/media:ro
+    ports:
+      - 80:80 # redirect to https
+      - 443:443 # frontend instance from main branch
+    networks:
+      pomogilichno:
+    restart: always
+
+  backend-prod:
+    image: proboard/pomogilichno:back-${VERSION}
+    container_name: backend-prod
+    volumes:
+      - staticfiles-prod:/app/help_personally/static
+      - uploads-prod:/app/help_personally/uploads
+      - database-prod:/app/help_personally/database
+    environment:
+      - VERSION=$VERSION
+      - GITHUB_ACTOR=$GITHUB_ACTOR
+      - GITHUB_REF_NAME=$GITHUB_REF_NAME
+      - GITHUB_COMMIT_SHA=$GITHUB_COMMIT_SHA
+    env_file:
+      - ".env.prod.backend"
+    networks:
+      pomogilichno:
+    restart: always
+
+networks:
+  pomogilichno:
+
+
+volumes:
+  nginxconf:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/nginx/conf"
+      o: bind
+
+  staticfiles-prod:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/prod/backend/staticfiles"
+      o: bind
+
+  uploads-prod:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/prod/backend/uploads"
+      o: bind
+
+  database-prod:
+    driver: local
+    driver_opts:
+      type: none
+      device: "/mnt/docker_data/prod/backend/database"
+      o: bind
+
