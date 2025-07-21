@@ -14,5 +14,12 @@ class Setting(models.Model):
     value = models.CharField(max_length=255)
     scope = models.CharField(max_length=20, choices=CHOICES)
 
+    class Meta:
+        """Настройки."""
+
+        verbose_name = 'Настройка'
+        verbose_name_plural = 'Настройки'
+        ordering = ('scope', 'key')
+
     def __str__(self):
         return f'{self.scope}:{self.key}={self.value}'

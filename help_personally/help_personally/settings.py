@@ -312,6 +312,7 @@ ADMIN_REORDER = (
             'backend.SocialLink',
             'backend.ShareLink',
             'backend.VkVideoLink',
+            'backend.Setting',
         ),
     },
     # Keep original label and models

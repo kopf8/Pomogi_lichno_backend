@@ -13,6 +13,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import GenericViewSet
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.exceptions import NotFound
 
 from backend.models import (
     Requisites,
@@ -747,6 +748,16 @@ class KeyValueListMixin:
         queryset = self.get_queryset()  # type: ignore
         data = {item.key: item.value for item in queryset}
         return Response(data)
+
+    def retrieve(self, request, *args, **kwargs):
+        # Получаем key из URL
+        key = kwargs.get('pk')
+        queryset = self.get_queryset()  # type: ignore
+        try:
+            item = queryset.get(key=key)
+        except queryset.model.DoesNotExist:
+            raise NotFound(f"Ключ '{key}' не найден.") from None
+        return Response({'key': item.key, 'value': item.value})
 
 
 class FrontendSettingsViewSet(KeyValueListMixin, viewsets.ReadOnlyModelViewSet):
