@@ -14,7 +14,7 @@ services:
     restart: always
 
   backend-prod:
-    image: proboard/pomogilichno:back-${VERSION}
+    image: proboard/pomogilichno:back-${BACKEND_VERSION}
     container_name: backend-prod
     volumes:
       - staticfiles-prod:/app/help_personally/static
