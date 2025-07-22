@@ -6,7 +6,7 @@ services:
       - nginxconf:/etc/nginx
       - staticfiles-prod:/var/www/prod/static:ro
       - uploads-prod:/var/www/prod/media:ro
-      - cert-prod:/var/www/prod/cert:ro
+      - cert-prod:/etc/letsencrypt:ro
     ports:
       - 80:80 # redirect to https
       - 443:443 # frontend instance from main branch
@@ -69,5 +69,5 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: "/etc/letsencrypt/live/pomogi-lichno.ru"
+      device: "/etc/letsencrypt"
       o: bind
