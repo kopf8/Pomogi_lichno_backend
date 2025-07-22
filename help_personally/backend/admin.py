@@ -595,7 +595,7 @@ class DonationAdmin(admin.ModelAdmin):
 
 
 @admin.register(Settings)
-class SettingAdmin(admin.ModelAdmin):
+class SettingsAdmin(admin.ModelAdmin):
     list_display = ('key', 'value', 'scope')
     search_fields = ('key', 'value')
     list_filter = ('scope',)
