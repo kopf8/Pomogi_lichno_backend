@@ -29,7 +29,7 @@ from backend.models import (
     ShareLink,
     FamilyImage,
     Donation,
-    Setting,
+    Settings,
 )
 
 
@@ -638,5 +638,5 @@ class SettingSerializer(serializers.ModelSerializer):
     """Сериализатор настроек key=value."""
 
     class Meta:
-        model = Setting
+        model = Settings
         fields = ['key', 'value']

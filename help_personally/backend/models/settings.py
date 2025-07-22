@@ -1,7 +1,7 @@
 from django.db import models
 
 
-class Setting(models.Model):
+class Settings(models.Model):
     """Настройки в формате key=value."""
 
     FRONTEND = 'frontend'

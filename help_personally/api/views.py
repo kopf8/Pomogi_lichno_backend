@@ -13,7 +13,6 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import GenericViewSet
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework.exceptions import NotFound
 
 from backend.models import (
     Requisites,
@@ -38,7 +37,7 @@ from backend.models import (
     HelpPersonally,
     ShareLink,
     Donation,
-    Setting,
+    Settings,
 )
 
 from .constants import (
@@ -739,36 +738,13 @@ class DonationListViewSet(viewsets.ReadOnlyModelViewSet):
         return Donation.objects.order_by('-id')[:10]
 
 
-class KeyValueListMixin:
-    """
-    Миксин для возврата настроек в формате key: value.
-    """
-
-    def list(self, request, *args, **kwargs):
-        queryset = self.get_queryset()  # type: ignore
-        data = {item.key: item.value for item in queryset}
-        return Response(data)
-
-    def retrieve(self, request, *args, **kwargs):
-        # Получаем key из URL
-        key = kwargs.get('pk')
-        queryset = self.get_queryset()  # type: ignore
-        try:
-            item = queryset.get(key=key)
-        except queryset.model.DoesNotExist:
-            raise NotFound(f"Ключ '{key}' не найден.") from None
-        return Response({'key': item.key, 'value': item.value})
-
-
-class FrontendSettingsViewSet(KeyValueListMixin, viewsets.ReadOnlyModelViewSet):
+class FrontendSettingsViewSet(viewsets.ReadOnlyModelViewSet):
     """Просмотр настроек фронтенда."""
 
-    queryset = Setting.objects.filter(scope=Setting.FRONTEND)
+    queryset = Settings.objects.filter(scope=Settings.FRONTEND)
     serializer_class = SettingSerializer
 
-
-class BackendSettingsViewSet(KeyValueListMixin, viewsets.ReadOnlyModelViewSet):
-    """Просмотр настроек бэкенда."""
-
-    queryset = Setting.objects.filter(scope=Setting.BACKEND)
-    serializer_class = SettingSerializer
+    def list(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        data = {item.key: item.value for item in queryset}
+        return Response(data)

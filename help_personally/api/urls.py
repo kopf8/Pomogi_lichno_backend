@@ -30,7 +30,6 @@ from .views import (
     DonationViewSet,
     DonationListViewSet,
     FrontendSettingsViewSet,
-    BackendSettingsViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -95,9 +94,6 @@ router_v1.register(r'donation', DonationViewSet, basename='donation')
 
 router_v1.register(
     r'settings/frontend', FrontendSettingsViewSet, basename='settings_frontend'
-)
-router_v1.register(
-    r'settings/backend', BackendSettingsViewSet, basename='settings_backend'
 )
 
 urlpatterns = [
