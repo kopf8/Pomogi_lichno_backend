@@ -80,7 +80,7 @@ from .serializers import (
     FamilyHistorySerializer,
     DonationSerializer,
     DonationListSerializer,
-    SettingSerializer,
+    SettingsSerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -742,7 +742,7 @@ class FrontendSettingsViewSet(viewsets.ReadOnlyModelViewSet):
     """Просмотр настроек фронтенда."""
 
     queryset = Settings.objects.filter(scope=Settings.FRONTEND)
-    serializer_class = SettingSerializer
+    serializer_class = SettingsSerializer
 
     def list(self, request, *args, **kwargs):
         queryset = self.get_queryset()

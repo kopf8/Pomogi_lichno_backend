@@ -634,7 +634,7 @@ class DonationListSerializer(serializers.Serializer):
         fields = ('payment_method', 'first_name', 'value')
 
 
-class SettingSerializer(serializers.ModelSerializer):
+class SettingsSerializer(serializers.ModelSerializer):
     """Сериализатор настроек key=value."""
 
     class Meta:
