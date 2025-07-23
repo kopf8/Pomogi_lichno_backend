@@ -25,7 +25,7 @@ def reverse_slug_image_url(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('backend', '0074_settings'),
+        ('backend', '0075_alter_settings_key_alter_settings_scope_and_more'),
     ]
 
     operations = [
