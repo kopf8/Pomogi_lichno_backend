@@ -10,9 +10,9 @@ class Settings(models.Model):
         (FRONTEND, 'Для фронтенда'),
         (BACKEND, 'Для бэкенда'),
     )
-    key = models.CharField(max_length=100, unique=True)
-    value = models.CharField(max_length=255)
-    scope = models.CharField(max_length=20, choices=CHOICES)
+    key = models.CharField('Ключ', max_length=100, unique=True)
+    value = models.CharField('Значение', max_length=255)
+    scope = models.CharField('Бэк/Фронт', max_length=20, choices=CHOICES)
 
     class Meta:
         """Настройки."""
