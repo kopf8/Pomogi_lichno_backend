@@ -91,7 +91,8 @@ class DocumentSerializer(serializers.ModelSerializer):
         model = Document
         fields = (
             'name',
-            'original_image',
+            'slug',
+            'original_file',
             'thumbnail',
         )
 

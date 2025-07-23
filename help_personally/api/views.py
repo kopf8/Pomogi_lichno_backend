@@ -2,7 +2,7 @@ from django.core.mail import send_mail
 from django.conf import settings
 from django.db.models import Sum
 from django.http import FileResponse
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, get_list_or_404
 from django.template.loader import render_to_string
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
@@ -144,8 +144,18 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
 class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для чтения документов."""
 
+    lookup_field = 'slug'
     queryset = Document.objects.all()
     serializer_class = DocumentSerializer
+
+    def retrieve(self, request, *args, **kwargs):
+        """
+        Переопределяем retrieve для возврата всех объектов с указанным слагом.
+        """
+        slug = kwargs.get(self.lookup_field)
+        documents = get_list_or_404(self.get_queryset(), slug=slug)
+        serializer = self.get_serializer(documents, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
 
 class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
