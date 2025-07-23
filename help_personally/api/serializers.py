@@ -198,6 +198,7 @@ class BlogCommentSerializer(serializers.ModelSerializer):
             'id',
             'name',
             'text',
+            'email',
             'created_at',
             'accept_confidential_policy',
         )
@@ -244,6 +245,7 @@ class FamilyCommentsSerializer(serializers.ModelSerializer):
         fields = (
             'id',
             'name',
+            'email',
             'text',
             'created_at',
             'accept_confidential_policy',
@@ -626,7 +628,7 @@ class NotificationSerializer(serializers.Serializer):
         )
 
 
-class DonationListSerializer(serializers.Serializer):
+class DonationListSerializer(serializers.ModelSerializer):
     """Сериализатор для трех полей из модели Donation."""
 
     class Meta:
