@@ -29,6 +29,7 @@ from .views import (
     ShareLinkViewSet,
     DonationViewSet,
     DonationListViewSet,
+    FrontendSettingsViewSet,
 )
 
 router_v1 = DefaultRouter()
@@ -90,6 +91,10 @@ router_v1.register(r'helped_online', HelpedOnlineViewSet, basename='helped_onlin
 
 router_v1.register(r'family_request', FamilyRequestViewSet, basename='family_request')
 router_v1.register(r'donation', DonationViewSet, basename='donation')
+
+router_v1.register(
+    r'settings/frontend', FrontendSettingsViewSet, basename='settings_frontend'
+)
 
 urlpatterns = [
     path('v1/', include(router_v1.urls)),

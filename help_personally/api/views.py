@@ -37,6 +37,7 @@ from backend.models import (
     HelpPersonally,
     ShareLink,
     Donation,
+    Settings,
 )
 
 from .constants import (
@@ -79,6 +80,7 @@ from .serializers import (
     FamilyHistorySerializer,
     DonationSerializer,
     DonationListSerializer,
+    SettingsSerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -652,7 +654,6 @@ class FamilyRequestViewSet(viewsets.ModelViewSet):
     http_method_names = ['get', 'post']
     pagination_class = FamilyRequestPagination
 
-
     def get_queryset(self):
         # Оставляем только объекты, где галочка стоит
         return FamilyRequest.objects.filter(publish_request=True)
@@ -735,3 +736,15 @@ class DonationListViewSet(viewsets.ReadOnlyModelViewSet):
 
     def get_queryset(self):
         return Donation.objects.order_by('-id')[:10]
+
+
+class FrontendSettingsViewSet(viewsets.ReadOnlyModelViewSet):
+    """Просмотр настроек фронтенда."""
+
+    queryset = Settings.objects.filter(scope=Settings.FRONTEND)
+    serializer_class = SettingsSerializer
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        data = {item.key: item.value for item in queryset}
+        return Response(data)
