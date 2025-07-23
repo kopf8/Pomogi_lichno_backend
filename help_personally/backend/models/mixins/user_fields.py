@@ -42,19 +42,15 @@ class UserFieldsMixin(models.Model):
     phone = models.CharField(
         'Телефон',
         validators=(validate_international_phonenumber, validate_gap_in_value),
-        unique=True,
         null=False,
         blank=False,
         help_text='Формат ввода номера: <+79104366339>',
-        error_messages={'unique': 'Такой телефон уже существует.'},
     )
     email = models.EmailField(
         verbose_name='Емайл',
-        unique=True,
         blank=False,
         null=False,
         help_text='Формат ввода email: <user@maildomain.org>',
-        error_messages={'unique': 'Такой емайл уже существует.'},
     )
     city = models.CharField(
         verbose_name='Город',
