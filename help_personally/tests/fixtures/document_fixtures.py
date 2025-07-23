@@ -16,7 +16,9 @@ def document(request):
     test_image = SimpleUploadedFile('test_image.jpg', image_file.read(), 'image/jpeg')
 
     document = Document.objects.create(
-        name='Тестовое изображение', original_image=test_image
+        name='Тестовое изображение',
+        slug='test-image',
+        original_file=test_image,
     )
     yield document
     if Document.objects.filter(id=document.id).exists():
@@ -30,4 +32,4 @@ def document_list_url():
 
 @pytest.fixture
 def document_retrieve_url(document):
-    return reverse('api:document-detail', args=(document.id,))
+    return reverse('api:document-detail', args=(document.slug,))

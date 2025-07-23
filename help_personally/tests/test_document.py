@@ -6,7 +6,8 @@ from backend.models import Document
 
 DOCUMENT_FIELDS = {
     'name': str,
-    'original_image': str,
+    'slug': str,
+    'original_file': str,
     'thumbnail': str,
 }
 
@@ -26,7 +27,7 @@ def test_document_response_structure(client, document_retrieve_url):
     response = client.get(document_retrieve_url)
     data = response.json()
 
-    assert set(data.keys()) == set(DOCUMENT_FIELDS.keys()), (
+    assert set(data[0].keys()) == set(DOCUMENT_FIELDS.keys()), (
         'Структура ответа должна содержать все ожидаемые поля документа'
     )
 
@@ -43,7 +44,7 @@ def test_document_field_types(
     response = client.get(document_retrieve_url)
     data = response.json()
 
-    assert isinstance(data[field], expected_type), (
+    assert isinstance(data[0][field], expected_type), (
         f'Поле {field} должно быть типа {expected_type.__name__}, '
         f'но получено {type(data[field]).__name__}'
     )
@@ -52,7 +53,7 @@ def test_document_field_types(
 @pytest.mark.django_db
 def test_retrieve_nonexistent_document(client):
     """Проверяет, что получение несуществующего документа возвращает 404 ошибку."""
-    response = client.get('/api/v1/documents/0/')  # Несуществующий ID
+    response = client.get('/api/v1/documents/no-slug/')  # Несуществующий slug
     assert response.status_code == 404, (
         'Запрос несуществующих документов должен возвращать статус 404 (Not Found)'
     )
@@ -90,7 +91,7 @@ def test_thumbnail_created(document):
 @pytest.mark.django_db
 def test_file_cleanup_on_delete(document):
     """Проверяет, что при удалении документа удаляются и соответствующие файлы."""
-    original_path = document.original_image.path
+    original_path = document.original_file.path
     thumbnail_path = document.thumbnail.path
 
     assert os.path.exists(original_path)
