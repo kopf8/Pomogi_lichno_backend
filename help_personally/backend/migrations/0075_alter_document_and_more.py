@@ -25,7 +25,7 @@ def reverse_slug_image_url(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('backend', '0073_merge_20250719_0011'),
+        ('backend', '0074_settings'),
     ]
 
     operations = [

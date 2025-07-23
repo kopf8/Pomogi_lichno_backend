@@ -10,20 +10,11 @@ from django.db.models.signals import pre_save, post_delete
 from PIL import Image
 
 from backend.constants import DocumentConst
+from backend.validators import validate_file_type
 
 
 def upload_to(instance, filename):
     return f'{settings.DOCUMENT_IMAGES_FOLDER}/{filename}'
-
-
-def validate_file_type(file):
-    """Валидатор для проверки типа файла (изображения или PDF)."""
-    allowed_extensions = ('jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'pdf',)
-    file_extension = file.name.split('.')[-1].lower()
-    if file_extension not in allowed_extensions:
-        raise ValidationError(
-            f'Неподдерживаемый формат файла. Разрешены: {", ".join(allowed_extensions)}'
-        )
 
 
 class Document(models.Model):
