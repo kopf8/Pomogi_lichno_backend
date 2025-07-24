@@ -5,7 +5,11 @@ from django.core.validators import MaxLengthValidator
 from django.conf import settings
 from PIL import UnidentifiedImageError
 
-from backend.validators import validate_username, validate_birthday
+from backend.validators import (
+    validate_username,
+    validate_birthday,
+    validate_previous_org,
+)
 from backend.constants import (
     NAME_MAX_LENGTH,
     LimitTextFieldConst,
@@ -56,7 +60,7 @@ class VolunteerApplication(
                 NAME_MAX_LENGTH,
                 f'Длина названия не может быть больше {NAME_MAX_LENGTH} символов.',
             ),
-            validate_username,
+            validate_previous_org,
         ),
         blank=True,
         null=False,
