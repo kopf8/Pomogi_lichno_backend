@@ -386,7 +386,7 @@ class QuestionViewSet(viewsets.ModelViewSet):
     http_method_names = ['post']
 
 
-class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
+class FamilyRequestResultViewSet(viewsets.GenericViewSet):
     """Вьюсет для отображения сборов средств.
 
     Вывод сборов (с изображениями и результатом) в галерее 'Кому помогли'.
@@ -395,24 +395,40 @@ class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
 
     serializer_class = FamilyRequestResultSerializer
     pagination_class = WhomWeHelpedPagination
+    http_method_names = ['get']
 
     def get_queryset(self):
         return FamilyRequest.objects.filter(publish_result=True).order_by('-created_at')
 
+    def list(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
 
-class PhotoReportViewSet(viewsets.ReadOnlyModelViewSet):
+
+class PhotoReportViewSet(viewsets.GenericViewSet):
     """Вьюсет для отображения 4 последних успешных сборов в галерее 'Фотоотчет'.
 
-    Вывод только опубликованных результатов (publish_result=True),
+    Вывод только 4 последних опубликованных результатов (publish_result=True),
     отсортированных по дате создания (новые сначала).
     """
 
     serializer_class = FamilyRequestResultSerializer
+    http_method_names = ['get']
 
     def get_queryset(self):
         return FamilyRequest.objects.filter(publish_result=True).order_by(
             '-created_at'
         )[:4]
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
 
 
 class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
