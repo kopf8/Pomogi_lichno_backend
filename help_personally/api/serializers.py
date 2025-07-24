@@ -235,6 +235,36 @@ class VolunteerApplicationSerializer(serializers.ModelSerializer):
             'accept_confidential_policy',
         )
 
+    def validate(self, data):
+        """Валидация для предотвращения дублирования активных заявок."""
+        phone = data.get('phone')
+        email = data.get('email')
+
+        active_application_by_phone = VolunteerApplication.objects.filter(
+            phone=phone, is_in_work=True
+        ).exists()
+
+        active_application_by_email = VolunteerApplication.objects.filter(
+            email=email, is_in_work=True
+        ).exists()
+
+        if active_application_by_phone:
+            raise serializers.ValidationError(
+                {
+                    'phone': (
+                        'Уже существует активная заявка волонтёра '
+                        'с этим номером телефона.'
+                    )
+                }
+            )
+
+        if active_application_by_email:
+            raise serializers.ValidationError(
+                {'email': 'Уже существует активная заявка волонтёра с этим email.'}
+            )
+
+        return data
+
 
 class FamilyCommentsSerializer(serializers.ModelSerializer):
     """Сериализатор для комментариев для семьи."""
@@ -270,6 +300,33 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
             'situation',
             'accept_confidential_policy',
         )
+
+    def validate(self, data):
+        """Валидация для предотвращения дублирования активных заявок."""
+        phone = data.get('phone')
+        email = data.get('email')
+
+        from backend.models.family_application import Status
+
+        active_application_by_phone = FamilyApplication.objects.filter(
+            phone=phone, status=Status.NEW_IN
+        ).exists()
+
+        active_application_by_email = FamilyApplication.objects.filter(
+            email=email, status=Status.NEW_IN
+        ).exists()
+
+        if active_application_by_phone:
+            raise serializers.ValidationError(
+                {'phone': 'Уже существует активная заявка с этим номером телефона.'}
+            )
+
+        if active_application_by_email:
+            raise serializers.ValidationError(
+                {'email': 'Уже существует активная заявка с этим email.'}
+            )
+
+        return data
 
 
 class MDContentSerializer(serializers.ModelSerializer):
