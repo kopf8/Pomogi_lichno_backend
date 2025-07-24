@@ -50,11 +50,14 @@ class MDContent(CreatedUpdatedMixin):
         if not self.slug:
             raise ValidationError({'slug': 'Укажите slug блока'})
 
-        if (hasattr(self, '_state') and self._state.adding and
-            MDContent.objects.filter(slug=self.slug).exists()):
-                raise ValidationError(
-                    {'slug': f'Блок со slug "{self.slug}" уже существует'}
-                )
+        if (
+            hasattr(self, '_state')
+            and self._state.adding
+            and MDContent.objects.filter(slug=self.slug).exists()
+        ):
+            raise ValidationError(
+                {'slug': f'Блок со slug "{self.slug}" уже существует'}
+            )
 
         if self.text and self.text.strip():
             existing_text = MDContent.objects.filter(text=self.text)
@@ -63,8 +66,10 @@ class MDContent(CreatedUpdatedMixin):
             if existing_text.exists():
                 duplicate_slug = existing_text.first().slug
                 raise ValidationError(
-                    {'text': 'Введенный текст уже используется '
-                     f'в блоке "{duplicate_slug}"'}
+                    {
+                        'text': 'Введенный текст уже используется '
+                        f'в блоке "{duplicate_slug}"'
+                    }
                 )
 
         if not self.title or not self.text:
@@ -75,9 +80,7 @@ class MDContent(CreatedUpdatedMixin):
             try:
                 original = MDContent.objects.get(pk=self.pk)
                 if original.slug != self.slug:
-                    raise ValidationError({
-                        'slug': 'Slug не может быть изменен'
-                    })
+                    raise ValidationError({'slug': 'Slug не может быть изменен'})
             except MDContent.DoesNotExist:
                 pass
 

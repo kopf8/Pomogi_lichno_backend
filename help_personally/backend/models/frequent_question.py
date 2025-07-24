@@ -19,7 +19,7 @@ class FrequentQuestion(models.Model):
         'Тип вопроса',
         max_length=FAQ_SLUG_MAX_LENGTH,
         choices=FaqType.choices,
-        default=FaqType.HELP
+        default=FaqType.HELP,
     )
 
     class Meta:
