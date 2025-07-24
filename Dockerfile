@@ -6,7 +6,7 @@ RUN apk add --no-cache git font-dejavu
 RUN pip install --no-cache-dir -r app/requirements.txt
 WORKDIR /app
 RUN cp /app/devops/docker-compose-entrypoint.sh /app && chmod 755 /app/docker-compose-entrypoint.sh
-RUN cp /app/devops/sync_yookassa_payments.sh /etc/periodic/daily/sync_yookassa_payments.sh
+RUN cp /app/devops/sync_yookassa_payments.sh /etc/periodic/daily/sync_yookassa_payments.sh && chmod +x /etc/periodic/daily/sync_yookassa_payments.sh
 RUN mkdir -p help_personally/database
 RUN python help_personally/manage.py makemigrations --check
 RUN python help_personally/manage.py migrate
