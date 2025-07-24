@@ -26,8 +26,8 @@ class Document(models.Model):
         'Слаг',
         blank=False,
         help_text='URL-совместимое имя документа; для Политики '
-                  'конфиденциальности и Согласия на обработку данных '
-                  'используется слаг "confidential"',
+        'конфиденциальности и Согласия на обработку данных '
+        'используется слаг "confidential"',
     )
     original_file = models.FileField(
         'Файл',
@@ -50,7 +50,14 @@ class Document(models.Model):
         """Проверяет, является ли файл изображением."""
         if not self.original_file:
             return False
-        image_extensions = ('jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp',)
+        image_extensions = (
+            'jpg',
+            'jpeg',
+            'png',
+            'gif',
+            'bmp',
+            'webp',
+        )
         file_extension = self.original_file.name.split('.')[-1].lower()
         return file_extension in image_extensions
 
@@ -79,7 +86,7 @@ class Document(models.Model):
                 save_kwargs = {'format': save_format}
                 img.save(thumb_io, **save_kwargs)
                 self.thumbnail.save(
-                    f'{self.original_file.name}_thumbnail',
+                    f'{self.original_file.name}',
                     ContentFile(thumb_io.getvalue()),
                     save=False,
                 )
