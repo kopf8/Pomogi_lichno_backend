@@ -29,6 +29,7 @@ from backend.models import (
     ShareLink,
     FamilyImage,
     Donation,
+    Settings,
 )
 
 
@@ -91,7 +92,8 @@ class DocumentSerializer(serializers.ModelSerializer):
         model = Document
         fields = (
             'name',
-            'original_image',
+            'slug',
+            'original_file',
             'thumbnail',
         )
 
@@ -197,6 +199,7 @@ class BlogCommentSerializer(serializers.ModelSerializer):
             'id',
             'name',
             'text',
+            'email',
             'created_at',
             'accept_confidential_policy',
         )
@@ -243,6 +246,7 @@ class FamilyCommentsSerializer(serializers.ModelSerializer):
         fields = (
             'id',
             'name',
+            'email',
             'text',
             'created_at',
             'accept_confidential_policy',
@@ -631,3 +635,11 @@ class DonationListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Donation
         fields = ('payment_method', 'first_name', 'value')
+
+
+class SettingsSerializer(serializers.ModelSerializer):
+    """Сериализатор настроек key=value."""
+
+    class Meta:
+        model = Settings
+        fields = ['key', 'value']

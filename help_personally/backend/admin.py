@@ -34,6 +34,7 @@ from .models import (
     HelpPersonally,
     ShareLink,
     Donation,
+    Settings,
 )
 
 
@@ -345,8 +346,8 @@ class FamilyRequestAdmin(admin.ModelAdmin):
 
 @admin.register(Document)
 class DocumentAdmin(admin.ModelAdmin):
-    list_display = ('name', 'thumbnail_preview')
-    fields = ('name', 'original_image', 'thumbnail_preview')
+    list_display = ('name', 'slug', 'thumbnail_preview')
+    fields = ('name', 'slug', 'original_file', 'thumbnail_preview')
     readonly_fields = ('thumbnail_preview',)
 
     def thumbnail_preview(self, obj):
@@ -591,3 +592,11 @@ class DonationAdmin(admin.ModelAdmin):
         'updated_at',
     ]
     ordering = ('-yookassa_created_at',)
+
+
+@admin.register(Settings)
+class SettingsAdmin(admin.ModelAdmin):
+    list_display = ('key', 'value', 'scope')
+    search_fields = ('key', 'value')
+    list_filter = ('scope',)
+    ordering = ('scope', 'key')  # Сначала по scope, потом по key

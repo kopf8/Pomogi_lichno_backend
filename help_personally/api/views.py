@@ -2,7 +2,7 @@ from django.core.mail import send_mail
 from django.conf import settings
 from django.db.models import Sum
 from django.http import FileResponse
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, get_list_or_404
 from django.template.loader import render_to_string
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
@@ -37,6 +37,7 @@ from backend.models import (
     HelpPersonally,
     ShareLink,
     Donation,
+    Settings,
 )
 
 from .constants import (
@@ -79,6 +80,7 @@ from .serializers import (
     FamilyHistorySerializer,
     DonationSerializer,
     DonationListSerializer,
+    SettingsSerializer,
 )
 from .pagination import (
     GalleryImagesPagination,
@@ -144,8 +146,18 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
 class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
     """Вьюсет для чтения документов."""
 
+    lookup_field = 'slug'
     queryset = Document.objects.all()
     serializer_class = DocumentSerializer
+
+    def retrieve(self, request, *args, **kwargs):
+        """
+        Переопределяем retrieve для возврата всех объектов с указанным слагом.
+        """
+        slug = kwargs.get(self.lookup_field)
+        documents = get_list_or_404(self.get_queryset(), slug=slug)
+        serializer = self.get_serializer(documents, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
 
 class ReportsViewSet(viewsets.ReadOnlyModelViewSet):
@@ -652,7 +664,6 @@ class FamilyRequestViewSet(viewsets.ModelViewSet):
     http_method_names = ['get', 'post']
     pagination_class = FamilyRequestPagination
 
-
     def get_queryset(self):
         # Оставляем только объекты, где галочка стоит
         return FamilyRequest.objects.filter(publish_request=True)
@@ -735,3 +746,15 @@ class DonationListViewSet(viewsets.ReadOnlyModelViewSet):
 
     def get_queryset(self):
         return Donation.objects.order_by('-id')[:10]
+
+
+class FrontendSettingsViewSet(viewsets.ReadOnlyModelViewSet):
+    """Просмотр настроек фронтенда."""
+
+    queryset = Settings.objects.filter(scope=Settings.FRONTEND)
+    serializer_class = SettingsSerializer
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        data = {item.key: item.value for item in queryset}
+        return Response(data)

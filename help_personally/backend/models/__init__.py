@@ -29,6 +29,7 @@ from .family_application import Status
 from .personally_help import HelpPersonally
 from .share_link import ShareLink
 from .donation import Donation
+from .settings import Settings
 
 
 __all__ = (
@@ -63,4 +64,5 @@ __all__ = (
     'HelpPersonally',
     'ShareLink',
     'Donation',
+    'Settings',
 )
