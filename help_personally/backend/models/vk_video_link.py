@@ -8,7 +8,6 @@ from backend.models.mixins import CreatedUpdatedMixin
 from backend.constants import NAME_MAX_LENGTH
 
 
-
 class VkVideoLink(CreatedUpdatedMixin):
     """Вы помогли этим детям - ссылка на видео из группы VK, подсчет кликов."""
 

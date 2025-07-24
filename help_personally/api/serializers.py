@@ -30,6 +30,7 @@ from backend.models import (
     FamilyImage,
     Donation,
     Settings,
+    Status,
 )
 
 
@@ -305,8 +306,6 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
         """Валидация для предотвращения дублирования активных заявок."""
         phone = data.get('phone')
         email = data.get('email')
-
-        from backend.models.family_application import Status
 
         active_application_by_phone = FamilyApplication.objects.filter(
             phone=phone, status=Status.NEW_IN

@@ -224,7 +224,15 @@ def validate_gap_in_value(value: str):
 
 def validate_file_type(file):
     """Валидатор для проверки типа файла (изображения или PDF)."""
-    allowed_extensions = ('jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'pdf',)
+    allowed_extensions = (
+        'jpg',
+        'jpeg',
+        'png',
+        'gif',
+        'bmp',
+        'webp',
+        'pdf',
+    )
     file_extension = file.name.split('.')[-1].lower()
     if file_extension not in allowed_extensions:
         raise ValidationError(
