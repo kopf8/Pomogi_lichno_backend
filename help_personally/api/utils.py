@@ -2,7 +2,6 @@ from datetime import datetime, timedelta
 import uuid
 import requests
 import webbrowser
-from get_chrome_paths import get_chrome_paths
 from django.utils import timezone
 import logging
 
@@ -58,6 +57,8 @@ def make_payment():
     )
     confirmation_url = response.json()['confirmation'].get('confirmation_url')
     if settings.DEBUG:
+        from get_chrome_paths import get_chrome_paths
+
         chrome_path = get_chrome_paths()[0]
         webbrowser.register('chrome', None, webbrowser.BackgroundBrowser(chrome_path))
         webbrowser.open(confirmation_url)
