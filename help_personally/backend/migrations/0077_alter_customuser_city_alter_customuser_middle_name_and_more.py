@@ -27,12 +27,12 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='document',
             name='original_file',
-            field=models.FileField(help_text='Файл документа', null=True, upload_to=backend.models.document.upload_to, validators=[backend.validators.validate_file_type], verbose_name='Файл'),
+            field=models.FileField(help_text='Файл документа', upload_to=backend.models.document.upload_to, validators=[backend.validators.validate_file_type], verbose_name='Файл'),
         ),
         migrations.AlterField(
             model_name='document',
             name='slug',
-            field=models.SlugField(help_text='URL-совместимое имя документа; для Политики конфиденциальности и Согласия на обработку данных используется слаг "confidential"', null=True, verbose_name='Слаг'),
+            field=models.SlugField(help_text='URL-совместимое имя документа; для Политики конфиденциальности и Согласия на обработку данных используется слаг "confidential"', verbose_name='Слаг'),
         ),
         migrations.AlterField(
             model_name='familyapplication',
