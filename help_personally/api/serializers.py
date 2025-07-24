@@ -512,6 +512,7 @@ class FamilyImageSerializer(serializers.ModelSerializer):
 class FamilyRequestSerializer(serializers.ModelSerializer):
     """Сериализатор для сбора средств."""
 
+    family_id = serializers.SerializerMethodField()
     family_name = serializers.SerializerMethodField()
     progress_text = serializers.SerializerMethodField()
     help_link = serializers.SerializerMethodField()
@@ -524,6 +525,7 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
         model = FamilyRequest
         fields = (
             'id',
+            'family_id',
             'family_name',
             'total_amount',
             'current_amount',
@@ -535,6 +537,9 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
             'images',
             'comments',
         )
+
+    def get_family_id(self, obj):
+        return obj.family.id
 
     def get_family_name(self, obj):
         return obj.family.family_name

@@ -661,7 +661,7 @@ class FamilyRequestViewSet(viewsets.ModelViewSet):
     фотографии, история, комментарии. Также для главной страницы."""
 
     serializer_class = FamilyRequestSerializer
-    http_method_names = ['get', 'post']
+    http_method_names = ['get']
     pagination_class = FamilyRequestPagination
 
     def get_queryset(self):
