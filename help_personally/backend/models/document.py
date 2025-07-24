@@ -28,14 +28,12 @@ class Document(models.Model):
         help_text='URL-совместимое имя документа; для Политики '
                   'конфиденциальности и Согласия на обработку данных '
                   'используется слаг "confidential"',
-        null=True,
     )
     original_file = models.FileField(
         'Файл',
         upload_to=upload_to,
         validators=[validate_file_type],
         help_text='Файл документа',
-        null=True,
     )
     thumbnail = models.ImageField(
         'Превью', upload_to=settings.DOCUMENT_THUMBNAILS_FOLDER, blank=True
