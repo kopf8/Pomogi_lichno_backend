@@ -689,6 +689,7 @@ class FamilyRequestViewSet(viewsets.ModelViewSet):
             'post',
         ),
         url_path='comments',
+        http_method_names=['get', 'post'],
     )
     def comments(self, request, pk=None):
         """Комментарии к семье."""
@@ -697,7 +698,7 @@ class FamilyRequestViewSet(viewsets.ModelViewSet):
             comments = FamilyCardComments.objects.filter(family=family_request.family)
             serializer = self.get_serializer(comments, many=True)
             return Response(serializer.data)
-        elif request.method == 'POST':
+        else:
             serializer = self.get_serializer(data=request.data)
             if serializer.is_valid(raise_exception=True):
                 serializer.save(family=family_request.family)
