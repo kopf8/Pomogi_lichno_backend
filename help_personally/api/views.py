@@ -359,7 +359,7 @@ class BlogCommentViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         blog = get_object_or_404(Blog, id=self.kwargs.get('blog_id'))
-        serializer.save(blog=blog)
+        return serializer.save(blog=blog)
 
 
 class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
