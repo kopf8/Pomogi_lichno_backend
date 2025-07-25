@@ -28,6 +28,7 @@ class AbstractComment(CreatedUpdatedMixin, ConfidentialPolicyMixin):
                 f'Длина комментария не может быть больше '
                 f'{LimitTextFieldConst.TEXT_MAX_LENGTH} символов.',
             ),
+            validate_username,
         ),
     )
 
