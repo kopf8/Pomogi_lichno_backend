@@ -47,7 +47,7 @@ class WhomWeHelpedPagination(PageNumberPagination):
         return Response(
             {
                 'current_page': self.page.number,
-                'total_pages': self.page.paginator.count,
+                'total_objects': self.page.paginator.count,
                 'next_page': self.get_next_link(),
                 'previous_page': self.get_previous_link(),
                 'result': data,
