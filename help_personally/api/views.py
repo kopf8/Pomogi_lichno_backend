@@ -354,15 +354,12 @@ class BlogCommentViewSet(viewsets.ModelViewSet):
     http_method_names = ['get', 'post']
 
     def get_queryset(self):
-        blog_id = self.kwargs.get('blog_id')
-        if blog_id is None:
-            return BlogComment.objects.none()
-        return BlogComment.objects.filter(blog_id=blog_id).order_by('-created_at')
+        blog = get_object_or_404(Blog, id=self.kwargs.get('blog_id'))
+        return BlogComment.objects.filter(blog=blog).order_by('-created_at')
 
     def perform_create(self, serializer):
-        blog_id = self.kwargs.get('blog_id')
-        blog = get_object_or_404(Blog, id=blog_id)
-        serializer.save(blog=blog)
+        blog = get_object_or_404(Blog, id=self.kwargs.get('blog_id'))
+        return serializer.save(blog=blog)
 
 
 class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
