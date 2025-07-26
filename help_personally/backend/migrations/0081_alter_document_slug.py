@@ -13,6 +13,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='document',
             name='slug',
-            field=models.SlugField(help_text='URL-совместимое имя документа; для Политики конфиденциальности и Согласия на обработку данных используется слаг "confidential", для всех прочих документов используется слаг "org_docs"', verbose_name='Слаг'),
+            field=models.SlugField(help_text='URL-совместимое имя документа; для Политики конфиденциальности и Согласия на обработку данных используется слаг "confidential", для Публичной оферты используется слаг "oferta", для всех прочих документов используется слаг "org_docs"', verbose_name='Слаг'),
         ),
     ]
