@@ -5,6 +5,7 @@ from backend.models import Document
 
 
 DOCUMENT_FIELDS = {
+    'id': int,
     'name': str,
     'slug': str,
     'original_file': str,
