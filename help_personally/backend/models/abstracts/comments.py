@@ -4,8 +4,8 @@ from backend.models.mixins import (
     CreatedUpdatedMixin,
     ConfidentialPolicyMixin,
 )
-from backend.validators import validate_username
-from backend.constants import LimitTextFieldConst
+from backend.validators import validate_address
+from backend.constants import LimitTextFieldConst, NAME_MAX_LENGTH
 
 
 class AbstractComment(CreatedUpdatedMixin, ConfidentialPolicyMixin):
@@ -15,9 +15,13 @@ class AbstractComment(CreatedUpdatedMixin, ConfidentialPolicyMixin):
 
     name = models.TextField(
         verbose_name='Имя',
-        validators=[
-            validate_username,
-        ],
+        validators=(
+            MaxLengthValidator(
+                NAME_MAX_LENGTH,
+                f'Длина имени не может быть больше {NAME_MAX_LENGTH} символов.',
+            ),
+            validate_address,
+        ),
     )
     email = models.EmailField(verbose_name='Электронная почта')
     text = models.TextField(
@@ -28,7 +32,7 @@ class AbstractComment(CreatedUpdatedMixin, ConfidentialPolicyMixin):
                 f'Длина комментария не может быть больше '
                 f'{LimitTextFieldConst.TEXT_MAX_LENGTH} символов.',
             ),
-            validate_username,
+            validate_address,
         ),
     )
 
