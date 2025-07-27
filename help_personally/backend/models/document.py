@@ -17,7 +17,7 @@ def upload_to(instance, filename):
 
 
 class Document(models.Model):
-    """Учредительные документы."""
+    """Учредительные документы Фонда."""
 
     name = models.CharField(
         'Название документа', max_length=DocumentConst.DOCUMENT_NAME_MAX_LENGTH
@@ -26,8 +26,9 @@ class Document(models.Model):
         'Слаг',
         blank=False,
         help_text='URL-совместимое имя документа; для Политики '
-        'конфиденциальности и Согласия на обработку данных '
-        'используется слаг "confidential"',
+        'конфиденциальности и Согласия на обработку данных используется '
+        'слаг "confidential", для Публичной оферты используется слаг '
+        '"oferta", для всех прочих документов используется слаг "org_docs"',
     )
     original_file = models.FileField(
         'Файл',

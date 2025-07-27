@@ -144,7 +144,11 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для чтения документов."""
+    """Вьюсет для чтения документов.
+
+    Предоставляет следующие методы:
+    - `list`: возвращает список всех документов;
+    - `retrieve`: возвращает документ по его slug."""
 
     lookup_field = 'slug'
     queryset = Document.objects.all()
@@ -152,7 +156,8 @@ class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
 
     def retrieve(self, request, *args, **kwargs):
         """
-        Переопределяем retrieve для возврата всех объектов с указанным слагом.
+        Метод retrieve для возврата всех объектов с указанным слагом
+        (например, "org_docs" или "confidential").
         """
         slug = kwargs.get(self.lookup_field)
         documents = get_list_or_404(self.get_queryset(), slug=slug)

@@ -92,6 +92,7 @@ class DocumentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Document
         fields = (
+            'id',
             'name',
             'slug',
             'original_file',
