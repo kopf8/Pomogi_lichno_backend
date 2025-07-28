@@ -17,7 +17,8 @@ def document(request):
 
     document = Document.objects.create(
         name='Тестовое изображение',
-        slug='test-image',
+        label='inn',
+        show_on_docs_page=True,
         original_file=test_image,
     )
     yield document
@@ -32,4 +33,4 @@ def document_list_url():
 
 @pytest.fixture
 def document_retrieve_url(document):
-    return reverse('api:document-detail', args=(document.slug,))
+    return reverse('api:document-detail', args=(document.label,))

@@ -148,19 +148,19 @@ class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
 
     Предоставляет следующие методы:
     - `list`: возвращает список всех документов;
-    - `retrieve`: возвращает документ по его slug."""
+    - `retrieve`: возвращает документ по его label."""
 
-    lookup_field = 'slug'
+    lookup_field = 'label'
     queryset = Document.objects.all()
     serializer_class = DocumentSerializer
 
     def retrieve(self, request, *args, **kwargs):
         """
-        Метод retrieve для возврата всех объектов с указанным слагом
-        (например, "org_docs" или "confidential").
+        Метод retrieve для возврата всех объектов с указанным "label"
+        (например, "inn" или "oferta").
         """
-        slug = kwargs.get(self.lookup_field)
-        documents = get_list_or_404(self.get_queryset(), slug=slug)
+        label = kwargs.get(self.lookup_field)
+        documents = get_list_or_404(self.get_queryset(), label=label)
         serializer = self.get_serializer(documents, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 

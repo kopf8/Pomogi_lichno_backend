@@ -346,9 +346,20 @@ class FamilyRequestAdmin(admin.ModelAdmin):
 
 @admin.register(Document)
 class DocumentAdmin(admin.ModelAdmin):
-    list_display = ('name', 'slug', 'thumbnail_preview')
-    fields = ('name', 'slug', 'original_file', 'thumbnail_preview')
-    readonly_fields = ('thumbnail_preview',)
+    fields = (
+        'name',
+        'label',
+        'show_on_docs_page',
+        'thumbnail',
+        'original_file',
+    )
+    list_display = (
+        'name',
+        'label',
+        'show_on_docs_page',
+        'thumbnail',
+    )
+    readonly_fields = ('thumbnail',)
 
     def thumbnail_preview(self, obj):
         if obj.thumbnail:
