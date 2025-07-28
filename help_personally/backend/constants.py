@@ -171,6 +171,22 @@ class DocumentConst:
     DOCUMENT_THUMBNAIL_MAX_HEIGHT: int = 592
     DOCUMENT_NAME_MAX_LENGTH: int = 40
     DOCUMENT_THUMBNAIL_DEFAULT_EXTENSION: str = 'JPEG'
+    LABEL_CHOICES = dict(
+        oferta='Оферта',
+        privacy='Политика конфиденциальности',
+        consent='Согласие на обработку персональных данных',
+        egrul='Выписка из ЕГРЮЛ',
+        inn='Свидетельство ИНН',
+        ogrn='Свидетельство ОГРН',
+        cookies='Политика cookies',
+    )
+    HELP_TEXT_LABEL: str = (
+        'URL-совместимый текстовый id документа. Выбор из предустановленных значений.'
+    )
+    HELP_TEXT_SHOW: str = (
+        'Включает/выключает отображение данного документа '
+        'в разделе "Документы" на сайте.'
+    )
 
 
 @dataclass(frozen=True)

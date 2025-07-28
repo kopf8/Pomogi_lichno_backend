@@ -22,13 +22,18 @@ class Document(models.Model):
     name = models.CharField(
         'Название документа', max_length=DocumentConst.DOCUMENT_NAME_MAX_LENGTH
     )
-    slug = models.SlugField(
-        'Слаг',
+    label = models.CharField(
+        'Тип документа',
         blank=False,
-        help_text='URL-совместимое имя документа; для Политики '
-        'конфиденциальности и Согласия на обработку данных используется '
-        'слаг "confidential", для Публичной оферты используется слаг '
-        '"oferta", для всех прочих документов используется слаг "org_docs"',
+        null=True,
+        unique=True,
+        choices=DocumentConst.LABEL_CHOICES,
+        help_text=DocumentConst.HELP_TEXT_LABEL,
+    )
+    show_on_docs_page = models.BooleanField(
+        'Отображать на странице "Документы"',
+        default=True,
+        help_text=DocumentConst.HELP_TEXT_SHOW,
     )
     original_file = models.FileField(
         'Файл',
