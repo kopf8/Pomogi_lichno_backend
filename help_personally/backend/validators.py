@@ -63,8 +63,10 @@ def validate_email(email):
 
 def validate_address(address):
     """Проверка адреса"""
-    if re.match(r'^[.\s\d\u2013\u2014\_-]*$', address):
-        raise ValidationError('Поле содержит недопустимые символы.')
+    if not re.fullmatch(r'^[А-Яа-яЁё][А-Яа-яЁё\d\s\-\.\,\/\(\)]*$', address):
+        raise ValidationError(
+            'Поле должно содержать кириллицу, цифры, -/(), запятую, точку, пробел.'
+        )
     return address
 
 
