@@ -24,9 +24,10 @@ class Document(models.Model):
     )
     label = models.CharField(
         'Тип документа',
-        blank=False,
         null=True,
+        blank=True,
         unique=True,
+        default=None,
         choices=DocumentConst.LABEL_CHOICES,
         help_text=DocumentConst.HELP_TEXT_LABEL,
     )
@@ -48,6 +49,13 @@ class Document(models.Model):
     class Meta:
         verbose_name = 'Документ'
         verbose_name_plural = 'Документы'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['label'],
+                condition=~models.Q(label='') & ~models.Q(label__isnull=True),
+                name='unique_label_when_not_empty',
+            )
+        ]
 
     def __str__(self):
         return self.name

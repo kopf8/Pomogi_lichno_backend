@@ -21,6 +21,8 @@ def reverse_label(apps, schema_editor):
             doc.slug = doc.label
             doc.save(update_fields=['slug'])
             print(f'Возвращено исходное значение поля "slug" для документа ID {doc.id}: {doc.name}')
+        else:
+            doc.slug = ''
 
 
 class Migration(migrations.Migration):
@@ -33,24 +35,54 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='document',
             name='label',
-            field=models.CharField(choices=[('oferta', 'Оферта'), ('privacy', 'Политика конфиденциальности'), ('consent', 'Согласие на обработку персональных данных'), ('egrul', 'Выписка из ЕГРЮЛ'), ('inn', 'Свидетельство ИНН'), ('ogrn', 'Свидетельство ОГРН'), ('cookies', 'Политика cookies')], help_text='URL-совместимый текстовый id документа. Выбор из предустановленных значений.', null=True, unique=True, verbose_name='Тип документа'),
+            field=models.CharField(
+                choices=[
+                    ('oferta', 'Оферта'),
+                    ('privacy', 'Политика конфиденциальности'),
+                    ('consent', 'Согласие на обработку персональных данных'),
+                    ('egrul', 'Выписка из ЕГРЮЛ'), ('inn', 'Свидетельство ИНН'),
+                    ('ogrn', 'Свидетельство ОГРН'), ('cookies', 'Политика cookies')
+                ],
+                help_text='URL-совместимый текстовый id документа. Выбор из предустановленных значений.',
+                null=True,
+                blank=True,
+                unique=True,
+                default=None,
+                verbose_name='Тип документа'
+            ),
         ),
         migrations.AddField(
             model_name='document',
             name='show_on_docs_page',
-            field=models.BooleanField(default=True, help_text='Включает/выключает отображение данного документа в разделе "Документы" на сайте.', verbose_name='Отображать на странице "Документы"'),
+            field=models.BooleanField(
+                default=True,
+                help_text='Включает/выключает отображение данного документа в разделе "Документы" на сайте.',
+                verbose_name='Отображать на странице "Документы"'
+            ),
+        ),
+        migrations.RunPython(
+            add_show_on_page,
+            reverse_code=reverse_label
+        ),
+        migrations.AddConstraint(
+            model_name='document',
+            constraint=models.UniqueConstraint(
+                condition=~models.Q(label='') & ~models.Q(label__isnull=True),
+                fields=('label',),
+                name='unique_label_when_not_empty'
+            ),
         ),
         migrations.AlterField(
             model_name='document',
             name='slug',
             field=models.SlugField(
                 null=True,
-                help_text='URL-совместимое имя документа; для Политики конфиденциальности и Согласия на обработку данных используется слаг "confidential", для Публичной оферты используется слаг "oferta", для всех прочих документов используется слаг "org_docs"',
+                blank=True,
+                default='',
+                help_text='URL-совместимое имя документа; для Политики конфиденциальности и Согласия на обработку '
+                          'данных используется слаг "confidential", для Публичной оферты используется слаг "oferta", '
+                          'для всех прочих документов используется слаг "org_docs"',
                 verbose_name='Слаг'),
-        ),
-        migrations.RunPython(
-            add_show_on_page,
-            reverse_code=reverse_label
         ),
         migrations.RemoveField(
             model_name='document',
