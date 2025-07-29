@@ -758,13 +758,19 @@ class DonationViewSet(CreateModelMixin, GenericViewSet):
             return Response(status=status.HTTP_400_BAD_REQUEST)
 
 
-class DonationListViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вью для донатов."""
+class DonationListViewSet(viewsets.ViewSet):
+    """
+    Вью для донатов.
+    Предоставляет только метод GET, выводит последние 10 записей,
+    не позволяя получать доступ к отдельным объектам по URL.
+    """
 
-    serializer_class = DonationListSerializer
+    def list(self, request):
+        queryset = Donation.objects.order_by('-id')[:10]
 
-    def get_queryset(self):
-        return Donation.objects.order_by('-id')[:10]
+        serializer = DonationListSerializer(queryset, many=True)
+
+        return Response(serializer.data)
 
 
 class FrontendSettingsViewSet(viewsets.ReadOnlyModelViewSet):
