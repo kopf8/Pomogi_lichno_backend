@@ -6,8 +6,9 @@ from backend.models import Document
 
 DOCUMENT_FIELDS = {
     'id': int,
+    'label': str,
+    'show_on_docs_page': bool,
     'name': str,
-    'slug': str,
     'original_file': str,
     'thumbnail': str,
 }
@@ -54,7 +55,7 @@ def test_document_field_types(
 @pytest.mark.django_db
 def test_retrieve_nonexistent_document(client):
     """Проверяет, что получение несуществующего документа возвращает 404 ошибку."""
-    response = client.get('/api/v1/documents/no-slug/')  # Несуществующий slug
+    response = client.get('/api/v1/documents/no-label/')  # Несуществующий label
     assert response.status_code == 404, (
         'Запрос несуществующих документов должен возвращать статус 404 (Not Found)'
     )

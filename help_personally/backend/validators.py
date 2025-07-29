@@ -63,9 +63,9 @@ def validate_email(email):
 
 def validate_address(address):
     """Проверка адреса"""
-    if not re.fullmatch(r'^[А-Яа-яЁё][А-Яа-яЁё\d\s\-\.\,\/\(\)]*$', address):
+    if not re.fullmatch(r'^[А-Яа-яЁё][А-Яа-яЁё\d\s\-\.\,\/\(\)\:\"\?\!]*$', address):
         raise ValidationError(
-            'Поле должно содержать кириллицу, цифры, -/(), запятую, точку, пробел.'
+            'Поле должно содержать кириллицу, цифры, -/():"?!, запятую, точку, пробел.'
         )
     return address
 

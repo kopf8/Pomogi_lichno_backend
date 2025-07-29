@@ -24,7 +24,7 @@ def application_family_data():
         'city': 'Москва',
         'district': 'П-посадский район, Моск.обл.',
         'address': 'Съезжинский пер., д.5, с.2, оф.4',
-        'situation': 'string, еще одна. Стринга - : еще и "что-то в Кавычках"',
+        'situation': 'еще одна. Стринга - : еще и "что-то в Кавычках"',
         'status': 'new_in',
         'accept_confidential_policy': 'true',
     }
