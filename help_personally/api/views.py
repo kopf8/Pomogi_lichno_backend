@@ -144,18 +144,23 @@ class ContactsViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вьюсет для чтения документов."""
+    """Вьюсет для чтения документов.
 
-    lookup_field = 'slug'
+    Предоставляет следующие методы:
+    - `list`: возвращает список всех документов;
+    - `retrieve`: возвращает документ по его label."""
+
+    lookup_field = 'label'
     queryset = Document.objects.all()
     serializer_class = DocumentSerializer
 
     def retrieve(self, request, *args, **kwargs):
         """
-        Переопределяем retrieve для возврата всех объектов с указанным слагом.
+        Метод retrieve для возврата всех объектов с указанным "label"
+        (например, "inn" или "oferta").
         """
-        slug = kwargs.get(self.lookup_field)
-        documents = get_list_or_404(self.get_queryset(), slug=slug)
+        label = kwargs.get(self.lookup_field)
+        documents = get_list_or_404(self.get_queryset(), label=label)
         serializer = self.get_serializer(documents, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -354,15 +359,12 @@ class BlogCommentViewSet(viewsets.ModelViewSet):
     http_method_names = ['get', 'post']
 
     def get_queryset(self):
-        blog_id = self.kwargs.get('blog_id')
-        if blog_id is None:
-            return BlogComment.objects.none()
-        return BlogComment.objects.filter(blog_id=blog_id).order_by('-created_at')
+        blog = get_object_or_404(Blog, id=self.kwargs.get('blog_id'))
+        return BlogComment.objects.filter(blog=blog).order_by('-created_at')
 
     def perform_create(self, serializer):
-        blog_id = self.kwargs.get('blog_id')
-        blog = get_object_or_404(Blog, id=blog_id)
-        serializer.save(blog=blog)
+        blog = get_object_or_404(Blog, id=self.kwargs.get('blog_id'))
+        return serializer.save(blog=blog)
 
 
 class SocialLinkViewSet(viewsets.ReadOnlyModelViewSet):
@@ -386,7 +388,7 @@ class QuestionViewSet(viewsets.ModelViewSet):
     http_method_names = ['post']
 
 
-class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
+class FamilyRequestResultViewSet(viewsets.GenericViewSet):
     """Вьюсет для отображения сборов средств.
 
     Вывод сборов (с изображениями и результатом) в галерее 'Кому помогли'.
@@ -395,24 +397,40 @@ class FamilyRequestResultViewSet(viewsets.ReadOnlyModelViewSet):
 
     serializer_class = FamilyRequestResultSerializer
     pagination_class = WhomWeHelpedPagination
+    http_method_names = ['get']
 
     def get_queryset(self):
         return FamilyRequest.objects.filter(publish_result=True).order_by('-created_at')
 
+    def list(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
 
-class PhotoReportViewSet(viewsets.ReadOnlyModelViewSet):
+
+class PhotoReportViewSet(viewsets.GenericViewSet):
     """Вьюсет для отображения 4 последних успешных сборов в галерее 'Фотоотчет'.
 
-    Вывод только опубликованных результатов (publish_result=True),
+    Вывод только 4 последних опубликованных результатов (publish_result=True),
     отсортированных по дате создания (новые сначала).
     """
 
     serializer_class = FamilyRequestResultSerializer
+    http_method_names = ['get']
 
     def get_queryset(self):
         return FamilyRequest.objects.filter(publish_result=True).order_by(
             '-created_at'
         )[:4]
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
 
 
 class SupportUsGalleryViewSet(viewsets.ReadOnlyModelViewSet):
@@ -661,7 +679,7 @@ class FamilyRequestViewSet(viewsets.ModelViewSet):
     фотографии, история, комментарии. Также для главной страницы."""
 
     serializer_class = FamilyRequestSerializer
-    http_method_names = ['get', 'post']
+    http_method_names = ['get']
     pagination_class = FamilyRequestPagination
 
     def get_queryset(self):
@@ -689,6 +707,7 @@ class FamilyRequestViewSet(viewsets.ModelViewSet):
             'post',
         ),
         url_path='comments',
+        http_method_names=['get', 'post'],
     )
     def comments(self, request, pk=None):
         """Комментарии к семье."""
@@ -697,7 +716,7 @@ class FamilyRequestViewSet(viewsets.ModelViewSet):
             comments = FamilyCardComments.objects.filter(family=family_request.family)
             serializer = self.get_serializer(comments, many=True)
             return Response(serializer.data)
-        elif request.method == 'POST':
+        else:
             serializer = self.get_serializer(data=request.data)
             if serializer.is_valid(raise_exception=True):
                 serializer.save(family=family_request.family)
@@ -739,13 +758,19 @@ class DonationViewSet(CreateModelMixin, GenericViewSet):
             return Response(status=status.HTTP_400_BAD_REQUEST)
 
 
-class DonationListViewSet(viewsets.ReadOnlyModelViewSet):
-    """Вью для донатов."""
+class DonationListViewSet(viewsets.ViewSet):
+    """
+    Вью для донатов.
+    Предоставляет только метод GET, выводит последние 10 записей,
+    не позволяя получать доступ к отдельным объектам по URL.
+    """
 
-    serializer_class = DonationListSerializer
+    def list(self, request):
+        queryset = Donation.objects.order_by('-id')[:10]
 
-    def get_queryset(self):
-        return Donation.objects.order_by('-id')[:10]
+        serializer = DonationListSerializer(queryset, many=True)
+
+        return Response(serializer.data)
 
 
 class FrontendSettingsViewSet(viewsets.ReadOnlyModelViewSet):

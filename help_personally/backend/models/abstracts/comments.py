@@ -1,8 +1,11 @@
 from django.db import models
+from django.core.validators import MaxLengthValidator
 from backend.models.mixins import (
     CreatedUpdatedMixin,
     ConfidentialPolicyMixin,
 )
+from backend.validators import validate_address
+from backend.constants import LimitTextFieldConst, NAME_MAX_LENGTH
 
 
 class AbstractComment(CreatedUpdatedMixin, ConfidentialPolicyMixin):
@@ -10,9 +13,28 @@ class AbstractComment(CreatedUpdatedMixin, ConfidentialPolicyMixin):
     Абстрактная модель комментариев.
     """
 
-    name = models.TextField(verbose_name='Имя')
+    name = models.TextField(
+        verbose_name='Имя',
+        validators=(
+            MaxLengthValidator(
+                NAME_MAX_LENGTH,
+                f'Длина имени не может быть больше {NAME_MAX_LENGTH} символов.',
+            ),
+            validate_address,
+        ),
+    )
     email = models.EmailField(verbose_name='Электронная почта')
-    text = models.TextField(verbose_name='Текст комментария')
+    text = models.TextField(
+        verbose_name='Текст комментария',
+        validators=(
+            MaxLengthValidator(
+                LimitTextFieldConst.TEXT_MAX_LENGTH,
+                f'Длина комментария не может быть больше '
+                f'{LimitTextFieldConst.TEXT_MAX_LENGTH} символов.',
+            ),
+            validate_address,
+        ),
+    )
 
     class Meta:
         abstract = True

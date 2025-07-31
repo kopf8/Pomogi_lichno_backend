@@ -18,13 +18,20 @@ from .constants import (
 
 def validate_username(username):
     """Проверка имени."""
-    if not re.match(r'^[А-Яа-яЁё][^.\d\u2014_]*$', username):
+    if not re.fullmatch(r'^[А-Яа-яЁё][А-Яа-яЁё\s\-]*$', username):
         raise ValidationError(
-            'Поле должно начинаться с буквы и не содержать запрещенных символов.'
+            'Поле должно начинаться с буквы и содержать кириллицу, пробел, -.'
         )
-    if re.fullmatch(r'[.\s\d\u2013\u2014\_]*', username):
-        raise ValidationError('Поле не может быть символом.')
     return username
+
+
+def validate_previous_org(org):
+    """Проверка названия предыдущей организации."""
+    if not re.fullmatch(r'^[А-Яа-яЁё][А-Яа-яЁё\d\s\-]*$', org):
+        raise ValidationError(
+            'Поле должно начинаться с буквы и содержать кириллицу, цифры, пробел, -.'
+        )
+    return org
 
 
 def validate_customuser_username(username):
@@ -56,8 +63,10 @@ def validate_email(email):
 
 def validate_address(address):
     """Проверка адреса"""
-    if re.match(r'^[.\s\d\u2013\u2014\_-]*$', address):
-        raise ValidationError('Поле содержит недопустимые символы.')
+    if not re.fullmatch(r'^[А-Яа-яЁё][А-Яа-яЁё\d\s\-\.\,\/\(\)\:\"\?\!]*$', address):
+        raise ValidationError(
+            'Поле должно содержать кириллицу, цифры, -/():"?!, запятую, точку, пробел.'
+        )
     return address
 
 
@@ -224,7 +233,15 @@ def validate_gap_in_value(value: str):
 
 def validate_file_type(file):
     """Валидатор для проверки типа файла (изображения или PDF)."""
-    allowed_extensions = ('jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'pdf',)
+    allowed_extensions = (
+        'jpg',
+        'jpeg',
+        'png',
+        'gif',
+        'bmp',
+        'webp',
+        'pdf',
+    )
     file_extension = file.name.split('.')[-1].lower()
     if file_extension not in allowed_extensions:
         raise ValidationError(

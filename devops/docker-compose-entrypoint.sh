@@ -1,4 +1,5 @@
 #!/bin/sh
+/usr/sbin/crond
 python help_personally/manage.py migrate
 python help_personally/manage.py collectstatic --clear --no-input
 python help_personally/manage.py createsuperuser --no-input

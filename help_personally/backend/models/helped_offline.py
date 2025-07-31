@@ -1,18 +1,17 @@
 from django.db import models
 
+
 class HelpedOffline(models.Model):
     """Модель для хранения статистики по пожертвованиям
     для вывода в блоке "Помогли офлайн"
     """
-    tons_donated = models.PositiveIntegerField(
-        verbose_name='Количество тонн продуктов'
-    )
+
+    tons_donated = models.PositiveIntegerField(verbose_name='Количество тонн продуктов')
     families_helped = models.PositiveIntegerField(
         verbose_name='Количество семей, получивших помощь'
     )
     updated_at = models.DateTimeField(
-        auto_now=True,
-        verbose_name='Дата последнего обновления'
+        auto_now=True, verbose_name='Дата последнего обновления'
     )
 
     class Meta:
@@ -27,16 +26,21 @@ class HelpedOffline(models.Model):
 
     # Методы для получения правильного склонения числительных в текстовом представлении
     def get_tons_text(self):
-        return self._get_plural_text(
-            self.tons_donated,
-            'тонна', 'тонны', 'тонн'
-        ) + ' продуктов передано'
+        return (
+            self._get_plural_text(self.tons_donated, 'тонна', 'тонны', 'тонн')
+            + ' продуктов передано'
+        )
 
     def get_families_text(self):
-        return self._get_plural_text(
-            self.families_helped,
-            'семья получила', 'семьи получили', 'семей получило'
-        ) + ' помощь'
+        return (
+            self._get_plural_text(
+                self.families_helped,
+                'семья получила',
+                'семьи получили',
+                'семей получило',
+            )
+            + ' помощь'
+        )
 
     def _get_plural_text(self, number, form1, form2, form3):
         n = abs(number) % 100

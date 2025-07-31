@@ -30,6 +30,7 @@ from backend.models import (
     FamilyImage,
     Donation,
     Settings,
+    Status,
 )
 
 
@@ -91,8 +92,10 @@ class DocumentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Document
         fields = (
+            'id',
+            'label',
+            'show_on_docs_page',
             'name',
-            'slug',
             'original_file',
             'thumbnail',
         )
@@ -306,8 +309,6 @@ class FamilyApplicationSerializer(serializers.ModelSerializer):
         phone = data.get('phone')
         email = data.get('email')
 
-        from backend.models.family_application import Status
-
         active_application_by_phone = FamilyApplication.objects.filter(
             phone=phone, status=Status.NEW_IN
         ).exists()
@@ -513,6 +514,7 @@ class FamilyImageSerializer(serializers.ModelSerializer):
 class FamilyRequestSerializer(serializers.ModelSerializer):
     """Сериализатор для сбора средств."""
 
+    family_id = serializers.SerializerMethodField()
     family_name = serializers.SerializerMethodField()
     progress_text = serializers.SerializerMethodField()
     help_link = serializers.SerializerMethodField()
@@ -525,6 +527,7 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
         model = FamilyRequest
         fields = (
             'id',
+            'family_id',
             'family_name',
             'total_amount',
             'current_amount',
@@ -536,6 +539,9 @@ class FamilyRequestSerializer(serializers.ModelSerializer):
             'images',
             'comments',
         )
+
+    def get_family_id(self, obj):
+        return obj.family.id
 
     def get_family_name(self, obj):
         return obj.family.family_name
