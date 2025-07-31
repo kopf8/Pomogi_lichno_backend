@@ -256,25 +256,29 @@ ADMIN_REORDER = (
     # Reorder app models
     {
         'app': 'backend',
-        'label': 'Комментарии и вопросы посетителей',
+        'label': 'Активность пользователей',
         'models': (
             'backend.Question',
             'backend.BlogComment',
             'backend.FamilyCardComments',
-        ),
-    },
-    {
-        'app': 'backend',
-        'label': 'Семьи и заявки',
-        'models': (
-            {'model': 'backend.FamilyApplication', 'label': 'Заявки на помощь'},
-            {'model': 'backend.FamilyRequest', 'label': 'Сборы'},
-            'backend.Donation',
-            {'model': 'backend.FamilyCard', 'label': 'Карточки семей'},
             {
                 'model': 'backend.HelpPersonally',
                 'label': 'Заявки от желающих помочь лично',
             },
+            {
+                'model': 'backend.FamilyApplication',
+                'label': 'Заявки от семей на помощь',
+            },
+            'backend.VolunteerApplication',
+        ),
+    },
+    {
+        'app': 'backend',
+        'label': 'Семьи и сборы средств',
+        'models': (
+            {'model': 'backend.FamilyRequest', 'label': 'Сборы'},
+            'backend.Donation',
+            {'model': 'backend.FamilyCard', 'label': 'Карточки семей'},
             {'model': 'backend.HelpedOffline', 'label': 'Помогли оффлайн'},
             {'model': 'backend.HelpedOnline', 'label': 'Помогли онлайн'},
         ),
@@ -295,11 +299,10 @@ ADMIN_REORDER = (
     },
     {
         'app': 'backend',
-        'label': 'Команда и волонтеры',
+        'label': ' Наша команда',
         'models': (
             'backend.TeamMember',
             'backend.TeamMemberTitle',
-            'backend.VolunteerApplication',
         ),
     },
     {
