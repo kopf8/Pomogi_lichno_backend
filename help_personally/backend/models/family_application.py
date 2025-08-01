@@ -74,8 +74,8 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
     )
 
     class Meta:
-        verbose_name = 'Заявка – семья'
-        verbose_name_plural = 'Заявки – семьи'
+        verbose_name = 'Заявка от семьи на помощь'
+        verbose_name_plural = 'Заявки от семей на помощь'
 
     def __str__(self):
         """Строковое представление."""

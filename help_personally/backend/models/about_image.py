@@ -23,8 +23,8 @@ class AboutImage(CreatedUpdatedMixin):
 
     class Meta:
         ordering = ('-created_at',)
-        verbose_name = 'Изображение'
-        verbose_name_plural = 'Изображения'
+        verbose_name = 'Фото для страницы О Фонде'
+        verbose_name_plural = 'Фото для страницы О Фонде'
 
     def __str__(self):
         return self.image.name
