@@ -4,12 +4,18 @@ import requests
 import webbrowser
 from django.utils import timezone
 import logging
+from rest_framework import status
 
 from requests.auth import HTTPBasicAuth
 
 
 from django.conf import settings
-from api.constants import YOOKASSA_ENDPOINT, PAYMENT_JSON
+from api.constants import (
+    YOOKASSA_ENDPOINT,
+    PAYMENT_JSON,
+    PAYMENT_LIST_PERIOD,
+    PAYMENT_LIST_LIMIT,
+)
 from backend.models import Donation, FamilyRequest
 
 logger = logging.getLogger(__name__)
@@ -18,7 +24,7 @@ logger = logging.getLogger(__name__)
 def get_payment_list(
     start: str | None = None,
     end: str | None = None,
-    status: str = 'succeeded',
+    payment_status: str | None = 'succeeded',
     limit: int | None = None,
     cursor: str | None = None,
 ):
@@ -28,7 +34,7 @@ def get_payment_list(
     start = created_at.gte,
     end = created_at.lte (captured_at, limit, cursor from next_cursor)"""
     auth = HTTPBasicAuth(settings.YOOKASSA_USER, settings.YOOKASSA_PASSWORD)
-    url = f'{YOOKASSA_ENDPOINT}?status={status}'
+    url = f'{YOOKASSA_ENDPOINT}?status={payment_status}'
     if start:
         url = url + f'&created_at.gte={start}'
     if end:
@@ -36,12 +42,35 @@ def get_payment_list(
     if limit:
         url = url + f'&limit={limit}'
     if cursor:
-        url = url + f'&limit={cursor}'
+        url = url + f'&cursor={cursor}'
     response = requests.get(
         url,
         auth=auth,
     )
-    return response.json()
+    if response.status_code != status.HTTP_200_OK:
+        raise Exception(response.json())
+    else:
+        return response
+
+
+def get_payment_list_for_period(start, limit=PAYMENT_LIST_LIMIT):
+    payment_list = []
+    response_page = get_payment_list(
+        start=start,
+        limit=limit,
+    ).json()
+    for item in response_page['items']:
+        payment_list.append(item)
+    cursor = response_page.get('next_cursor')
+    while cursor:
+        response_page = get_payment_list(
+            limit=PAYMENT_LIST_LIMIT,
+            cursor=cursor,
+        ).json()
+        for item in response_page['items']:
+            payment_list.append(item)
+        cursor = response_page.get('next_cursor')
+    return payment_list
 
 
 def make_payment():
@@ -65,19 +94,25 @@ def make_payment():
     return confirmation_url
 
 
-def match_list_from_api_and_from_db(days=3):
+def match_list_from_api_and_from_db(days=PAYMENT_LIST_PERIOD):
     """Сравнивает список уникальных ID платежей. При отсутствии в БД создает."""
     start_list = datetime.now() - timedelta(days=days)
-    response = get_payment_list(
-        start=start_list.isoformat(), status='succeeded', limit=100
+    logger.warning('Начало периода: %s', start_list)
+    api_payment_list = get_payment_list_for_period(
+        start=start_list.isoformat(),
+        limit=PAYMENT_LIST_LIMIT,
     )
     db_payment_list = Donation.objects.values_list('yookassa_payment_id').filter(
         offline__exact=False,
         yookassa_created_at__gte=timezone.make_aware(start_list),
     )
     logger.warning('В БД количество за этот период = %s', len(db_payment_list))
-    api_payment_list = response.get('items')
-    logger.warning('В ЮКАССЕ количество за этот период = %s\n', len(api_payment_list))
+    if api_payment_list:
+        logger.warning(
+            'В ЮКАССЕ количество за этот период = %s\n', len(api_payment_list)
+        )
+    else:
+        return f'Проверьте настройки юкассы.\n api_payment_list = {api_payment_list}'
     count = 0
     if not len(db_payment_list):
         logger.warning(

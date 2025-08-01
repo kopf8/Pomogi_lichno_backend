@@ -661,22 +661,24 @@ class DonationSerializer(
             family_request_id = []
         else:
             family_request_id = (
-                [metadata['family_request_id']] if metadata['family_request_id'] else []
+                [metadata.get('family_request_id')]
+                if metadata.get('family_request_id')
+                else []
             )
         if not metadata or 'first_name' not in metadata:
             first_name = 'Анонимно'
         else:
             first_name = metadata.get('first_name') if metadata else 'Анонимно'
         internal_value = {
-            'id': data['id'],
-            'created_at': data['created_at'],
-            'status': data['status'],
-            'value': data['amount']['value'],
-            'currency': data['amount']['currency'],
-            'description': data['description'],
+            'id': data.get('id'),
+            'created_at': data.get('created_at'),
+            'status': data.get('status'),
+            'value': data.get('amount').get('value'),
+            'currency': data.get('amount').get('currency'),
+            'description': data.get('description'),
             'family_request': family_request_id,
             'first_name': first_name,
-            'payment_method': data['payment_method']['type'],
+            'payment_method': data.get('payment_method').get('type'),
         }
         return super().to_internal_value(internal_value)
 

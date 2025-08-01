@@ -87,6 +87,8 @@ header_schema = openapi.Schema(
 )
 
 YOOKASSA_ENDPOINT = 'https://api.yookassa.ru/v3/payments/'
+PAYMENT_LIST_PERIOD = 3
+PAYMENT_LIST_LIMIT = 30
 PAYMENT_JSON = {
     'amount': {'value': '900.00', 'currency': 'RUB'},
     'payment_method_data': {'type': 'bank_card'},

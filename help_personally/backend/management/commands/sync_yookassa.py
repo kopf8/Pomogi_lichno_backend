@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand
 from api.utils import match_list_from_api_and_from_db
+from api.constants import PAYMENT_LIST_PERIOD
 
 
 class Command(BaseCommand):
@@ -13,5 +14,5 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **kwargs):
-        days = kwargs['days'] if kwargs['days'] else 3
+        days = kwargs['days'] if kwargs['days'] else PAYMENT_LIST_PERIOD
         match_list_from_api_and_from_db(days=days)
