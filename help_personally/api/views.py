@@ -13,6 +13,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import GenericViewSet
 from django_filters.rest_framework import DjangoFilterBackend
+import threading
 
 from backend.models import (
     Requisites,
@@ -251,36 +252,42 @@ class VolunteerApplicationViewSet(CreateModelMixin, GenericViewSet):
         serializer.is_valid(raise_exception=True)
         volunteer_application = serializer.save()
 
-        # Отправка email пользователю
-        send_mail(
-            subject=EmailConstants.VOLUNTEER,
-            message='',
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[volunteer_application.email],
-            html_message=render_to_string(
-                'emails/notification_to_user.html',
-                {
-                    'application': volunteer_application,
-                    'title': EmailConstants.VOLUNTEER,
-                    'text': EmailConstants.EMAIL_TO_VOLUNTEER,
-                },
-            ),
-        )
+        def send_mail_async():
+            # Отправка email пользователю
+            send_mail(
+                subject=EmailConstants.VOLUNTEER,
+                message='',
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[volunteer_application.email],
+                html_message=render_to_string(
+                    'emails/notification_to_user.html',
+                    {
+                        'application': volunteer_application,
+                        'title': EmailConstants.VOLUNTEER,
+                        'text': EmailConstants.EMAIL_TO_VOLUNTEER,
+                    },
+                ),
+            )
 
-        # Отправка email администратору
-        send_mail(
-            subject=EmailConstants.VOLUNTEER_ADMIN,
-            message='',
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[settings.ADMIN_EMAIL],
-            html_message=render_to_string(
-                'emails/notification_to_admin.html',
-                {
-                    'application': volunteer_application,
-                    'title': EmailConstants.VOLUNTEER_ADMIN,
-                },
-            ),
-        )
+            # Отправка email администратору
+            send_mail(
+                subject=EmailConstants.VOLUNTEER_ADMIN,
+                message='',
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[settings.ADMIN_EMAIL],
+                html_message=render_to_string(
+                    'emails/notification_to_admin.html',
+                    {
+                        'application': volunteer_application,
+                        'title': EmailConstants.VOLUNTEER_ADMIN,
+                    },
+                ),
+            )
+
+        # запуск отправки писем в отдельном потоке, чтобы быстрее ответить клиенту
+        # и не привязываться при ответе к результату отправки уведомлений
+        thread = threading.Thread(target=send_mail_async)
+        thread.start()
 
         headers = self.get_success_headers(serializer.data)
         return Response(status=status.HTTP_201_CREATED, headers=headers)
@@ -317,36 +324,42 @@ class FamilyApplicationViewSet(CreateModelMixin, GenericViewSet):
         serializer.is_valid(raise_exception=True)
         family_application = serializer.save()
 
-        # Отправка email пользователю
-        send_mail(
-            subject=EmailConstants.FAMILY,
-            message='',
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[family_application.email],
-            html_message=render_to_string(
-                'emails/notification_to_user.html',
-                {
-                    'application': family_application,
-                    'title': EmailConstants.FAMILY,
-                    'text': EmailConstants.EMAIL_TO_FAMILY,
-                },
-            ),
-        )
+        def send_mail_async():
+            # Отправка email пользователю
+            send_mail(
+                subject=EmailConstants.FAMILY,
+                message='',
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[family_application.email],
+                html_message=render_to_string(
+                    'emails/notification_to_user.html',
+                    {
+                        'application': family_application,
+                        'title': EmailConstants.FAMILY,
+                        'text': EmailConstants.EMAIL_TO_FAMILY,
+                    },
+                ),
+            )
 
-        # Отправка email администратору
-        send_mail(
-            subject=EmailConstants.FAMILY_ADMIN,
-            message='',
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[settings.ADMIN_EMAIL],
-            html_message=render_to_string(
-                'emails/notification_to_admin.html',
-                {
-                    'application': family_application,
-                    'title': EmailConstants.FAMILY_ADMIN,
-                },
-            ),
-        )
+            # Отправка email администратору
+            send_mail(
+                subject=EmailConstants.FAMILY_ADMIN,
+                message='',
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[settings.ADMIN_EMAIL],
+                html_message=render_to_string(
+                    'emails/notification_to_admin.html',
+                    {
+                        'application': family_application,
+                        'title': EmailConstants.FAMILY_ADMIN,
+                    },
+                ),
+            )
+
+        # запуск отправки писем в отдельном потоке, чтобы быстрее ответить клиенту
+        # и не привязываться при ответе к результату отправки уведомлений
+        thread = threading.Thread(target=send_mail_async)
+        thread.start()
 
         headers = self.get_success_headers(serializer.data)
         return Response(status=status.HTTP_201_CREATED, headers=headers)
