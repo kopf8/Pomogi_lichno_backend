@@ -22,7 +22,7 @@ def application_family_data():
         'phone': '+79113466666',
         'email': 'user@mail.ru',
         'city': 'Москва',
-        'district': 'П-посадский район, Моск.обл.',
+        'district': 'П-посадский район',
         'address': 'Съезжинский пер., д.5, с.2, оф.4',
         'situation': 'еще одна. Стринга - : еще и "что-то в Кавычках"',
         'status': 'new_in',
