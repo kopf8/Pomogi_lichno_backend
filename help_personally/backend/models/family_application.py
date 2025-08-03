@@ -6,7 +6,12 @@ from django.core.validators import (
     MaxLengthValidator,
 )
 
-from backend.validators import validate_address
+from backend.validators import (
+    validate_address,
+    validate_district,
+    validate_situation,
+)
+
 from backend.constants import (
     NAME_MAX_LENGTH,
     LimitTextFieldConst,
@@ -41,7 +46,7 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
                 NAME_MAX_LENGTH,
                 f'Длина названия не может быть больше {NAME_MAX_LENGTH} символов.',
             ),
-            validate_address,
+            validate_district,
         ),
     )
     address = models.CharField(
@@ -63,7 +68,7 @@ class FamilyApplication(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicy
                 f'Длина описания не может быть больше '
                 f'{LimitTextFieldConst.LONG_TEXT_MAX_LENGTH} символов.',
             ),
-            validate_address,
+            validate_situation,
         ),
     )
     status = models.CharField(

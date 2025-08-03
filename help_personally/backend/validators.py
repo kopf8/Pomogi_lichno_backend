@@ -17,7 +17,7 @@ from .constants import (
 
 
 def validate_username(username):
-    """Проверка имени."""
+    """Проверка ФИО и города."""
     if not re.fullmatch(r'^[А-Яа-яЁё][А-Яа-яЁё\s\-]*$', username):
         raise ValidationError(
             'Поле должно начинаться с буквы и содержать кириллицу, пробел, -.'
@@ -61,13 +61,39 @@ def validate_email(email):
     return email
 
 
+def validate_district(district):
+    """Проверка района."""
+    if not re.fullmatch(r'^[А-Яа-яЁё\s\-]+$', district):
+        raise ValidationError('Поле может содержать кириллицу, пробел, дефис.')
+    if re.fullmatch(r'^[^а-яА-ЯёЁ]*$', district):
+        raise ValidationError('Поле должно содержать кириллицу.')
+    return district
+
+
 def validate_address(address):
-    """Проверка адреса"""
-    if not re.fullmatch(r'^[А-Яа-яЁё][А-Яа-яЁё\d\s\-\.\,\/\(\)\:\"\?\!]*$', address):
+    """Проверка адреса."""
+    if not re.fullmatch(r'^[А-Яа-яЁё\d\s\,\.\-\/]+$', address):
         raise ValidationError(
-            'Поле должно содержать кириллицу, цифры, -/():"?!, запятую, точку, пробел.'
+            'Поле может содержать кириллицу, цифры, -, /, запятую, точку, пробел.'
         )
+    if re.fullmatch(r'^[^а-яА-ЯёЁ]*$', address):
+        raise ValidationError('Поле должно содержать кириллицу.')
     return address
+
+
+def validate_situation(situation):
+    """Проверка ситуации, а также текст комментария семьи,
+    текст вопроса пользователя, описание, как помочь лично."""
+    if re.fullmatch(r'^[^а-яА-ЯёЁ]*$', situation):
+        raise ValidationError('Поле должно содержать кириллицу.')
+    return situation
+
+
+def validate_experience(experience):
+    """Проверка предыдущего опыта волонтера."""
+    if re.fullmatch(r'^[^а-яА-ЯёЁ]+$', experience):
+        raise ValidationError('Поле должно содержать кириллицу.')
+    return experience
 
 
 class MaxLengthPasswordValidator:

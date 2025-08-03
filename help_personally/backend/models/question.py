@@ -11,7 +11,7 @@ from backend.models.mixins import (
 from backend.validators import (
     validate_username,
     validate_gap_in_value,
-    validate_address,
+    validate_situation,
 )
 from backend.constants import NAME_MAX_LENGTH, LimitTextFieldConst
 
@@ -71,7 +71,7 @@ class Question(UserFieldsMixin, ConfidentialPolicyMixin, CreatedUpdatedMixin):
                 f'Длина вопроса не может быть больше '
                 f'{LimitTextFieldConst.TEXT_MAX_LENGTH} символов.',
             ),
-            validate_address,
+            validate_situation,
         ),
     )
 
