@@ -9,6 +9,7 @@ from backend.validators import (
     validate_username,
     validate_birthday,
     validate_previous_org,
+    validate_experience,
 )
 from backend.constants import (
     NAME_MAX_LENGTH,
@@ -76,6 +77,7 @@ class VolunteerApplication(
                 f'Длина описания не может быть больше '
                 f'{LimitTextFieldConst.TEXT_MAX_LENGTH} символов.',
             ),
+            validate_experience,
         ),
     )
     is_in_work = models.BooleanField(

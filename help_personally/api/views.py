@@ -40,7 +40,6 @@ from backend.models import (
     Donation,
     Settings,
 )
-
 from .constants import (
     EmailConstants,
     SupportUsGalleryConstants,
@@ -726,7 +725,9 @@ class FamilyRequestViewSet(viewsets.ModelViewSet):
         """Комментарии к семье."""
         family_request = self.get_object()
         if request.method == 'GET':
-            comments = FamilyCardComments.objects.filter(family=family_request.family)
+            comments = FamilyCardComments.objects.filter(
+                family=family_request.family
+            ).order_by('-created_at')
             serializer = self.get_serializer(comments, many=True)
             return Response(serializer.data)
         else:

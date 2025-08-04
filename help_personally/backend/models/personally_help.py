@@ -6,7 +6,7 @@ from .mixins.user_fields import UserFieldsMixin
 from .mixins.confidential_policy import ConfidentialPolicyMixin
 from .mixins.created_updated import CreatedUpdatedMixin
 from backend.constants import LimitTextFieldConst
-from backend.validators import validate_address
+from backend.validators import validate_situation
 
 
 class HelpPersonally(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMixin):
@@ -28,7 +28,7 @@ class HelpPersonally(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMix
                 f'Длина описания не может быть больше '
                 f'{LimitTextFieldConst.DESC_HELP_FIELD} символов.',
             ),
-            validate_address,
+            validate_situation,
         ),
     )
 
