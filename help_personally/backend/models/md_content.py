@@ -38,8 +38,8 @@ class MDContent(CreatedUpdatedMixin):
     )
 
     class Meta:
-        verbose_name = 'Контент'
-        verbose_name_plural = 'Контент'
+        verbose_name = 'Текст на странице'
+        verbose_name_plural = 'Текст на страницах'
 
     def __str__(self):
         return f'Slug "{self.slug}": "{self.text[:50]}..."'

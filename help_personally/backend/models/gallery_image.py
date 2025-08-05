@@ -33,8 +33,8 @@ class GalleryImage(models.Model):
 
     class Meta:
         ordering = ('id',)
-        verbose_name = 'Изображение в галерее "Нас поддерживают"'
-        verbose_name_plural = 'Изображения в галерее "Нас поддерживают"'
+        verbose_name = 'Логотип спонсора'
+        verbose_name_plural = 'Логотипы спонсоров'
 
     def __str__(self):
         return f'{self.title}'

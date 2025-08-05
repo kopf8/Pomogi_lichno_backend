@@ -12,12 +12,8 @@ class HelpedOnline(models.Model):
     )
 
     class Meta:
-        verbose_name = (
-            'Статистика количества переданных тонн продуктов для блока "Помогли онлайн"'
-        )
-        verbose_name_plural = (
-            'Статистики количества переданных тонн продуктов для блока "Помогли онлайн"'
-        )
+        verbose_name = 'Помогли онлайн'
+        verbose_name_plural = 'Помогли онлайн'
 
     def __str__(self):
         return (

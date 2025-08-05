@@ -74,8 +74,8 @@ class FamilyRequest(CreatedUpdatedMixin):
     )
 
     class Meta:
-        verbose_name = 'Семья - запрос сбора'
-        verbose_name_plural = 'Семья - запросы сбора'
+        verbose_name = 'Сбор'
+        verbose_name_plural = 'Сборы'
 
     def __str__(self):
         """Строковое представление."""

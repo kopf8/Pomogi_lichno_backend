@@ -44,8 +44,8 @@ class FamilyCard(CreatedUpdatedMixin):
     )
 
     class Meta:
-        verbose_name = 'Семья – карточка'
-        verbose_name_plural = 'Семьи - карточки'
+        verbose_name = 'Карточка семьи'
+        verbose_name_plural = 'Карточки семей'
         ordering = ('family_name',)
 
     def __str__(self):

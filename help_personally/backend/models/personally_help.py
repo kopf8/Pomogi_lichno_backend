@@ -33,8 +33,8 @@ class HelpPersonally(UserFieldsMixin, CreatedUpdatedMixin, ConfidentialPolicyMix
     )
 
     class Meta:
-        verbose_name = 'Помочь лично'
-        verbose_name_plural = 'Помочь - лично'
+        verbose_name = 'Заявка от желающего помочь лично'
+        verbose_name_plural = 'Заявки от желающих помочь лично'
 
     def __str__(self):
         return self.family.family_name
