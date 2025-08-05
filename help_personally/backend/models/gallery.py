@@ -13,7 +13,7 @@ class Gallery(models.Model):
 
     class Meta:
         verbose_name = 'Галерея для спонсоров'
-        verbose_name_plural = 'Галерея для спонсоров'
+        verbose_name_plural = 'Галереи для спонсоров'
 
     def __str__(self):
         return self.title

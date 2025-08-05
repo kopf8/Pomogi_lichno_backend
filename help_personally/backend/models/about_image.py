@@ -28,3 +28,4 @@ class AboutImage(CreatedUpdatedMixin):
 
     def __str__(self):
         return self.image.name
+2
