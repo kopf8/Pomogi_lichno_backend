@@ -74,6 +74,7 @@ class FamilyRequest(CreatedUpdatedMixin):
     )
 
     class Meta:
+        ordering = ('-updated_at', '-created_at')
         verbose_name = 'Сбор'
         verbose_name_plural = 'Сборы'
 
