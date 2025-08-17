@@ -20,9 +20,9 @@ class FamilyRequest(CreatedUpdatedMixin):
     """Модель запроса сбора средств."""
 
     class Status(models.TextChoices):
-        NEW = 'new', 'Новый'
-        PROCESSING = 'processing', 'В процессе'
-        DONE = 'done', 'Выполнен'
+        NEW = 'new', 'Черновик'
+        PROCESSING = 'processing', 'Активный'
+        DONE = 'done', 'Завершен'
         CANCELLED = 'cancelled', 'Отменён'
 
     family = models.ForeignKey(
