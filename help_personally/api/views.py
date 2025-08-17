@@ -404,7 +404,8 @@ class FamilyRequestResultViewSet(viewsets.GenericViewSet):
     """Вьюсет для отображения сборов средств.
 
     Вывод сборов (с изображениями и результатом) в галерее 'Кому помогли'.
-    Возвращает только те объекты FamilyRequest, у которых publish_result == True.
+    Возвращает только те объекты FamilyRequest, у которых publish_result == True
+    и статус Завершен.
     """
 
     serializer_class = FamilyRequestResultSerializer
@@ -412,7 +413,12 @@ class FamilyRequestResultViewSet(viewsets.GenericViewSet):
     http_method_names = ['get']
 
     def get_queryset(self):
-        return FamilyRequest.objects.filter(publish_result=True).order_by('-created_at')
+        return FamilyRequest.objects.filter(
+            status__in=[
+                FamilyRequest.Status.DONE,
+            ],
+            publish_result=True,
+        ).order_by('-created_at')
 
     def list(self, request, *args, **kwargs):
         queryset = self.get_queryset()
@@ -427,7 +433,8 @@ class FamilyRequestResultViewSet(viewsets.GenericViewSet):
 class PhotoReportViewSet(viewsets.GenericViewSet):
     """Вьюсет для отображения 4 последних успешных сборов в галерее 'Фотоотчет'.
 
-    Вывод только 4 последних опубликованных результатов (publish_result=True),
+    Вывод только 4 последних завершенных сборов с активной галочкой
+    публикации результатов (publish_result=True),
     отсортированных по дате создания (новые сначала).
     """
 
@@ -435,9 +442,12 @@ class PhotoReportViewSet(viewsets.GenericViewSet):
     http_method_names = ['get']
 
     def get_queryset(self):
-        return FamilyRequest.objects.filter(publish_result=True).order_by(
-            '-created_at'
-        )[:4]
+        return FamilyRequest.objects.filter(
+            status__in=[
+                FamilyRequest.Status.DONE,
+            ],
+            publish_result=True,
+        ).order_by('-created_at')[:4]
 
     def list(self, request, *args, **kwargs):
         queryset = self.get_queryset()
@@ -696,7 +706,13 @@ class FamilyRequestViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         # Оставляем только объекты, где галочка стоит
-        return FamilyRequest.objects.filter(publish_request=True)
+        # и статус сбора - Активный (PROCESSING)
+        return FamilyRequest.objects.filter(
+            status__in=[
+                FamilyRequest.Status.PROCESSING,
+            ],
+            publish_request=True,
+        )
 
     def get_serializer_class(self):
         if self.action == 'comments':
