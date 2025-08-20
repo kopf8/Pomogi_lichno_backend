@@ -116,14 +116,8 @@ def generate_thumbnail(sender, instance, **kwargs):
 
     # Проверяем, что файл существует и доступен
     if (
-        instance.original_file
-        and hasattr(instance.original_file, 'path')
-        and os.path.exists(instance.original_file.path)
-        and (
-            not instance.pk
-            or instance.original_file
-            != sender.objects.get(pk=instance.pk).original_file
-        )
+        not instance.pk
+        or instance.original_file != sender.objects.get(pk=instance.pk).original_file
     ):
         instance.create_thumbnail()
 
