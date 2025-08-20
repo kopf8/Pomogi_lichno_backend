@@ -110,6 +110,11 @@ class Document(models.Model):
 
 @receiver(pre_save, sender=Document)
 def generate_thumbnail(sender, instance, **kwargs):
+    # Пропускаем, если это raw-сохранение (часто используется в loaddata)
+    if kwargs.get('raw', False):
+        return
+
+    # Проверяем, что файл существует и доступен
     if (
         not instance.pk
         or instance.original_file != sender.objects.get(pk=instance.pk).original_file
