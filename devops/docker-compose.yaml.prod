@@ -26,6 +26,9 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      pomogilichno:
+    restart: always
 
 
   backend-prod:
@@ -37,7 +40,6 @@ services:
     volumes:
       - staticfiles-prod:/app/help_personally/static
       - uploads-prod:/app/help_personally/uploads
-      - database-prod:/app/help_personally/database
     environment:
       - VERSION=$VERSION
       - GITHUB_ACTOR=$GITHUB_ACTOR
