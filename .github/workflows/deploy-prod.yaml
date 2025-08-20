@@ -63,7 +63,7 @@ jobs:
             env | fgrep GITHUB
             cp ~/github_workflow/devops/nginx.backend-prod.conf /mnt/docker_data/nginx/conf/conf.d/
             cd /mnt/docker_data/prod
-            tar -czf backend.BACKEND_VERSION.$(date '+%Y-%m-%d_%H%M').tgz --exclude="backend/staticfiles" backend/
+            tar -czf backend.$BACKEND_VERSION.$(date '+%Y-%m-%d_%H%M').tgz --exclude="backend/staticfiles" backend/
             cp ~/github_workflow/devops/docker-compose.yaml.prod ~/docker-compose.yaml && cd ~
             docker compose up -d postgres backend-prod nginx
             docker restart nginx
