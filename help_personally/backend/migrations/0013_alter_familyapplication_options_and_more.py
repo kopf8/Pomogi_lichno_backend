@@ -211,13 +211,6 @@ class Migration(migrations.Migration):
         ),
         migrations.AddField(
             model_name="volunteerapplication",
-            name="id",
-            field=models.BigAutoField(
-                auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
-            ),
-        ),
-        migrations.AddField(
-            model_name="volunteerapplication",
             name="is_in_work",
             field=models.BooleanField(
                 default=True,
