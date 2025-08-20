@@ -64,7 +64,6 @@ services:
     volumes:
       - staticfiles-dev:/app/help_personally/static
       - uploads-dev:/app/help_personally/uploads
-      - database-dev:/app/help_personally/database
     environment:
       - VERSION=$VERSION
       - GITHUB_ACTOR=$GITHUB_ACTOR
