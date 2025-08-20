@@ -22,9 +22,11 @@ from .mdeditor_conf import MDEDITOR_SETTINGS
 
 class EnvSettings(BaseSettings):
     secret_key: SecretStr | None = get_random_secret_key()
-    db_host: str | None = '127.0.0.1'
-    db_user: str | None = 'my_user'
-    db_pass: SecretStr | None = get_random_secret_key()
+    postgres_host: str | None = '127.0.0.1'
+    postgres_port: int | None = 5432
+    postgres_db: str | None = 'pomogilichno'
+    postgres_user: str | None = 'pomogilichno'
+    postgres_password: str | None = 'postgres_pass'
     debug: bool | None = True
     allowed_hosts: list[str] | None = ['127.0.0.1', 'localhost']
     csrf_trusted_origins: list[str] = []
@@ -116,12 +118,26 @@ WSGI_APPLICATION = 'help_personally.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'database/db.sqlite3',
+# Postgres for production
+if not DEBUG:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': env_settings.postgres_db,
+            'USER': env_settings.postgres_user,
+            'PASSWORD': env_settings.postgres_password,
+            'HOST': env_settings.postgres_host,
+            'PORT': env_settings.postgres_port,
+        }
     }
-}
+else:
+    # SQLite for Development
+    DATABASES: dict[str, dict[str, str | Path]] = {  # type:  ignore[no-redef]
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'database/db.sqlite3',
+        }
+    }
 
 
 # Password validation

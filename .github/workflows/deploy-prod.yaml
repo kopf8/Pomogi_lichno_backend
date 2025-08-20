@@ -65,5 +65,5 @@ jobs:
             cd /mnt/docker_data/prod
             tar -czf backend.$VERSION.$(date '+%Y-%m-%d_%H%M').tgz --exclude="backend/staticfiles" backend/
             cp ~/github_workflow/devops/docker-compose.yaml.prod ~/docker-compose.yaml && cd ~
-            docker compose up -d backend-prod nginx
+            docker compose up -d postgres backend-prod nginx
             docker restart nginx

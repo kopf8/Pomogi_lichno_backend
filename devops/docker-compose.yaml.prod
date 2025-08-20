@@ -14,9 +14,26 @@ services:
       pomogilichno:
     restart: always
 
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres
+    env_file:
+      - ".env.prod"
+    volumes:
+      - database-prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+
   backend-prod:
     image: proboard/pomogilichno:back-${BACKEND_VERSION}
     container_name: backend-prod
+    depends_on:
+      postgres:
+        condition: service_healthy
     volumes:
       - staticfiles-prod:/app/help_personally/static
       - uploads-prod:/app/help_personally/uploads
