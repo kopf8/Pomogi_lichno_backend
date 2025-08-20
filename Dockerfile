@@ -2,7 +2,7 @@ FROM python:3.12-alpine
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 COPY . app
-RUN apk update && apk add --no-cache git font-dejavu ca-certificates
+RUN apk update && apk add --no-cache git font-dejavu ca-certificates postgresql-dev
 RUN pip install --no-cache-dir -r app/requirements.txt
 WORKDIR /app
 RUN cp /app/devops/docker-compose-entrypoint.sh /app && chmod 755 /app/docker-compose-entrypoint.sh
