@@ -41,13 +41,29 @@ services:
       pomogilichno:
     restart: always
 
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres
+    env_file:
+      - ".env.develop"
+    volumes:
+      - database-dev:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U pomogilichno -d pomogilichno" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      pomogilichno:
+    restart: always
+
   backend-dev:
     image: proboard/pomogilichno:back-${VERSION}
     container_name: backend-dev
     volumes:
       - staticfiles-dev:/app/help_personally/static
       - uploads-dev:/app/help_personally/uploads
-      - database-dev:/app/help_personally/database
     environment:
       - VERSION=$VERSION
       - GITHUB_ACTOR=$GITHUB_ACTOR
